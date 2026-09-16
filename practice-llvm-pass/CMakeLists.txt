@@ -16,6 +16,7 @@ add_definitions(${LLVM_DEFINITIONS})
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# TODO when adding more passes, modify this
 add_llvm_pass_plugin(MyPass
   MyPass.cpp
 )

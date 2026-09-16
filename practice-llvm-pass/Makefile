@@ -14,4 +14,4 @@ all:
 run: check
 
 check: all
-	"$(OPT)" -load-pass-plugin ./MyPass.so -passes=my-pass -disable-output tests/main.ll
+	"$(OPT)" -load-pass-plugin ./MyPass.so -passes=my-pass -disable-output programs/main.ll
