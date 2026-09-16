@@ -3,6 +3,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/IR/CFG.h"
 
 using namespace llvm;
 
@@ -13,7 +14,24 @@ struct MyPass : public PassInfoMixin<MyPass> {
   static bool isRequired() { return true; }
 
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &AM) {
-    errs() << "Current Function Name: " << F.getName() << "\n";
+
+    for (BasicBlock &BB : F){
+        if (BB.getTerminator()->getNumSuccessors() <= 0) continue;
+
+        errs() << "Basic block: ";
+        BB.printAsOperand(errs(), false);
+        errs() << "\n";
+
+        for (BasicBlock *Succ : successors(&BB)) {
+            // Process your successor basic block here
+            errs() << "Successor: ";
+            Succ->printAsOperand(errs(), false);
+            errs() << "\n";
+        }
+
+        errs() << "\n";
+    }
+
     return PreservedAnalyses::all();
   }
 };
