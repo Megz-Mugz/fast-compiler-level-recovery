@@ -1,0 +1,1 @@
+/opt/ohpc/pub/compiler/gcc/9.3.0/bin/c++ -fPIC  -Wl,--gc-sections -shared  -o MyPass.so CMakeFiles/MyPass.dir/MyPass.cpp.o  -Wl,-rpath,"\$ORIGIN/../lib:/home/rmengle/llvm-project/build/./lib:" 
