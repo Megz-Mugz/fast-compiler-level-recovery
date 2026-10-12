@@ -37,7 +37,7 @@ def transform_program(executable: str = "main", pass_name: str = "HelloPass") ->
     subprocess.run(
         [
             "opt",
-            "-load-pass-plugin=build/HelloPass.so",
+            "-load-pass-plugin=build/DualModularRedundancy.so",
             f"-passes={formal_pass_name}",
             "-disable-output",
             f"build/{executable}.ll",

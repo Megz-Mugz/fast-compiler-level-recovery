@@ -19,4 +19,9 @@ add_llvm_pass_plugin(HelloPass
     passes/HelloPass.cpp
 )
 
+add_llvm_pass_plugin(DualModularRedundancy
+    passes/DualModularRedundancy.cpp
+)
+
 target_compile_features(HelloPass PRIVATE cxx_std_17)
+target_compile_features(DualModularRedundancy PRIVATE cxx_std_17)

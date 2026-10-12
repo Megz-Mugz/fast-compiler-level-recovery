@@ -9,9 +9,10 @@ using namespace llvm;
 
 namespace {
 
-// A function pass runs once for every function in the input module. This pass
-// only observes IR, so it reports that every analysis result is still valid.
-class HelloPass : public PassInfoMixin<HelloPass> {
+// Starter function pass copied from HelloPass. It currently reports function
+// statistics; the redundancy transformation can be implemented here.
+class DualModularRedundancyPass
+    : public PassInfoMixin<DualModularRedundancyPass> {
 public:
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &) {
     if (F.isDeclaration())
@@ -28,31 +29,29 @@ public:
       }
     }
 
-    errs() << "[hello-pass] function @ rohan is here" << F.getName() << " has "
-           << F.size() << " basic block(s), " << InstructionCount
+    errs() << "[dual-modular-redundancy] function @" << F.getName()
+           << " has " << F.size() << " basic block(s), " << InstructionCount
            << " instruction(s), and " << CallCount << " call(s)\n";
 
-    // Change this to PreservedAnalyses::none() once the pass modifies IR.
     return PreservedAnalyses::all();
   }
 };
 
 } // namespace
 
-// `opt` finds this entry point when it loads the shared library.
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {
       LLVM_PLUGIN_API_VERSION,
-      "HelloPass",
+      "DualModularRedundancy",
       LLVM_VERSION_STRING,
       [](PassBuilder &PB) {
         PB.registerPipelineParsingCallback(
             [](StringRef Name, FunctionPassManager &FPM,
                ArrayRef<PassBuilder::PipelineElement>) {
-              if ( Name != "dual-modular-redundancy")
+              if (Name != "dual-modular-redundancy")
                 return false;
 
-              FPM.addPass(HelloPass());
+              FPM.addPass(DualModularRedundancyPass());
               return true;
             });
       }};
