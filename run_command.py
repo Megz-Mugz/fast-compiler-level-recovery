@@ -12,40 +12,6 @@ def manipulate_pass_name(pass_name: str) -> str:
     return final_pass_name[:len(final_pass_name)-1]
 
 
-def transform_program(executable: str = "main", pass_name: str = "HelloPass") -> None:
-    
-    formal_pass_name = manipulate_pass_name(pass_name = pass_name)
-    
-    # generate .ll file
-    subprocess.run(
-        [
-            "clang++",
-            "-O0",
-            "-Xclang",
-            "-disable-O0-optnone",
-            "-fno-discard-value-names",
-            "-S",
-            "-emit-llvm",
-            f"src/{executable}.cpp",
-            "-o",
-            f"build/{executable}.ll",
-        ],
-        check=True,
-    )
-
-    # perform transformation
-    subprocess.run(
-        [
-            "opt",
-            "-load-pass-plugin=build/DualModularRedundancy.so",
-            f"-passes={formal_pass_name}",
-            "-disable-output",
-            f"build/{executable}.ll",
-        ],
-        check=True,
-    )
-
-
 def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
     formal_pass_name = manipulate_pass_name(pass_name=pass_name)
     benchmark_dir = "Benchmarks/basicmath"
@@ -69,7 +35,7 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
             "c",
             "-",
             "-o",
-            "build/basicmath_small.ll",
+            "build/basicmath_small.before.ll",
         ],
         input=(
             f'#include "{benchmark_dir}/basicmath_small.c"\n'
@@ -85,10 +51,12 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
     subprocess.run(
         [
             "opt",
-            "-load-pass-plugin=build/DualModularRedundancy.so",
+            f"-load-pass-plugin=build/{pass_name}.so",
+            "-S",
             f"-passes={formal_pass_name}",
-            "-disable-output",
-            "build/basicmath_small.ll",
+            "build/basicmath_small.before.ll",
+            "-o",
+            "build/basicmath_small.after.ll",
         ],
         check=True,
     )
@@ -98,7 +66,7 @@ def rebuild_passes() -> None:
 
 def main():
     rebuild_passes()
-    transform_basicmath_small()
+    transform_basicmath_small(pass_name="TripleModularRedundancy")
 
 
 if __name__ == "__main__":
