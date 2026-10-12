@@ -28,7 +28,7 @@ public:
       }
     }
 
-    errs() << "[hello-pass] function @" << F.getName() << " has "
+    errs() << "[hello-pass] function @ rohan is here" << F.getName() << " has "
            << F.size() << " basic block(s), " << InstructionCount
            << " instruction(s), and " << CallCount << " call(s)\n";
 
@@ -49,7 +49,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         PB.registerPipelineParsingCallback(
             [](StringRef Name, FunctionPassManager &FPM,
                ArrayRef<PassBuilder::PipelineElement>) {
-              if (Name != "hello-pass")
+              if (Name != "hello-pass" &&
+                  Name != "dual-modular-redundancy")
                 return false;
 
               FPM.addPass(HelloPass());
