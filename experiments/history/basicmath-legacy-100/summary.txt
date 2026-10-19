@@ -1,0 +1,3 @@
+Original Basicmath campaign
+Trials: 100
+Baseline matches: 48

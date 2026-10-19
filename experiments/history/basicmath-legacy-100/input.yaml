@@ -1,0 +1,15 @@
+compileOption:
+  instSelMethod:
+    - insttype:
+        include:
+          - all
+        exclude:
+          - ret
+  regSelMethod: regloc
+  regloc: dstreg
+  tracingPropagation: False
+
+runOption:
+  - run:
+      numOfRuns: 100
+      fi_type: bitflip

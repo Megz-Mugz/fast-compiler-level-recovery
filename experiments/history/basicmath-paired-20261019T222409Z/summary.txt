@@ -1,0 +1,3 @@
+Completed paired Basicmath campaign
+before: 100 trials; 45 baseline matches; exit statuses {'-11': 10, '0': 90}
+after: 100 trials; 39 baseline matches; exit statuses {'-11': 12, '-4': 5, '0': 83}

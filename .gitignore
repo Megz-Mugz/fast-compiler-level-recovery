@@ -1,1 +1,16 @@
 /build/
+experiments/*
+!experiments/run_fault_injection.sh
+!experiments/.support/
+!experiments/.support/**
+!experiments/history/
+experiments/history/**
+!experiments/history/README.md
+!experiments/history/**/
+!experiments/history/**/summary.txt
+!experiments/history/**/README.txt
+!experiments/history/**/input.yaml
+!experiments/history/**/source-path.txt
+!experiments/history/**/program.ll
+!experiments/history/**/basicmath_small_before.ll
+!experiments/history/**/basicmath_small_after.ll
