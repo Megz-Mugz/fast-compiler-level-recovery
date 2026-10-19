@@ -1,5 +1,9 @@
 import subprocess
 import re
+import sys
+
+TMRArgument = "--tmr"
+DMRArgument = "--dmr"
 
 def manipulate_pass_name(pass_name: str) -> str:
 
@@ -10,7 +14,6 @@ def manipulate_pass_name(pass_name: str) -> str:
         final_pass_name += word.lower() + "-"
     
     return final_pass_name[:len(final_pass_name)-1]
-
 
 def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
     formal_pass_name = manipulate_pass_name(pass_name=pass_name)
@@ -66,7 +69,11 @@ def rebuild_passes() -> None:
 
 def main():
     rebuild_passes()
-    transform_basicmath_small(pass_name="TripleModularRedundancy")
+    
+    if TMRArgument in sys.argv:
+        transform_basicmath_small(pass_name="TripleModularRedundancy")
+    else:
+        transform_basicmath_small(pass_name="DualModularRedundancy")
 
 
 if __name__ == "__main__":

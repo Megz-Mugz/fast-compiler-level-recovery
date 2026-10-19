@@ -11,9 +11,10 @@ namespace {
 
 // Starter function pass copied from HelloPass. It currently reports function
 // statistics; the redundancy transformation can be implemented here.
-class DualModularRedundancyPass
-    : public PassInfoMixin<DualModularRedundancyPass> {
+class DualModularRedundancyPass : public PassInfoMixin<DualModularRedundancyPass> {
+
 public:
+
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &) {
     if (F.isDeclaration())
       return PreservedAnalyses::all();

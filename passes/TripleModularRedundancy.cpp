@@ -28,7 +28,7 @@ public:
       }
     }
 
-    errs() << "[hello-pass] function @ rohan is here bahahaha" << F.getName() << " has "
+    errs() << "[triple-modular-redundancy] function @ rohan is here bahahaha" << F.getName() << " has "
            << F.size() << " basic block(s), " << InstructionCount
            << " instruction(s), and " << CallCount << " call(s)\n";
 
