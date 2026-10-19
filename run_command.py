@@ -38,7 +38,7 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
             "c",
             "-",
             "-o",
-            "build/basicmath_small.before.ll",
+            "build/basicmath_small_before.ll",
         ],
         input=(
             f'#include "{benchmark_dir}/basicmath_small.c"\n'
@@ -57,12 +57,25 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
             f"-load-pass-plugin=build/{pass_name}.so",
             "-S",
             f"-passes={formal_pass_name}",
-            "build/basicmath_small.before.ll",
+            "build/basicmath_small_before.ll",
             "-o",
-            "build/basicmath_small.after.ll",
+            "build/basicmath_small_after.ll",
         ],
         check=True,
     )
+
+    # Link both versions so the documented ./basicmath_small_* commands work.
+    for suffix in ("before", "after"):
+        subprocess.run(
+            [
+                "clang",
+                f"build/basicmath_small_{suffix}.ll",
+                "-lm",
+                "-o",
+                f"basicmath_small_{suffix}",
+            ],
+            check=True,
+        )
 
 def rebuild_passes() -> None:
     subprocess.run(["cmake", "--build", "build"], check=True)
