@@ -14,3 +14,4 @@ experiments/history/**
 !experiments/history/**/program.ll
 !experiments/history/**/basicmath_small_before.ll
 !experiments/history/**/basicmath_small_after.ll
+/execs/

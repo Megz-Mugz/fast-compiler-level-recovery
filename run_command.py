@@ -1,6 +1,9 @@
 import subprocess
 import re
 import sys
+from datetime import datetime, date
+from pathlib import Path
+import shutil
 
 TMRArgument = "--tmr"
 DMRArgument = "--dmr"
@@ -61,9 +64,21 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
             "-o",
             "build/basicmath_small_after.ll",
         ],
-        check=True,
+        check=True, 
     )
-
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M")
+    
+    # TODO clean up later, but for time being clean out everything in execs folder
+    folder = Path("execs/basicmath")
+    folder.mkdir(parents=True, exist_ok=True)
+    
+    # Delete everything inside it.
+    for item in folder.iterdir():
+        if item.is_dir() and not item.is_symlink():
+            shutil.rmtree(str(item))
+        else:
+            item.unlink()
+    
     # Link both versions so the documented ./basicmath_small_* commands work.
     for suffix in ("before", "after"):
         subprocess.run(
@@ -72,7 +87,7 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
                 f"build/basicmath_small_{suffix}.ll",
                 "-lm",
                 "-o",
-                f"basicmath_small_{suffix}",
+                f"execs/basicmath/basicmath_small_{suffix}_{timestamp}",
             ],
             check=True,
         )
