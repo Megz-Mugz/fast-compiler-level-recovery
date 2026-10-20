@@ -19,8 +19,7 @@ class DualModularRedundancyPass
 public:
   PreservedAnalyses run(Function &Function, FunctionAnalysisManager &) {
 
-    outs() << "Beginning analysis on "
-           << Function.getName() << "\n";
+    outs() << "Beginning analysis on " << Function.getName() << "\n";
 
     TotalDefUseChains = 0;
     NextCopyID = 0;
@@ -32,8 +31,7 @@ public:
       for (Instruction &Def : BB) {
 
         // skip instructions that do not produce an SSA value
-        if (Def.getType()->isVoidTy())
-          continue;
+        if (Def.getType()->isVoidTy()) continue;
 
         SmallVector<Instruction *, 16> Chain;
         Chain.push_back(&Def);
@@ -162,20 +160,16 @@ private:
     for (Instruction *Original : Chain) {
 
       // do not duplicate the same instruction twice
-      if (Duplicates.count(Original))
-        continue;
+      if (Duplicates.contains(Original)) continue;
 
       // skip instructions that do not produce SSA values
-      if (Original->getType()->isVoidTy())
-        continue;
+      if (Original->getType()->isVoidTy()) continue;
 
       // terminators must remain the final instruction in a block
-      if (Original->isTerminator())
-        continue;
+      if (Original->isTerminator()) continue;
 
       // PHI nodes require special placement and handling
-      if (isa<PHINode>(Original))
-        continue;
+      if (isa<PHINode>(Original)) continue;
 
       /*
         Skip memory instructions for now.
