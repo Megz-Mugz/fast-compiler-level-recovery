@@ -7,6 +7,7 @@ import shutil
 
 TMRArgument = "--tmr"
 DMRArgument = "--dmr"
+DebugArgument = "--debug"
 
 def manipulate_pass_name(pass_name: str) -> str:
 
@@ -18,7 +19,9 @@ def manipulate_pass_name(pass_name: str) -> str:
     
     return final_pass_name[:len(final_pass_name)-1]
 
-def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
+def transform_basicmath_small(
+    pass_name: str = "DualModularRedundancy", debug: bool = False
+) -> None:
     formal_pass_name = manipulate_pass_name(pass_name=pass_name)
     benchmark_dir = "Benchmarks/basicmath"
 
@@ -54,18 +57,18 @@ def transform_basicmath_small(pass_name: str = "DualModularRedundancy") -> None:
     )
 
     # Run the selected LLVM pass on the generated IR.
-    subprocess.run(
-        [
-            "opt",
-            f"-load-pass-plugin=build/{pass_name}.so",
-            "-S",
-            f"-passes={formal_pass_name}",
-            "build/basicmath_small_before.ll",
-            "-o",
-            "build/basicmath_small_after.ll",
-        ],
-        check=True, 
-    )
+    opt_command = [
+        "opt",
+        f"-load-pass-plugin=build/{pass_name}.so",
+        "-S",
+        f"-passes={formal_pass_name}",
+        "build/basicmath_small_before.ll",
+        "-o",
+        "build/basicmath_small_after.ll",
+    ]
+    if debug:
+        opt_command[1:1] = ["-debug-pass-manager", "-verify-each"]
+    subprocess.run(opt_command, check=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M")
     
     # TODO clean up later, but for time being clean out everything in execs folder
@@ -96,12 +99,15 @@ def rebuild_passes() -> None:
     subprocess.run(["cmake", "--build", "build"], check=True)
 
 def main():
+    debug = DebugArgument in sys.argv
+    if debug and DMRArgument not in sys.argv:
+        raise ValueError("--debug can only be used with --dmr")
     rebuild_passes()
     
     if TMRArgument in sys.argv:
         transform_basicmath_small(pass_name="TripleModularRedundancy")
     elif DMRArgument in sys.argv:
-        transform_basicmath_small(pass_name="DualModularRedundancy")
+        transform_basicmath_small(pass_name="DualModularRedundancy", debug=debug)
     else:
         raise ValueError("Must provide argument flag --dmr or --tmr")
 

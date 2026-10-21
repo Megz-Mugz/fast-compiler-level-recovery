@@ -19,7 +19,7 @@ class DualModularRedundancyPass
 public:
   PreservedAnalyses run(Function &Function, FunctionAnalysisManager &) {
 
-    outs() << "Beginning analysis on " << Function.getName() << "\n";
+    outs() << "Beginning analysis on " << Function.getName() << " function \n";
 
     TotalDefUseChains = 0;
     NextCopyID = 0;
