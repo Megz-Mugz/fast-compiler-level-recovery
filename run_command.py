@@ -9,7 +9,15 @@ TMRArgument = "--tmr"
 DMRArgument = "--dmr"
 DebugArgument = "--debug"
 
+
 def manipulate_pass_name(pass_name: str) -> str:
+    
+    '''
+    take the upper camel case pass name and transforms it 
+    to the standard LLVM expects:
+
+    ex. DualModularRedundancy becomes dual-modular-redundancy
+    '''
 
     res = re.findall(r"[A-Z][^A-Z]*", string=pass_name)
             

@@ -268,6 +268,7 @@ void FindUses(SmallVector<Instruction *, 16> Chain,
     }
   }
 
+  // helper function just to see what's being printed from the map
   void PrintFirstTenDuplicates() {
     errs() << "\n--- First 10 entries in Duplicates ---\n";
 
