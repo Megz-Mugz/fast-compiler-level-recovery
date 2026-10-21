@@ -1497,95 +1497,36 @@ Created duplicate:
 
 --- First 10 entries in Duplicates ---
 Entry 1:
-  original:    %inc72 = fadd double %52, 1.000000e+00
-  duplicate:   %inc72_dmr = fadd double %52, 1.000000e+00
-Entry 2:
-  original:    %div = fdiv double %mul90, 1.800000e+02
-  duplicate:   %div_dmr = fdiv double %mul90, 1.800000e+02
-Entry 3:
-  original:    %cmp41 = fcmp olt double %36, 1.000000e+01
-  duplicate:   %cmp41_dmr = fcmp olt double %36, 1.000000e+01
-Entry 4:
-  original:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
-  duplicate:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
-Entry 5:
-  original:    %cmp31 = icmp slt i32 %31, %32
-  duplicate:   %cmp31_dmr = icmp slt i32 %31, %32
-Entry 6:
   original:    %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   duplicate:   %arrayidx58_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
-Entry 7:
+Entry 2:
   original:    %inc25 = add nsw i32 %26, 1
   duplicate:   %inc25_dmr = add nsw i32 %26, 1
-Entry 8:
+Entry 3:
+  original:    %mul90 = fmul double %63, %mul
+  duplicate:   %mul90_dmr = fmul double %63, %mul
+Entry 4:
   original:    %inc80 = add nsw i32 %57, 1
   duplicate:   %inc80_dmr = add nsw i32 %57, 1
+Entry 5:
+  original:    %idxprom = sext i32 %6 to i64
+  duplicate:   %idxprom_dmr = sext i32 %6 to i64
+Entry 6:
+  original:    %inc72 = fadd double %52, 1.000000e+00
+  duplicate:   %inc72_dmr = fadd double %52, 1.000000e+00
+Entry 7:
+  original:    %cmp50 = fcmp ogt double %39, -1.100000e+01
+  duplicate:   %cmp50_dmr = fcmp ogt double %39, -1.100000e+01
+Entry 8:
+  original:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  duplicate:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
 Entry 9:
-  original:    %mul110 = fmul double 4.000000e+00, %call109
-  duplicate:   %mul110_dmr = fmul double 4.000000e+00, %call109
+  original:    %cmp100 = fcmp ole double %65, %66
+  duplicate:   %cmp100_dmr = fcmp ole double %65, %66
 Entry 10:
-  original:    %cmp = icmp slt i32 %4, %5
-  duplicate:   %cmp_dmr = icmp slt i32 %4, %5
+  original:    %cmp31 = icmp slt i32 %31, %32
+  duplicate:   %cmp31_dmr = icmp slt i32 %31, %32
   displayed 10 entries
-
-Before operand repair:
-  original instruction:    %inc72 = fadd double %52, 1.000000e+00
-  duplicate instruction:   %inc72_dmr = fadd double %52, 1.000000e+00
-  operand 0 before repair:   %52 = load double, ptr %a1, align 8
-    no duplicate found for defining instruction:   %52 = load double, ptr %a1, align 8
-  operand 1 before repair: double 1.000000e+00
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %inc72 = fadd double %52, 1.000000e+00
-  duplicate instruction:   %inc72_dmr = fadd double %52, 1.000000e+00
-
-Before operand repair:
-  original instruction:    %div = fdiv double %mul90, 1.800000e+02
-  duplicate instruction:   %div_dmr = fdiv double %mul90, 1.800000e+02
-  operand 0 before repair:   %mul90 = fmul double %63, %mul
-    replacing with:   %mul90_dmr = fmul double %63, %mul
-  operand 0 after repair:    %mul90_dmr = fmul double %63, %mul
-  operand 1 before repair: double 1.800000e+02
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div = fdiv double %mul90, 1.800000e+02
-  duplicate instruction:   %div_dmr = fdiv double %mul90_dmr, 1.800000e+02
-
-Before operand repair:
-  original instruction:    %cmp41 = fcmp olt double %36, 1.000000e+01
-  duplicate instruction:   %cmp41_dmr = fcmp olt double %36, 1.000000e+01
-  operand 0 before repair:   %36 = load double, ptr %a1, align 8
-    no duplicate found for defining instruction:   %36 = load double, ptr %a1, align 8
-  operand 1 before repair: double 1.000000e+01
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %cmp41 = fcmp olt double %36, 1.000000e+01
-  duplicate instruction:   %cmp41_dmr = fcmp olt double %36, 1.000000e+01
-
-Before operand repair:
-  original instruction:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
-  duplicate instruction:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
-  operand 0 before repair:   %x = alloca [3 x double], align 16
-    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-  operand 2 before repair:   %idxprom = sext i32 %6 to i64
-    replacing with:   %idxprom_dmr = sext i32 %6 to i64
-  operand 2 after repair:    %idxprom_dmr = sext i32 %6 to i64
-After operand repair:
-  original instruction:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
-  duplicate instruction:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom_dmr
-
-Before operand repair:
-  original instruction:    %cmp31 = icmp slt i32 %31, %32
-  duplicate instruction:   %cmp31_dmr = icmp slt i32 %31, %32
-  operand 0 before repair:   %31 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %31 = load i32, ptr %i, align 4
-  operand 1 before repair:   %32 = load i32, ptr %solutions, align 4
-    no duplicate found for defining instruction:   %32 = load i32, ptr %solutions, align 4
-After operand repair:
-  original instruction:    %cmp31 = icmp slt i32 %31, %32
-  duplicate instruction:   %cmp31_dmr = icmp slt i32 %31, %32
 
 Before operand repair:
   original instruction:    %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
@@ -1613,6 +1554,18 @@ After operand repair:
   duplicate instruction:   %inc25_dmr = add nsw i32 %26, 1
 
 Before operand repair:
+  original instruction:    %mul90 = fmul double %63, %mul
+  duplicate instruction:   %mul90_dmr = fmul double %63, %mul
+  operand 0 before repair:   %63 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %63 = load double, ptr %X, align 8
+  operand 1 before repair:   %mul = fmul double 4.000000e+00, %call89
+    replacing with:   %mul_dmr = fmul double 4.000000e+00, %call89
+  operand 1 after repair:    %mul_dmr = fmul double 4.000000e+00, %call89
+After operand repair:
+  original instruction:    %mul90 = fmul double %63, %mul
+  duplicate instruction:   %mul90_dmr = fmul double %63, %mul_dmr
+
+Before operand repair:
   original instruction:    %inc80 = add nsw i32 %57, 1
   duplicate instruction:   %inc80_dmr = add nsw i32 %57, 1
   operand 0 before repair:   %57 = load i32, ptr %i, align 4
@@ -1622,6 +1575,94 @@ Before operand repair:
 After operand repair:
   original instruction:    %inc80 = add nsw i32 %57, 1
   duplicate instruction:   %inc80_dmr = add nsw i32 %57, 1
+
+Before operand repair:
+  original instruction:    %idxprom = sext i32 %6 to i64
+  duplicate instruction:   %idxprom_dmr = sext i32 %6 to i64
+  operand 0 before repair:   %6 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %6 = load i32, ptr %i, align 4
+After operand repair:
+  original instruction:    %idxprom = sext i32 %6 to i64
+  duplicate instruction:   %idxprom_dmr = sext i32 %6 to i64
+
+Before operand repair:
+  original instruction:    %inc72 = fadd double %52, 1.000000e+00
+  duplicate instruction:   %inc72_dmr = fadd double %52, 1.000000e+00
+  operand 0 before repair:   %52 = load double, ptr %a1, align 8
+    no duplicate found for defining instruction:   %52 = load double, ptr %a1, align 8
+  operand 1 before repair: double 1.000000e+00
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %inc72 = fadd double %52, 1.000000e+00
+  duplicate instruction:   %inc72_dmr = fadd double %52, 1.000000e+00
+
+Before operand repair:
+  original instruction:    %cmp50 = fcmp ogt double %39, -1.100000e+01
+  duplicate instruction:   %cmp50_dmr = fcmp ogt double %39, -1.100000e+01
+  operand 0 before repair:   %39 = load double, ptr %d1, align 8
+    no duplicate found for defining instruction:   %39 = load double, ptr %d1, align 8
+  operand 1 before repair: double -1.100000e+01
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %cmp50 = fcmp ogt double %39, -1.100000e+01
+  duplicate instruction:   %cmp50_dmr = fcmp ogt double %39, -1.100000e+01
+
+Before operand repair:
+  original instruction:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  duplicate instruction:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  operand 0 before repair:   %x = alloca [3 x double], align 16
+    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+  operand 2 before repair:   %idxprom = sext i32 %6 to i64
+    replacing with:   %idxprom_dmr = sext i32 %6 to i64
+  operand 2 after repair:    %idxprom_dmr = sext i32 %6 to i64
+After operand repair:
+  original instruction:    %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  duplicate instruction:   %arrayidx_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom_dmr
+
+Before operand repair:
+  original instruction:    %cmp100 = fcmp ole double %65, %66
+  duplicate instruction:   %cmp100_dmr = fcmp ole double %65, %66
+  operand 0 before repair:   %65 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %65 = load double, ptr %X, align 8
+  operand 1 before repair:   %66 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+    replacing with:   %dmr_copy_0 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+  operand 1 after repair:    %dmr_copy_0 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+After operand repair:
+  original instruction:    %cmp100 = fcmp ole double %65, %66
+  duplicate instruction:   %cmp100_dmr = fcmp ole double %65, %dmr_copy_0
+
+Before operand repair:
+  original instruction:    %cmp31 = icmp slt i32 %31, %32
+  duplicate instruction:   %cmp31_dmr = icmp slt i32 %31, %32
+  operand 0 before repair:   %31 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %31 = load i32, ptr %i, align 4
+  operand 1 before repair:   %32 = load i32, ptr %solutions, align 4
+    no duplicate found for defining instruction:   %32 = load i32, ptr %solutions, align 4
+After operand repair:
+  original instruction:    %cmp31 = icmp slt i32 %31, %32
+  duplicate instruction:   %cmp31_dmr = icmp slt i32 %31, %32
+
+Before operand repair:
+  original instruction:    %mul = fmul double 4.000000e+00, %call89
+  duplicate instruction:   %mul_dmr = fmul double 4.000000e+00, %call89
+  operand 0 before repair: double 4.000000e+00
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %call89 = call double @atan(double noundef 1.000000e+00) #5
+    no duplicate found for defining instruction:   %call89 = call double @atan(double noundef 1.000000e+00) #5
+After operand repair:
+  original instruction:    %mul = fmul double 4.000000e+00, %call89
+  duplicate instruction:   %mul_dmr = fmul double 4.000000e+00, %call89
+
+Before operand repair:
+  original instruction:    %idxprom57 = sext i32 %46 to i64
+  duplicate instruction:   %idxprom57_dmr = sext i32 %46 to i64
+  operand 0 before repair:   %46 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %46 = load i32, ptr %i, align 4
+After operand repair:
+  original instruction:    %idxprom57 = sext i32 %46 to i64
+  duplicate instruction:   %idxprom57_dmr = sext i32 %46 to i64
 
 Before operand repair:
   original instruction:    %mul110 = fmul double 4.000000e+00, %call109
@@ -1635,15 +1676,15 @@ After operand repair:
   duplicate instruction:   %mul110_dmr = fmul double 4.000000e+00, %call109
 
 Before operand repair:
-  original instruction:    %cmp = icmp slt i32 %4, %5
-  duplicate instruction:   %cmp_dmr = icmp slt i32 %4, %5
-  operand 0 before repair:   %4 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %4 = load i32, ptr %i, align 4
-  operand 1 before repair:   %5 = load i32, ptr %solutions, align 4
-    no duplicate found for defining instruction:   %5 = load i32, ptr %solutions, align 4
+  original instruction:    %dec69 = fadd double %51, -1.000000e+00
+  duplicate instruction:   %dec69_dmr = fadd double %51, -1.000000e+00
+  operand 0 before repair:   %51 = load double, ptr %b1, align 8
+    no duplicate found for defining instruction:   %51 = load double, ptr %b1, align 8
+  operand 1 before repair: double -1.000000e+00
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %cmp = icmp slt i32 %4, %5
-  duplicate instruction:   %cmp_dmr = icmp slt i32 %4, %5
+  original instruction:    %dec69 = fadd double %51, -1.000000e+00
+  duplicate instruction:   %dec69_dmr = fadd double %51, -1.000000e+00
 
 Before operand repair:
   original instruction:    %inc37 = add nsw i32 %35, 1
@@ -1657,28 +1698,8 @@ After operand repair:
   duplicate instruction:   %inc37_dmr = add nsw i32 %35, 1
 
 Before operand repair:
-  original instruction:    %add = fadd double %50, 5.000000e-01
-  duplicate instruction:   %add_dmr = fadd double %50, 5.000000e-01
-  operand 0 before repair:   %50 = load double, ptr %c1, align 8
-    no duplicate found for defining instruction:   %50 = load double, ptr %c1, align 8
-  operand 1 before repair: double 5.000000e-01
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %add = fadd double %50, 5.000000e-01
-  duplicate instruction:   %add_dmr = fadd double %50, 5.000000e-01
-
-Before operand repair:
-  original instruction:    %idxprom = sext i32 %6 to i64
-  duplicate instruction:   %idxprom_dmr = sext i32 %6 to i64
-  operand 0 before repair:   %6 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %6 = load i32, ptr %i, align 4
-After operand repair:
-  original instruction:    %idxprom = sext i32 %6 to i64
-  duplicate instruction:   %idxprom_dmr = sext i32 %6 to i64
-
-Before operand repair:
-  original instruction:    %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  original instruction:    %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
   operand 0 before repair:   %x = alloca [3 x double], align 16
     no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
   operand 1 before repair: i64 0
@@ -1686,19 +1707,51 @@ Before operand repair:
   operand 2 before repair: i64 0
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  original instruction:    %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
 
 Before operand repair:
-  original instruction:    %inc = add nsw i32 %8, 1
-  duplicate instruction:   %inc_dmr = add nsw i32 %8, 1
-  operand 0 before repair:   %8 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %8 = load i32, ptr %i, align 4
-  operand 1 before repair: i32 1
+  original instruction:    %conv = sext i32 %54 to i64
+  duplicate instruction:   %conv_dmr = sext i32 %54 to i64
+  operand 0 before repair:   %54 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %54 = load i32, ptr %i, align 4
+After operand repair:
+  original instruction:    %conv = sext i32 %54 to i64
+  duplicate instruction:   %conv_dmr = sext i32 %54 to i64
+
+Before operand repair:
+  original instruction:    %dec = fadd double %49, -1.000000e+00
+  duplicate instruction:   %dec_dmr = fadd double %49, -1.000000e+00
+  operand 0 before repair:   %49 = load double, ptr %d1, align 8
+    no duplicate found for defining instruction:   %49 = load double, ptr %d1, align 8
+  operand 1 before repair: double -1.000000e+00
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %inc = add nsw i32 %8, 1
-  duplicate instruction:   %inc_dmr = add nsw i32 %8, 1
+  original instruction:    %dec = fadd double %49, -1.000000e+00
+  duplicate instruction:   %dec_dmr = fadd double %49, -1.000000e+00
+
+Before operand repair:
+  original instruction:    %div = fdiv double %mul90, 1.800000e+02
+  duplicate instruction:   %div_dmr = fdiv double %mul90, 1.800000e+02
+  operand 0 before repair:   %mul90 = fmul double %63, %mul
+    replacing with:   %mul90_dmr = fmul double %63, %mul_dmr
+  operand 0 after repair:    %mul90_dmr = fmul double %63, %mul_dmr
+  operand 1 before repair: double 1.800000e+02
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %div = fdiv double %mul90, 1.800000e+02
+  duplicate instruction:   %div_dmr = fdiv double %mul90_dmr, 1.800000e+02
+
+Before operand repair:
+  original instruction:    %cmp41 = fcmp olt double %36, 1.000000e+01
+  duplicate instruction:   %cmp41_dmr = fcmp olt double %36, 1.000000e+01
+  operand 0 before repair:   %36 = load double, ptr %a1, align 8
+    no duplicate found for defining instruction:   %36 = load double, ptr %a1, align 8
+  operand 1 before repair: double 1.000000e+01
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %cmp41 = fcmp olt double %36, 1.000000e+01
+  duplicate instruction:   %cmp41_dmr = fcmp olt double %36, 1.000000e+01
 
 Before operand repair:
   original instruction:    %arraydecay16 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
@@ -1725,18 +1778,6 @@ After operand repair:
   duplicate instruction:   %cmp86_dmr = fcmp ole double %61, 3.600000e+02
 
 Before operand repair:
-  original instruction:    %cmp100 = fcmp ole double %65, %66
-  duplicate instruction:   %cmp100_dmr = fcmp ole double %65, %66
-  operand 0 before repair:   %65 = load double, ptr %X, align 8
-    no duplicate found for defining instruction:   %65 = load double, ptr %X, align 8
-  operand 1 before repair:   %66 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
-    replacing with:   %dmr_copy_0 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
-  operand 1 after repair:    %dmr_copy_0 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
-After operand repair:
-  original instruction:    %cmp100 = fcmp ole double %65, %66
-  duplicate instruction:   %cmp100_dmr = fcmp ole double %65, %dmr_copy_0
-
-Before operand repair:
   original instruction:    %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   duplicate instruction:   %arrayidx10_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   operand 0 before repair:   %x = alloca [3 x double], align 16
@@ -1751,58 +1792,60 @@ After operand repair:
   duplicate instruction:   %arrayidx10_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9_dmr
 
 Before operand repair:
-  original instruction:    %mul = fmul double 4.000000e+00, %call89
-  duplicate instruction:   %mul_dmr = fmul double 4.000000e+00, %call89
-  operand 0 before repair: double 4.000000e+00
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %call89 = call double @atan(double noundef 1.000000e+00) #5
-    no duplicate found for defining instruction:   %call89 = call double @atan(double noundef 1.000000e+00) #5
-After operand repair:
-  original instruction:    %mul = fmul double 4.000000e+00, %call89
-  duplicate instruction:   %mul_dmr = fmul double 4.000000e+00, %call89
-
-Before operand repair:
-  original instruction:    %mul90 = fmul double %63, %mul
-  duplicate instruction:   %mul90_dmr = fmul double %63, %mul
-  operand 0 before repair:   %63 = load double, ptr %X, align 8
-    no duplicate found for defining instruction:   %63 = load double, ptr %X, align 8
-  operand 1 before repair:   %mul = fmul double 4.000000e+00, %call89
-    replacing with:   %mul_dmr = fmul double 4.000000e+00, %call89
-  operand 1 after repair:    %mul_dmr = fmul double 4.000000e+00, %call89
-After operand repair:
-  original instruction:    %mul90 = fmul double %63, %mul
-  duplicate instruction:   %mul90_dmr = fmul double %63, %mul_dmr
-
-Before operand repair:
-  original instruction:    %idxprom57 = sext i32 %46 to i64
-  duplicate instruction:   %idxprom57_dmr = sext i32 %46 to i64
-  operand 0 before repair:   %46 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %46 = load i32, ptr %i, align 4
-After operand repair:
-  original instruction:    %idxprom57 = sext i32 %46 to i64
-  duplicate instruction:   %idxprom57_dmr = sext i32 %46 to i64
-
-Before operand repair:
-  original instruction:    %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  original instruction:    %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  duplicate instruction:   %arrayidx22_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   operand 0 before repair:   %x = alloca [3 x double], align 16
     no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
   operand 1 before repair: i64 0
     no instruction duplicate (constant or argument)
-  operand 2 before repair: i64 0
-    no instruction duplicate (constant or argument)
+  operand 2 before repair:   %idxprom21 = sext i32 %24 to i64
+    replacing with:   %idxprom21_dmr = sext i32 %24 to i64
+  operand 2 after repair:    %idxprom21_dmr = sext i32 %24 to i64
 After operand repair:
-  original instruction:    %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  original instruction:    %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  duplicate instruction:   %arrayidx22_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21_dmr
 
 Before operand repair:
-  original instruction:    %conv = sext i32 %54 to i64
-  duplicate instruction:   %conv_dmr = sext i32 %54 to i64
-  operand 0 before repair:   %54 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %54 = load i32, ptr %i, align 4
+  original instruction:    %mul98 = fmul double 4.000000e+00, %call97
+  duplicate instruction:   %mul98_dmr = fmul double 4.000000e+00, %call97
+  operand 0 before repair: double 4.000000e+00
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %call97 = call double @atan(double noundef 1.000000e+00) #5
+    no duplicate found for defining instruction:   %call97 = call double @atan(double noundef 1.000000e+00) #5
 After operand repair:
-  original instruction:    %conv = sext i32 %54 to i64
-  duplicate instruction:   %conv_dmr = sext i32 %54 to i64
+  original instruction:    %mul98 = fmul double 4.000000e+00, %call97
+  duplicate instruction:   %mul98_dmr = fmul double 4.000000e+00, %call97
+
+Before operand repair:
+  original instruction:    %add93 = fadd double %64, 1.000000e+00
+  duplicate instruction:   %add93_dmr = fadd double %64, 1.000000e+00
+  operand 0 before repair:   %64 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %64 = load double, ptr %X, align 8
+  operand 1 before repair: double 1.000000e+00
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %add93 = fadd double %64, 1.000000e+00
+  duplicate instruction:   %add93_dmr = fadd double %64, 1.000000e+00
+
+Before operand repair:
+  original instruction:    %inc61 = add nsw i32 %48, 1
+  duplicate instruction:   %inc61_dmr = add nsw i32 %48, 1
+  operand 0 before repair:   %48 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %48 = load i32, ptr %i, align 4
+  operand 1 before repair: i32 1
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %inc61 = add nsw i32 %48, 1
+  duplicate instruction:   %inc61_dmr = add nsw i32 %48, 1
+
+Before operand repair:
+  original instruction:    %idxprom21 = sext i32 %24 to i64
+  duplicate instruction:   %idxprom21_dmr = sext i32 %24 to i64
+  operand 0 before repair:   %24 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %24 = load i32, ptr %i, align 4
+After operand repair:
+  original instruction:    %idxprom21 = sext i32 %24 to i64
+  duplicate instruction:   %idxprom21_dmr = sext i32 %24 to i64
 
 Before operand repair:
   original instruction:    %idxprom9 = sext i32 %15 to i64
@@ -1814,6 +1857,44 @@ After operand repair:
   duplicate instruction:   %idxprom9_dmr = sext i32 %15 to i64
 
 Before operand repair:
+  original instruction:    %add112 = fadd double %69, %div111
+  duplicate instruction:   %add112_dmr = fadd double %69, %div111
+  operand 0 before repair:   %69 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %69 = load double, ptr %X, align 8
+  operand 1 before repair:   %div111 = fdiv double %mul110, 1.800000e+02
+    replacing with:   %div111_dmr = fdiv double %mul110, 1.800000e+02
+  operand 1 after repair:    %div111_dmr = fdiv double %mul110, 1.800000e+02
+After operand repair:
+  original instruction:    %add112 = fadd double %69, %div111
+  duplicate instruction:   %add112_dmr = fadd double %69, %div111_dmr
+
+Before operand repair:
+  original instruction:    %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  operand 0 before repair:   %x = alloca [3 x double], align 16
+    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+  operand 2 before repair: i64 0
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+
+Before operand repair:
+  original instruction:    %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  operand 0 before repair:   %x = alloca [3 x double], align 16
+    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+  operand 2 before repair: i64 0
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+
+Before operand repair:
   original instruction:    %cmp7 = icmp slt i32 %13, %14
   duplicate instruction:   %cmp7_dmr = icmp slt i32 %13, %14
   operand 0 before repair:   %13 = load i32, ptr %i, align 4
@@ -1823,6 +1904,17 @@ Before operand repair:
 After operand repair:
   original instruction:    %cmp7 = icmp slt i32 %13, %14
   duplicate instruction:   %cmp7_dmr = icmp slt i32 %13, %14
+
+Before operand repair:
+  original instruction:    %mul103 = fmul double %68, 1.800000e+02
+  duplicate instruction:   %mul103_dmr = fmul double %68, 1.800000e+02
+  operand 0 before repair:   %68 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %68 = load double, ptr %X, align 8
+  operand 1 before repair: double 1.800000e+02
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %mul103 = fmul double %68, 1.800000e+02
+  duplicate instruction:   %mul103_dmr = fmul double %68, 1.800000e+02
 
 Before operand repair:
   original instruction:    %sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
@@ -1838,61 +1930,27 @@ After operand repair:
   duplicate instruction:   %sqrt_dmr = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
 
 Before operand repair:
-  original instruction:    %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  operand 0 before repair:   %x = alloca [3 x double], align 16
-    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-  operand 2 before repair: i64 0
+  original instruction:    %inc = add nsw i32 %8, 1
+  duplicate instruction:   %inc_dmr = add nsw i32 %8, 1
+  operand 0 before repair:   %8 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %8 = load i32, ptr %i, align 4
+  operand 1 before repair: i32 1
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  original instruction:    %inc = add nsw i32 %8, 1
+  duplicate instruction:   %inc_dmr = add nsw i32 %8, 1
 
 Before operand repair:
-  original instruction:    %dec = fadd double %49, -1.000000e+00
-  duplicate instruction:   %dec_dmr = fadd double %49, -1.000000e+00
-  operand 0 before repair:   %49 = load double, ptr %d1, align 8
-    no duplicate found for defining instruction:   %49 = load double, ptr %d1, align 8
-  operand 1 before repair: double -1.000000e+00
+  original instruction:    %div111 = fdiv double %mul110, 1.800000e+02
+  duplicate instruction:   %div111_dmr = fdiv double %mul110, 1.800000e+02
+  operand 0 before repair:   %mul110 = fmul double 4.000000e+00, %call109
+    replacing with:   %mul110_dmr = fmul double 4.000000e+00, %call109
+  operand 0 after repair:    %mul110_dmr = fmul double 4.000000e+00, %call109
+  operand 1 before repair: double 1.800000e+02
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %dec = fadd double %49, -1.000000e+00
-  duplicate instruction:   %dec_dmr = fadd double %49, -1.000000e+00
-
-Before operand repair:
-  original instruction:    %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  operand 0 before repair:   %x = alloca [3 x double], align 16
-    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-  operand 2 before repair: i64 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-  duplicate instruction:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
-
-Before operand repair:
-  original instruction:    %idxprom33 = sext i32 %33 to i64
-  duplicate instruction:   %idxprom33_dmr = sext i32 %33 to i64
-  operand 0 before repair:   %33 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %33 = load i32, ptr %i, align 4
-After operand repair:
-  original instruction:    %idxprom33 = sext i32 %33 to i64
-  duplicate instruction:   %idxprom33_dmr = sext i32 %33 to i64
-
-Before operand repair:
-  original instruction:    %mul105 = fmul double 4.000000e+00, %call104
-  duplicate instruction:   %mul105_dmr = fmul double 4.000000e+00, %call104
-  operand 0 before repair: double 4.000000e+00
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %call104 = call double @atan(double noundef 1.000000e+00) #5
-    no duplicate found for defining instruction:   %call104 = call double @atan(double noundef 1.000000e+00) #5
-After operand repair:
-  original instruction:    %mul105 = fmul double 4.000000e+00, %call104
-  duplicate instruction:   %mul105_dmr = fmul double 4.000000e+00, %call104
+  original instruction:    %div111 = fdiv double %mul110, 1.800000e+02
+  duplicate instruction:   %div111_dmr = fdiv double %mul110_dmr, 1.800000e+02
 
 Before operand repair:
   original instruction:    %66 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
@@ -1913,29 +1971,15 @@ After operand repair:
   duplicate instruction:   %dmr_copy_0 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98_dmr, double 0x3EB0C6F7A0B5ED8D)
 
 Before operand repair:
-  original instruction:    %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
-  duplicate instruction:   %arrayidx22_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
-  operand 0 before repair:   %x = alloca [3 x double], align 16
-    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-  operand 2 before repair:   %idxprom21 = sext i32 %24 to i64
-    replacing with:   %idxprom21_dmr = sext i32 %24 to i64
-  operand 2 after repair:    %idxprom21_dmr = sext i32 %24 to i64
-After operand repair:
-  original instruction:    %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
-  duplicate instruction:   %arrayidx22_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21_dmr
-
-Before operand repair:
-  original instruction:    %inc61 = add nsw i32 %48, 1
-  duplicate instruction:   %inc61_dmr = add nsw i32 %48, 1
-  operand 0 before repair:   %48 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %48 = load i32, ptr %i, align 4
+  original instruction:    %inc13 = add nsw i32 %17, 1
+  duplicate instruction:   %inc13_dmr = add nsw i32 %17, 1
+  operand 0 before repair:   %17 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %17 = load i32, ptr %i, align 4
   operand 1 before repair: i32 1
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %inc61 = add nsw i32 %48, 1
-  duplicate instruction:   %inc61_dmr = add nsw i32 %48, 1
+  original instruction:    %inc13 = add nsw i32 %17, 1
+  duplicate instruction:   %inc13_dmr = add nsw i32 %17, 1
 
 Before operand repair:
   original instruction:    %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
@@ -1963,15 +2007,17 @@ After operand repair:
   duplicate instruction:   %cmp44_dmr = fcmp ogt double %37, 0.000000e+00
 
 Before operand repair:
-  original instruction:    %dec69 = fadd double %51, -1.000000e+00
-  duplicate instruction:   %dec69_dmr = fadd double %51, -1.000000e+00
-  operand 0 before repair:   %51 = load double, ptr %b1, align 8
-    no duplicate found for defining instruction:   %51 = load double, ptr %b1, align 8
-  operand 1 before repair: double -1.000000e+00
+  original instruction:    %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  duplicate instruction:   %sqrt82_dmr = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  operand 0 before repair:   %q = alloca %struct.int_sqrt, align 4
+    no duplicate found for defining instruction:   %q = alloca %struct.int_sqrt, align 4
+  operand 1 before repair: i32 0
+    no instruction duplicate (constant or argument)
+  operand 2 before repair: i32 0
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %dec69 = fadd double %51, -1.000000e+00
-  duplicate instruction:   %dec69_dmr = fadd double %51, -1.000000e+00
+  original instruction:    %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  duplicate instruction:   %sqrt82_dmr = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
 
 Before operand repair:
   original instruction:    %div106 = fdiv double %mul103, %mul105
@@ -1987,13 +2033,37 @@ After operand repair:
   duplicate instruction:   %div106_dmr = fdiv double %mul103_dmr, %mul105_dmr
 
 Before operand repair:
-  original instruction:    %idxprom21 = sext i32 %24 to i64
-  duplicate instruction:   %idxprom21_dmr = sext i32 %24 to i64
-  operand 0 before repair:   %24 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %24 = load i32, ptr %i, align 4
+  original instruction:    %cmp47 = fcmp olt double %38, 1.500000e+01
+  duplicate instruction:   %cmp47_dmr = fcmp olt double %38, 1.500000e+01
+  operand 0 before repair:   %38 = load double, ptr %c1, align 8
+    no duplicate found for defining instruction:   %38 = load double, ptr %c1, align 8
+  operand 1 before repair: double 1.500000e+01
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %idxprom21 = sext i32 %24 to i64
-  duplicate instruction:   %idxprom21_dmr = sext i32 %24 to i64
+  original instruction:    %cmp47 = fcmp olt double %38, 1.500000e+01
+  duplicate instruction:   %cmp47_dmr = fcmp olt double %38, 1.500000e+01
+
+Before operand repair:
+  original instruction:    %cmp = icmp slt i32 %4, %5
+  duplicate instruction:   %cmp_dmr = icmp slt i32 %4, %5
+  operand 0 before repair:   %4 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %4 = load i32, ptr %i, align 4
+  operand 1 before repair:   %5 = load i32, ptr %solutions, align 4
+    no duplicate found for defining instruction:   %5 = load i32, ptr %solutions, align 4
+After operand repair:
+  original instruction:    %cmp = icmp slt i32 %4, %5
+  duplicate instruction:   %cmp_dmr = icmp slt i32 %4, %5
+
+Before operand repair:
+  original instruction:    %add = fadd double %50, 5.000000e-01
+  duplicate instruction:   %add_dmr = fadd double %50, 5.000000e-01
+  operand 0 before repair:   %50 = load double, ptr %c1, align 8
+    no duplicate found for defining instruction:   %50 = load double, ptr %c1, align 8
+  operand 1 before repair: double 5.000000e-01
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %add = fadd double %50, 5.000000e-01
+  duplicate instruction:   %add_dmr = fadd double %50, 5.000000e-01
 
 Before operand repair:
   original instruction:    %cmp19 = icmp slt i32 %22, %23
@@ -2007,17 +2077,6 @@ After operand repair:
   duplicate instruction:   %cmp19_dmr = icmp slt i32 %22, %23
 
 Before operand repair:
-  original instruction:    %mul103 = fmul double %68, 1.800000e+02
-  duplicate instruction:   %mul103_dmr = fmul double %68, 1.800000e+02
-  operand 0 before repair:   %68 = load double, ptr %X, align 8
-    no duplicate found for defining instruction:   %68 = load double, ptr %X, align 8
-  operand 1 before repair: double 1.800000e+02
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %mul103 = fmul double %68, 1.800000e+02
-  duplicate instruction:   %mul103_dmr = fmul double %68, 1.800000e+02
-
-Before operand repair:
   original instruction:    %cmp76 = icmp slt i32 %53, 1001
   duplicate instruction:   %cmp76_dmr = icmp slt i32 %53, 1001
   operand 0 before repair:   %53 = load i32, ptr %i, align 4
@@ -2029,15 +2088,17 @@ After operand repair:
   duplicate instruction:   %cmp76_dmr = icmp slt i32 %53, 1001
 
 Before operand repair:
-  original instruction:    %cmp50 = fcmp ogt double %39, -1.100000e+01
-  duplicate instruction:   %cmp50_dmr = fcmp ogt double %39, -1.100000e+01
-  operand 0 before repair:   %39 = load double, ptr %d1, align 8
-    no duplicate found for defining instruction:   %39 = load double, ptr %d1, align 8
-  operand 1 before repair: double -1.100000e+01
+  original instruction:    %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  operand 0 before repair:   %x = alloca [3 x double], align 16
+    no duplicate found for defining instruction:   %x = alloca [3 x double], align 16
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+  operand 2 before repair: i64 0
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %cmp50 = fcmp ogt double %39, -1.100000e+01
-  duplicate instruction:   %cmp50_dmr = fcmp ogt double %39, -1.100000e+01
+  original instruction:    %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  duplicate instruction:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
 
 Before operand repair:
   original instruction:    %cmp55 = icmp slt i32 %44, %45
@@ -2051,85 +2112,24 @@ After operand repair:
   duplicate instruction:   %cmp55_dmr = icmp slt i32 %44, %45
 
 Before operand repair:
-  original instruction:    %div111 = fdiv double %mul110, 1.800000e+02
-  duplicate instruction:   %div111_dmr = fdiv double %mul110, 1.800000e+02
-  operand 0 before repair:   %mul110 = fmul double 4.000000e+00, %call109
-    replacing with:   %mul110_dmr = fmul double 4.000000e+00, %call109
-  operand 0 after repair:    %mul110_dmr = fmul double 4.000000e+00, %call109
-  operand 1 before repair: double 1.800000e+02
-    no instruction duplicate (constant or argument)
+  original instruction:    %idxprom33 = sext i32 %33 to i64
+  duplicate instruction:   %idxprom33_dmr = sext i32 %33 to i64
+  operand 0 before repair:   %33 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %33 = load i32, ptr %i, align 4
 After operand repair:
-  original instruction:    %div111 = fdiv double %mul110, 1.800000e+02
-  duplicate instruction:   %div111_dmr = fdiv double %mul110_dmr, 1.800000e+02
+  original instruction:    %idxprom33 = sext i32 %33 to i64
+  duplicate instruction:   %idxprom33_dmr = sext i32 %33 to i64
 
 Before operand repair:
-  original instruction:    %mul98 = fmul double 4.000000e+00, %call97
-  duplicate instruction:   %mul98_dmr = fmul double 4.000000e+00, %call97
+  original instruction:    %mul105 = fmul double 4.000000e+00, %call104
+  duplicate instruction:   %mul105_dmr = fmul double 4.000000e+00, %call104
   operand 0 before repair: double 4.000000e+00
     no instruction duplicate (constant or argument)
-  operand 1 before repair:   %call97 = call double @atan(double noundef 1.000000e+00) #5
-    no duplicate found for defining instruction:   %call97 = call double @atan(double noundef 1.000000e+00) #5
+  operand 1 before repair:   %call104 = call double @atan(double noundef 1.000000e+00) #5
+    no duplicate found for defining instruction:   %call104 = call double @atan(double noundef 1.000000e+00) #5
 After operand repair:
-  original instruction:    %mul98 = fmul double 4.000000e+00, %call97
-  duplicate instruction:   %mul98_dmr = fmul double 4.000000e+00, %call97
-
-Before operand repair:
-  original instruction:    %add93 = fadd double %64, 1.000000e+00
-  duplicate instruction:   %add93_dmr = fadd double %64, 1.000000e+00
-  operand 0 before repair:   %64 = load double, ptr %X, align 8
-    no duplicate found for defining instruction:   %64 = load double, ptr %X, align 8
-  operand 1 before repair: double 1.000000e+00
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %add93 = fadd double %64, 1.000000e+00
-  duplicate instruction:   %add93_dmr = fadd double %64, 1.000000e+00
-
-Before operand repair:
-  original instruction:    %inc13 = add nsw i32 %17, 1
-  duplicate instruction:   %inc13_dmr = add nsw i32 %17, 1
-  operand 0 before repair:   %17 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %17 = load i32, ptr %i, align 4
-  operand 1 before repair: i32 1
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %inc13 = add nsw i32 %17, 1
-  duplicate instruction:   %inc13_dmr = add nsw i32 %17, 1
-
-Before operand repair:
-  original instruction:    %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
-  duplicate instruction:   %sqrt82_dmr = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
-  operand 0 before repair:   %q = alloca %struct.int_sqrt, align 4
-    no duplicate found for defining instruction:   %q = alloca %struct.int_sqrt, align 4
-  operand 1 before repair: i32 0
-    no instruction duplicate (constant or argument)
-  operand 2 before repair: i32 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
-  duplicate instruction:   %sqrt82_dmr = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
-
-Before operand repair:
-  original instruction:    %cmp47 = fcmp olt double %38, 1.500000e+01
-  duplicate instruction:   %cmp47_dmr = fcmp olt double %38, 1.500000e+01
-  operand 0 before repair:   %38 = load double, ptr %c1, align 8
-    no duplicate found for defining instruction:   %38 = load double, ptr %c1, align 8
-  operand 1 before repair: double 1.500000e+01
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %cmp47 = fcmp olt double %38, 1.500000e+01
-  duplicate instruction:   %cmp47_dmr = fcmp olt double %38, 1.500000e+01
-
-Before operand repair:
-  original instruction:    %add112 = fadd double %69, %div111
-  duplicate instruction:   %add112_dmr = fadd double %69, %div111
-  operand 0 before repair:   %69 = load double, ptr %X, align 8
-    no duplicate found for defining instruction:   %69 = load double, ptr %X, align 8
-  operand 1 before repair:   %div111 = fdiv double %mul110, 1.800000e+02
-    replacing with:   %div111_dmr = fdiv double %mul110_dmr, 1.800000e+02
-  operand 1 after repair:    %div111_dmr = fdiv double %mul110_dmr, 1.800000e+02
-After operand repair:
-  original instruction:    %add112 = fadd double %69, %div111
-  duplicate instruction:   %add112_dmr = fadd double %69, %div111_dmr
+  original instruction:    %mul105 = fmul double 4.000000e+00, %call104
+  duplicate instruction:   %mul105_dmr = fmul double 4.000000e+00, %call104
 
 
 Function main had a total of 272 def-use chains
@@ -4044,142 +4044,48 @@ Created duplicate:
 
 --- First 10 entries in Duplicates ---
 Entry 1:
-  original:    %div3 = fdiv double %4, %5
-  duplicate:   %div3_dmr = fdiv double %4, %5
+  original:    %mul10 = fmul x86_fp80 %mul9, %14
+  duplicate:   %mul10_dmr = fmul x86_fp80 %mul9, %14
 Entry 2:
-  original:    %sub = fsub x86_fp80 %conv33, %div34
-  duplicate:   %sub_dmr = fsub x86_fp80 %conv33, %div34
-Entry 3:
-  original:    %conv82 = fpext double %60 to x86_fp80
-  duplicate:   %conv82_dmr = fpext double %60 to x86_fp80
-Entry 4:
-  original:    %arrayidx67 = getelementptr inbounds double, ptr %48, i64 0
-  duplicate:   %arrayidx67_dmr = getelementptr inbounds double, ptr %48, i64 0
-Entry 5:
-  original:    %conv74 = fptrunc x86_fp80 %add73 to double
-  duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73 to double
-Entry 6:
-  original:    %mul16 = fmul x86_fp80 %mul15, %22
-  duplicate:   %mul16_dmr = fmul x86_fp80 %mul15, %22
-Entry 7:
-  original:    %mul20 = fmul x86_fp80 %27, %28
-  duplicate:   %mul20_dmr = fmul x86_fp80 %27, %28
-Entry 8:
-  original:    %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-  duplicate:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-Entry 9:
-  original:    %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
-  duplicate:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
-Entry 10:
   original:    %mul5 = fmul x86_fp80 0xK4000C000000000000000, %8
   duplicate:   %mul5_dmr = fmul x86_fp80 0xK4000C000000000000000, %8
+Entry 3:
+  original:    %div56 = fdiv double %41, 3.000000e+00
+  duplicate:   %div56_dmr = fdiv double %41, 3.000000e+00
+Entry 4:
+  original:    %div13 = fdiv x86_fp80 %17, 0xK4004D800000000000000
+  duplicate:   %div13_dmr = fdiv x86_fp80 %17, 0xK4004D800000000000000
+Entry 5:
+  original:    %conv27 = fptrunc x86_fp80 %30 to double
+  duplicate:   %conv27_dmr = fptrunc x86_fp80 %30 to double
+Entry 6:
+  original:    %arrayidx81 = getelementptr inbounds double, ptr %59, i64 0
+  duplicate:   %arrayidx81_dmr = getelementptr inbounds double, ptr %59, i64 0
+Entry 7:
+  original:    %mul7 = fmul x86_fp80 %mul, %11
+  duplicate:   %mul7_dmr = fmul x86_fp80 %mul, %11
+Entry 8:
+  original:    %mul40 = fmul double 4.000000e+00, %call39
+  duplicate:   %mul40_dmr = fmul double 4.000000e+00, %call39
+Entry 9:
+  original:    %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+  duplicate:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+Entry 10:
+  original:    %mul15 = fmul x86_fp80 %20, %21
+  duplicate:   %mul15_dmr = fmul x86_fp80 %20, %21
   displayed 10 entries
 
 Before operand repair:
-  original instruction:    %div3 = fdiv double %4, %5
-  duplicate instruction:   %div3_dmr = fdiv double %4, %5
-  operand 0 before repair:   %4 = load double, ptr %d.addr, align 8
-    no duplicate found for defining instruction:   %4 = load double, ptr %d.addr, align 8
-  operand 1 before repair:   %5 = load double, ptr %a.addr, align 8
-    no duplicate found for defining instruction:   %5 = load double, ptr %a.addr, align 8
+  original instruction:    %mul10 = fmul x86_fp80 %mul9, %14
+  duplicate instruction:   %mul10_dmr = fmul x86_fp80 %mul9, %14
+  operand 0 before repair:   %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
+    replacing with:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
+  operand 0 after repair:    %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
+  operand 1 before repair:   %14 = load x86_fp80, ptr %a2, align 16
+    no duplicate found for defining instruction:   %14 = load x86_fp80, ptr %a2, align 16
 After operand repair:
-  original instruction:    %div3 = fdiv double %4, %5
-  duplicate instruction:   %div3_dmr = fdiv double %4, %5
-
-Before operand repair:
-  original instruction:    %sub = fsub x86_fp80 %conv33, %div34
-  duplicate instruction:   %sub_dmr = fsub x86_fp80 %conv33, %div34
-  operand 0 before repair:   %conv33 = fpext double %mul32 to x86_fp80
-    replacing with:   %conv33_dmr = fpext double %mul32 to x86_fp80
-  operand 0 after repair:    %conv33_dmr = fpext double %mul32 to x86_fp80
-  operand 1 before repair:   %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
-    replacing with:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
-  operand 1 after repair:    %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
-After operand repair:
-  original instruction:    %sub = fsub x86_fp80 %conv33, %div34
-  duplicate instruction:   %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
-
-Before operand repair:
-  original instruction:    %conv82 = fpext double %60 to x86_fp80
-  duplicate instruction:   %conv82_dmr = fpext double %60 to x86_fp80
-  operand 0 before repair:   %60 = load double, ptr %arrayidx81, align 8
-    no duplicate found for defining instruction:   %60 = load double, ptr %arrayidx81, align 8
-After operand repair:
-  original instruction:    %conv82 = fpext double %60 to x86_fp80
-  duplicate instruction:   %conv82_dmr = fpext double %60 to x86_fp80
-
-Before operand repair:
-  original instruction:    %arrayidx67 = getelementptr inbounds double, ptr %48, i64 0
-  duplicate instruction:   %arrayidx67_dmr = getelementptr inbounds double, ptr %48, i64 0
-  operand 0 before repair:   %48 = load ptr, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %48 = load ptr, ptr %x.addr, align 8
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %arrayidx67 = getelementptr inbounds double, ptr %48, i64 0
-  duplicate instruction:   %arrayidx67_dmr = getelementptr inbounds double, ptr %48, i64 0
-
-Before operand repair:
-  original instruction:    %conv74 = fptrunc x86_fp80 %add73 to double
-  duplicate instruction:   %conv74_dmr = fptrunc x86_fp80 %add73 to double
-  operand 0 before repair:   %add73 = fadd x86_fp80 %conv72, %div70
-    replacing with:   %add73_dmr = fadd x86_fp80 %conv72, %div70
-  operand 0 after repair:    %add73_dmr = fadd x86_fp80 %conv72, %div70
-After operand repair:
-  original instruction:    %conv74 = fptrunc x86_fp80 %add73 to double
-  duplicate instruction:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
-
-Before operand repair:
-  original instruction:    %mul16 = fmul x86_fp80 %mul15, %22
-  duplicate instruction:   %mul16_dmr = fmul x86_fp80 %mul15, %22
-  operand 0 before repair:   %mul15 = fmul x86_fp80 %20, %21
-    replacing with:   %mul15_dmr = fmul x86_fp80 %20, %21
-  operand 0 after repair:    %mul15_dmr = fmul x86_fp80 %20, %21
-  operand 1 before repair:   %22 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %22 = load x86_fp80, ptr %Q, align 16
-After operand repair:
-  original instruction:    %mul16 = fmul x86_fp80 %mul15, %22
-  duplicate instruction:   %mul16_dmr = fmul x86_fp80 %mul15_dmr, %22
-
-Before operand repair:
-  original instruction:    %mul20 = fmul x86_fp80 %27, %28
-  duplicate instruction:   %mul20_dmr = fmul x86_fp80 %27, %28
-  operand 0 before repair:   %27 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %27 = load x86_fp80, ptr %Q, align 16
-  operand 1 before repair:   %28 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %28 = load x86_fp80, ptr %Q, align 16
-After operand repair:
-  original instruction:    %mul20 = fmul x86_fp80 %27, %28
-  duplicate instruction:   %mul20_dmr = fmul x86_fp80 %27, %28
-
-Before operand repair:
-  original instruction:    %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-  duplicate instruction:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-  operand 0 before repair: double 2.000000e+00
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %mul40 = fmul double 4.000000e+00, %call39
-    replacing with:   %mul40_dmr = fmul double 4.000000e+00, %call39
-  operand 1 after repair:    %mul40_dmr = fmul double 4.000000e+00, %call39
-  operand 2 before repair:   %35 = load double, ptr %theta, align 8
-    no duplicate found for defining instruction:   %35 = load double, ptr %theta, align 8
-  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.fmuladd.f64(double, double, double) #3
-
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-  duplicate instruction:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40_dmr, double %35)
-
-Before operand repair:
-  original instruction:    %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
-  duplicate instruction:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
-  operand 0 before repair:   %32 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %32 = load x86_fp80, ptr %a1, align 16
-  operand 1 before repair: x86_fp80 0xK4000C000000000000000
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
-  duplicate instruction:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
+  original instruction:    %mul10 = fmul x86_fp80 %mul9, %14
+  duplicate instruction:   %mul10_dmr = fmul x86_fp80 %mul9_dmr, %14
 
 Before operand repair:
   original instruction:    %mul5 = fmul x86_fp80 0xK4000C000000000000000, %8
@@ -4193,17 +4099,16 @@ After operand repair:
   duplicate instruction:   %mul5_dmr = fmul x86_fp80 0xK4000C000000000000000, %8
 
 Before operand repair:
-  original instruction:    %sub83 = fsub x86_fp80 %conv82, %div80
-  duplicate instruction:   %sub83_dmr = fsub x86_fp80 %conv82, %div80
-  operand 0 before repair:   %conv82 = fpext double %60 to x86_fp80
-    replacing with:   %conv82_dmr = fpext double %60 to x86_fp80
-  operand 0 after repair:    %conv82_dmr = fpext double %60 to x86_fp80
-  operand 1 before repair:   %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
-    replacing with:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
-  operand 1 after repair:    %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  original instruction:    %div56 = fdiv double %41, 3.000000e+00
+  duplicate instruction:   %div56_dmr = fdiv double %41, 3.000000e+00
+  operand 0 before repair:   %41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
+    replacing with:   %dmr_copy_6 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
+  operand 0 after repair:    %dmr_copy_6 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
+  operand 1 before repair: double 3.000000e+00
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %sub83 = fsub x86_fp80 %conv82, %div80
-  duplicate instruction:   %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
+  original instruction:    %div56 = fdiv double %41, 3.000000e+00
+  duplicate instruction:   %div56_dmr = fdiv double %dmr_copy_6, 3.000000e+00
 
 Before operand repair:
   original instruction:    %div13 = fdiv x86_fp80 %17, 0xK4004D800000000000000
@@ -4227,13 +4132,15 @@ After operand repair:
   duplicate instruction:   %conv27_dmr = fptrunc x86_fp80 %30 to double
 
 Before operand repair:
-  original instruction:    %conv50 = fptrunc x86_fp80 %39 to double
-  duplicate instruction:   %conv50_dmr = fptrunc x86_fp80 %39 to double
-  operand 0 before repair:   %39 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %39 = load x86_fp80, ptr %Q, align 16
+  original instruction:    %arrayidx81 = getelementptr inbounds double, ptr %59, i64 0
+  duplicate instruction:   %arrayidx81_dmr = getelementptr inbounds double, ptr %59, i64 0
+  operand 0 before repair:   %59 = load ptr, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %59 = load ptr, ptr %x.addr, align 8
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %conv50 = fptrunc x86_fp80 %39 to double
-  duplicate instruction:   %conv50_dmr = fptrunc x86_fp80 %39 to double
+  original instruction:    %arrayidx81 = getelementptr inbounds double, ptr %59, i64 0
+  duplicate instruction:   %arrayidx81_dmr = getelementptr inbounds double, ptr %59, i64 0
 
 Before operand repair:
   original instruction:    %mul7 = fmul x86_fp80 %mul, %11
@@ -4248,33 +4155,44 @@ After operand repair:
   duplicate instruction:   %mul7_dmr = fmul x86_fp80 %mul_dmr, %11
 
 Before operand repair:
-  original instruction:    %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
-  duplicate instruction:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
-  operand 0 before repair:   %mul7 = fmul x86_fp80 %mul, %11
-    replacing with:   %mul7_dmr = fmul x86_fp80 %mul_dmr, %11
-  operand 0 after repair:    %mul7_dmr = fmul x86_fp80 %mul_dmr, %11
-  operand 1 before repair:   %12 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %12 = load x86_fp80, ptr %a1, align 16
-  operand 2 before repair:   %neg11 = fneg x86_fp80 %mul10
-    replacing with:   %neg11_dmr = fneg x86_fp80 %mul10
-  operand 2 after repair:    %neg11_dmr = fneg x86_fp80 %mul10
+  original instruction:    %mul40 = fmul double 4.000000e+00, %call39
+  duplicate instruction:   %mul40_dmr = fmul double 4.000000e+00, %call39
+  operand 0 before repair: double 4.000000e+00
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %call39 = call double @atan(double noundef 1.000000e+00) #5
+    no duplicate found for defining instruction:   %call39 = call double @atan(double noundef 1.000000e+00) #5
+After operand repair:
+  original instruction:    %mul40 = fmul double 4.000000e+00, %call39
+  duplicate instruction:   %mul40_dmr = fmul double 4.000000e+00, %call39
+
+Before operand repair:
+  original instruction:    %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+  duplicate instruction:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+  operand 0 before repair:   %6 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %6 = load x86_fp80, ptr %a1, align 16
+  operand 1 before repair:   %7 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %7 = load x86_fp80, ptr %a1, align 16
+  operand 2 before repair:   %neg = fneg x86_fp80 %mul5
+    replacing with:   %neg_dmr = fneg x86_fp80 %mul5
+  operand 2 after repair:    %neg_dmr = fneg x86_fp80 %mul5
   operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
 
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
-  duplicate instruction:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7_dmr, x86_fp80 %12, x86_fp80 %neg11_dmr)
+  original instruction:    %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+  duplicate instruction:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg_dmr)
 
 Before operand repair:
-  original instruction:    %conv77 = sitofp i32 %cond to double
-  duplicate instruction:   %conv77_dmr = sitofp i32 %cond to double
-  operand 0 before repair:   %cond = select i1 %cmp75, i32 1, i32 -1
-    replacing with:   %cond_dmr = select i1 %cmp75, i32 1, i32 -1
-  operand 0 after repair:    %cond_dmr = select i1 %cmp75, i32 1, i32 -1
+  original instruction:    %mul15 = fmul x86_fp80 %20, %21
+  duplicate instruction:   %mul15_dmr = fmul x86_fp80 %20, %21
+  operand 0 before repair:   %20 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %20 = load x86_fp80, ptr %Q, align 16
+  operand 1 before repair:   %21 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %21 = load x86_fp80, ptr %Q, align 16
 After operand repair:
-  original instruction:    %conv77 = sitofp i32 %cond to double
-  duplicate instruction:   %conv77_dmr = sitofp i32 %cond_dmr to double
+  original instruction:    %mul15 = fmul x86_fp80 %20, %21
+  duplicate instruction:   %mul15_dmr = fmul x86_fp80 %20, %21
 
 Before operand repair:
   original instruction:    %add73 = fadd x86_fp80 %conv72, %div70
@@ -4290,36 +4208,50 @@ After operand repair:
   duplicate instruction:   %add73_dmr = fadd x86_fp80 %conv72_dmr, %div70_dmr
 
 Before operand repair:
-  original instruction:    %conv84 = fptrunc x86_fp80 %sub83 to double
-  duplicate instruction:   %conv84_dmr = fptrunc x86_fp80 %sub83 to double
-  operand 0 before repair:   %sub83 = fsub x86_fp80 %conv82, %div80
-    replacing with:   %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
-  operand 0 after repair:    %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
+  original instruction:    %arrayidx49 = getelementptr inbounds double, ptr %38, i64 1
+  duplicate instruction:   %arrayidx49_dmr = getelementptr inbounds double, ptr %38, i64 1
+  operand 0 before repair:   %38 = load ptr, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %38 = load ptr, ptr %x.addr, align 8
+  operand 1 before repair: i64 1
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %conv84 = fptrunc x86_fp80 %sub83 to double
-  duplicate instruction:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+  original instruction:    %arrayidx49 = getelementptr inbounds double, ptr %38, i64 1
+  duplicate instruction:   %arrayidx49_dmr = getelementptr inbounds double, ptr %38, i64 1
 
 Before operand repair:
-  original instruction:    %neg17 = fneg x86_fp80 %mul16
-  duplicate instruction:   %neg17_dmr = fneg x86_fp80 %mul16
-  operand 0 before repair:   %mul16 = fmul x86_fp80 %mul15, %22
-    replacing with:   %mul16_dmr = fmul x86_fp80 %mul15_dmr, %22
-  operand 0 after repair:    %mul16_dmr = fmul x86_fp80 %mul15_dmr, %22
+  original instruction:    %div3 = fdiv double %4, %5
+  duplicate instruction:   %div3_dmr = fdiv double %4, %5
+  operand 0 before repair:   %4 = load double, ptr %d.addr, align 8
+    no duplicate found for defining instruction:   %4 = load double, ptr %d.addr, align 8
+  operand 1 before repair:   %5 = load double, ptr %a.addr, align 8
+    no duplicate found for defining instruction:   %5 = load double, ptr %a.addr, align 8
 After operand repair:
-  original instruction:    %neg17 = fneg x86_fp80 %mul16
-  duplicate instruction:   %neg17_dmr = fneg x86_fp80 %mul16_dmr
+  original instruction:    %div3 = fdiv double %4, %5
+  duplicate instruction:   %div3_dmr = fdiv double %4, %5
 
 Before operand repair:
-  original instruction:    %mul58 = fmul double %mul52, %call57
-  duplicate instruction:   %mul58_dmr = fmul double %mul52, %call57
-  operand 0 before repair:   %mul52 = fmul double -2.000000e+00, %call51
-    replacing with:   %mul52_dmr = fmul double -2.000000e+00, %call51
-  operand 0 after repair:    %mul52_dmr = fmul double -2.000000e+00, %call51
-  operand 1 before repair:   %call57 = call double @cos(double noundef %div56) #5
-    no duplicate found for defining instruction:   %call57 = call double @cos(double noundef %div56) #5
+  original instruction:    %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  duplicate instruction:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  operand 0 before repair:   %58 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %58 = load x86_fp80, ptr %a1, align 16
+  operand 1 before repair: x86_fp80 0xK4000C000000000000000
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %mul58 = fmul double %mul52, %call57
-  duplicate instruction:   %mul58_dmr = fmul double %mul52_dmr, %call57
+  original instruction:    %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  duplicate instruction:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+
+Before operand repair:
+  original instruction:    %sub = fsub x86_fp80 %conv33, %div34
+  duplicate instruction:   %sub_dmr = fsub x86_fp80 %conv33, %div34
+  operand 0 before repair:   %conv33 = fpext double %mul32 to x86_fp80
+    replacing with:   %conv33_dmr = fpext double %mul32 to x86_fp80
+  operand 0 after repair:    %conv33_dmr = fpext double %mul32 to x86_fp80
+  operand 1 before repair:   %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
+    replacing with:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
+  operand 1 after repair:    %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
+After operand repair:
+  original instruction:    %sub = fsub x86_fp80 %conv33, %div34
+  duplicate instruction:   %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
 
 Before operand repair:
   original instruction:    %conv48 = fptrunc x86_fp80 %sub47 to double
@@ -4332,24 +4264,25 @@ After operand repair:
   duplicate instruction:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
 
 Before operand repair:
-  original instruction:    %conv18 = fptrunc x86_fp80 %23 to double
-  duplicate instruction:   %conv18_dmr = fptrunc x86_fp80 %23 to double
-  operand 0 before repair:   %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
-    replacing with:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
-  operand 0 after repair:    %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+  original instruction:    %arrayidx67 = getelementptr inbounds double, ptr %48, i64 0
+  duplicate instruction:   %arrayidx67_dmr = getelementptr inbounds double, ptr %48, i64 0
+  operand 0 before repair:   %48 = load ptr, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %48 = load ptr, ptr %x.addr, align 8
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %conv18 = fptrunc x86_fp80 %23 to double
-  duplicate instruction:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_3 to double
+  original instruction:    %arrayidx67 = getelementptr inbounds double, ptr %48, i64 0
+  duplicate instruction:   %arrayidx67_dmr = getelementptr inbounds double, ptr %48, i64 0
 
 Before operand repair:
-  original instruction:    %conv22 = fptrunc x86_fp80 %mul21 to double
-  duplicate instruction:   %conv22_dmr = fptrunc x86_fp80 %mul21 to double
-  operand 0 before repair:   %mul21 = fmul x86_fp80 %mul20, %29
-    replacing with:   %mul21_dmr = fmul x86_fp80 %mul20, %29
-  operand 0 after repair:    %mul21_dmr = fmul x86_fp80 %mul20, %29
+  original instruction:    %conv74 = fptrunc x86_fp80 %add73 to double
+  duplicate instruction:   %conv74_dmr = fptrunc x86_fp80 %add73 to double
+  operand 0 before repair:   %add73 = fadd x86_fp80 %conv72, %div70
+    replacing with:   %add73_dmr = fadd x86_fp80 %conv72_dmr, %div70_dmr
+  operand 0 after repair:    %add73_dmr = fadd x86_fp80 %conv72_dmr, %div70_dmr
 After operand repair:
-  original instruction:    %conv22 = fptrunc x86_fp80 %mul21 to double
-  duplicate instruction:   %conv22_dmr = fptrunc x86_fp80 %mul21_dmr to double
+  original instruction:    %conv74 = fptrunc x86_fp80 %add73 to double
+  duplicate instruction:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
 
 Before operand repair:
   original instruction:    %41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
@@ -4368,6 +4301,145 @@ declare double @llvm.fmuladd.f64(double, double, double) #3
 After operand repair:
   original instruction:    %41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
   duplicate instruction:   %dmr_copy_6 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54_dmr, double %40)
+
+Before operand repair:
+  original instruction:    %mul20 = fmul x86_fp80 %27, %28
+  duplicate instruction:   %mul20_dmr = fmul x86_fp80 %27, %28
+  operand 0 before repair:   %27 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %27 = load x86_fp80, ptr %Q, align 16
+  operand 1 before repair:   %28 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %28 = load x86_fp80, ptr %Q, align 16
+After operand repair:
+  original instruction:    %mul20 = fmul x86_fp80 %27, %28
+  duplicate instruction:   %mul20_dmr = fmul x86_fp80 %27, %28
+
+Before operand repair:
+  original instruction:    %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
+  duplicate instruction:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
+  operand 0 before repair:   %32 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %32 = load x86_fp80, ptr %a1, align 16
+  operand 1 before repair: x86_fp80 0xK4000C000000000000000
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %div34 = fdiv x86_fp80 %32, 0xK4000C000000000000000
+  duplicate instruction:   %div34_dmr = fdiv x86_fp80 %32, 0xK4000C000000000000000
+
+Before operand repair:
+  original instruction:    %arrayidx71 = getelementptr inbounds double, ptr %52, i64 0
+  duplicate instruction:   %arrayidx71_dmr = getelementptr inbounds double, ptr %52, i64 0
+  operand 0 before repair:   %52 = load ptr, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %52 = load ptr, ptr %x.addr, align 8
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %arrayidx71 = getelementptr inbounds double, ptr %52, i64 0
+  duplicate instruction:   %arrayidx71_dmr = getelementptr inbounds double, ptr %52, i64 0
+
+Before operand repair:
+  original instruction:    %div1 = fdiv double %2, %3
+  duplicate instruction:   %div1_dmr = fdiv double %2, %3
+  operand 0 before repair:   %2 = load double, ptr %c.addr, align 8
+    no duplicate found for defining instruction:   %2 = load double, ptr %c.addr, align 8
+  operand 1 before repair:   %3 = load double, ptr %a.addr, align 8
+    no duplicate found for defining instruction:   %3 = load double, ptr %a.addr, align 8
+After operand repair:
+  original instruction:    %div1 = fdiv double %2, %3
+  duplicate instruction:   %div1_dmr = fdiv double %2, %3
+
+Before operand repair:
+  original instruction:    %conv50 = fptrunc x86_fp80 %39 to double
+  duplicate instruction:   %conv50_dmr = fptrunc x86_fp80 %39 to double
+  operand 0 before repair:   %39 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %39 = load x86_fp80, ptr %Q, align 16
+After operand repair:
+  original instruction:    %conv50 = fptrunc x86_fp80 %39 to double
+  duplicate instruction:   %conv50_dmr = fptrunc x86_fp80 %39 to double
+
+Before operand repair:
+  original instruction:    %div42 = fdiv double %36, 3.000000e+00
+  duplicate instruction:   %div42_dmr = fdiv double %36, 3.000000e+00
+  operand 0 before repair:   %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+    replacing with:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+  operand 0 after repair:    %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+  operand 1 before repair: double 3.000000e+00
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %div42 = fdiv double %36, 3.000000e+00
+  duplicate instruction:   %div42_dmr = fdiv double %dmr_copy_7, 3.000000e+00
+
+Before operand repair:
+  original instruction:    %conv35 = fptrunc x86_fp80 %sub to double
+  duplicate instruction:   %conv35_dmr = fptrunc x86_fp80 %sub to double
+  operand 0 before repair:   %sub = fsub x86_fp80 %conv33, %div34
+    replacing with:   %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
+  operand 0 after repair:    %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
+After operand repair:
+  original instruction:    %conv35 = fptrunc x86_fp80 %sub to double
+  duplicate instruction:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+
+Before operand repair:
+  original instruction:    %17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
+  duplicate instruction:   %dmr_copy_1 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
+  operand 0 before repair: x86_fp80 0xK4003D800000000000000
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %16 = load x86_fp80, ptr %a3, align 16
+    no duplicate found for defining instruction:   %16 = load x86_fp80, ptr %a3, align 16
+  operand 2 before repair:   %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+    replacing with:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+  operand 2 after repair:    %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
+
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
+  duplicate instruction:   %dmr_copy_1 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %dmr_copy_0)
+
+Before operand repair:
+  original instruction:    %mul21 = fmul x86_fp80 %mul20, %29
+  duplicate instruction:   %mul21_dmr = fmul x86_fp80 %mul20, %29
+  operand 0 before repair:   %mul20 = fmul x86_fp80 %27, %28
+    replacing with:   %mul20_dmr = fmul x86_fp80 %27, %28
+  operand 0 after repair:    %mul20_dmr = fmul x86_fp80 %27, %28
+  operand 1 before repair:   %29 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %29 = load x86_fp80, ptr %Q, align 16
+After operand repair:
+  original instruction:    %mul21 = fmul x86_fp80 %mul20, %29
+  duplicate instruction:   %mul21_dmr = fmul x86_fp80 %mul20_dmr, %29
+
+Before operand repair:
+  original instruction:    %mul58 = fmul double %mul52, %call57
+  duplicate instruction:   %mul58_dmr = fmul double %mul52, %call57
+  operand 0 before repair:   %mul52 = fmul double -2.000000e+00, %call51
+    replacing with:   %mul52_dmr = fmul double -2.000000e+00, %call51
+  operand 0 after repair:    %mul52_dmr = fmul double -2.000000e+00, %call51
+  operand 1 before repair:   %call57 = call double @cos(double noundef %div56) #5
+    no duplicate found for defining instruction:   %call57 = call double @cos(double noundef %div56) #5
+After operand repair:
+  original instruction:    %mul58 = fmul double %mul52, %call57
+  duplicate instruction:   %mul58_dmr = fmul double %mul52_dmr, %call57
+
+Before operand repair:
+  original instruction:    %mul79 = fmul double %57, %conv77
+  duplicate instruction:   %mul79_dmr = fmul double %57, %conv77
+  operand 0 before repair:   %57 = load double, ptr %arrayidx78, align 8
+    no duplicate found for defining instruction:   %57 = load double, ptr %arrayidx78, align 8
+  operand 1 before repair:   %conv77 = sitofp i32 %cond to double
+    replacing with:   %conv77_dmr = sitofp i32 %cond to double
+  operand 1 after repair:    %conv77_dmr = sitofp i32 %cond to double
+After operand repair:
+  original instruction:    %mul79 = fmul double %57, %conv77
+  duplicate instruction:   %mul79_dmr = fmul double %57, %conv77_dmr
+
+Before operand repair:
+  original instruction:    %conv22 = fptrunc x86_fp80 %mul21 to double
+  duplicate instruction:   %conv22_dmr = fptrunc x86_fp80 %mul21 to double
+  operand 0 before repair:   %mul21 = fmul x86_fp80 %mul20, %29
+    replacing with:   %mul21_dmr = fmul x86_fp80 %mul20_dmr, %29
+  operand 0 after repair:    %mul21_dmr = fmul x86_fp80 %mul20_dmr, %29
+After operand repair:
+  original instruction:    %conv22 = fptrunc x86_fp80 %mul21 to double
+  duplicate instruction:   %conv22_dmr = fptrunc x86_fp80 %mul21_dmr to double
 
 Before operand repair:
   original instruction:    %mul = fmul x86_fp80 0xK40008000000000000000, %10
@@ -4392,16 +4464,22 @@ After operand repair:
   duplicate instruction:   %arrayidx_dmr = getelementptr inbounds double, ptr %33, i64 0
 
 Before operand repair:
-  original instruction:    %div42 = fdiv double %36, 3.000000e+00
-  duplicate instruction:   %div42_dmr = fdiv double %36, 3.000000e+00
-  operand 0 before repair:   %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
-    replacing with:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40_dmr, double %35)
-  operand 0 after repair:    %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40_dmr, double %35)
-  operand 1 before repair: double 3.000000e+00
+  original instruction:    %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+  duplicate instruction:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+  operand 0 before repair: double 2.000000e+00
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %mul40 = fmul double 4.000000e+00, %call39
+    replacing with:   %mul40_dmr = fmul double 4.000000e+00, %call39
+  operand 1 after repair:    %mul40_dmr = fmul double 4.000000e+00, %call39
+  operand 2 before repair:   %35 = load double, ptr %theta, align 8
+    no duplicate found for defining instruction:   %35 = load double, ptr %theta, align 8
+  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.fmuladd.f64(double, double, double) #3
+
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %div42 = fdiv double %36, 3.000000e+00
-  duplicate instruction:   %div42_dmr = fdiv double %dmr_copy_7, 3.000000e+00
+  original instruction:    %36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %35)
+  duplicate instruction:   %dmr_copy_7 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40_dmr, double %35)
 
 Before operand repair:
   original instruction:    %mul29 = fmul double -2.000000e+00, %call28
@@ -4425,69 +4503,6 @@ After operand repair:
   duplicate instruction:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
 
 Before operand repair:
-  original instruction:    %arrayidx78 = getelementptr inbounds double, ptr %56, i64 0
-  duplicate instruction:   %arrayidx78_dmr = getelementptr inbounds double, ptr %56, i64 0
-  operand 0 before repair:   %56 = load ptr, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %56 = load ptr, ptr %x.addr, align 8
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %arrayidx78 = getelementptr inbounds double, ptr %56, i64 0
-  duplicate instruction:   %arrayidx78_dmr = getelementptr inbounds double, ptr %56, i64 0
-
-Before operand repair:
-  original instruction:    %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
-  duplicate instruction:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
-  operand 0 before repair:   %18 = load x86_fp80, ptr %R, align 16
-    no duplicate found for defining instruction:   %18 = load x86_fp80, ptr %R, align 16
-  operand 1 before repair:   %19 = load x86_fp80, ptr %R, align 16
-    no duplicate found for defining instruction:   %19 = load x86_fp80, ptr %R, align 16
-  operand 2 before repair:   %neg17 = fneg x86_fp80 %mul16
-    replacing with:   %neg17_dmr = fneg x86_fp80 %mul16_dmr
-  operand 2 after repair:    %neg17_dmr = fneg x86_fp80 %mul16_dmr
-  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
-
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
-  duplicate instruction:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17_dmr)
-
-Before operand repair:
-  original instruction:    %arrayidx71 = getelementptr inbounds double, ptr %52, i64 0
-  duplicate instruction:   %arrayidx71_dmr = getelementptr inbounds double, ptr %52, i64 0
-  operand 0 before repair:   %52 = load ptr, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %52 = load ptr, ptr %x.addr, align 8
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %arrayidx71 = getelementptr inbounds double, ptr %52, i64 0
-  duplicate instruction:   %arrayidx71_dmr = getelementptr inbounds double, ptr %52, i64 0
-
-Before operand repair:
-  original instruction:    %div56 = fdiv double %41, 3.000000e+00
-  duplicate instruction:   %div56_dmr = fdiv double %41, 3.000000e+00
-  operand 0 before repair:   %41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %40)
-    replacing with:   %dmr_copy_6 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54_dmr, double %40)
-  operand 0 after repair:    %dmr_copy_6 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54_dmr, double %40)
-  operand 1 before repair: double 3.000000e+00
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div56 = fdiv double %41, 3.000000e+00
-  duplicate instruction:   %div56_dmr = fdiv double %dmr_copy_6, 3.000000e+00
-
-Before operand repair:
-  original instruction:    %div1 = fdiv double %2, %3
-  duplicate instruction:   %div1_dmr = fdiv double %2, %3
-  operand 0 before repair:   %2 = load double, ptr %c.addr, align 8
-    no duplicate found for defining instruction:   %2 = load double, ptr %c.addr, align 8
-  operand 1 before repair:   %3 = load double, ptr %a.addr, align 8
-    no duplicate found for defining instruction:   %3 = load double, ptr %a.addr, align 8
-After operand repair:
-  original instruction:    %div1 = fdiv double %2, %3
-  duplicate instruction:   %div1_dmr = fdiv double %2, %3
-
-Before operand repair:
   original instruction:    %cmp75 = fcmp olt x86_fp80 %54, 0xK00000000000000000000
   duplicate instruction:   %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
   operand 0 before repair:   %54 = load x86_fp80, ptr %R, align 16
@@ -4499,78 +4514,142 @@ After operand repair:
   duplicate instruction:   %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
 
 Before operand repair:
-  original instruction:    %mul40 = fmul double 4.000000e+00, %call39
-  duplicate instruction:   %mul40_dmr = fmul double 4.000000e+00, %call39
-  operand 0 before repair: double 4.000000e+00
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %call39 = call double @atan(double noundef 1.000000e+00) #5
-    no duplicate found for defining instruction:   %call39 = call double @atan(double noundef 1.000000e+00) #5
+  original instruction:    %conv36 = fptrunc x86_fp80 %34 to double
+  duplicate instruction:   %conv36_dmr = fptrunc x86_fp80 %34 to double
+  operand 0 before repair:   %34 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %34 = load x86_fp80, ptr %Q, align 16
 After operand repair:
-  original instruction:    %mul40 = fmul double 4.000000e+00, %call39
-  duplicate instruction:   %mul40_dmr = fmul double 4.000000e+00, %call39
+  original instruction:    %conv36 = fptrunc x86_fp80 %34 to double
+  duplicate instruction:   %conv36_dmr = fptrunc x86_fp80 %34 to double
 
 Before operand repair:
-  original instruction:    %conv35 = fptrunc x86_fp80 %sub to double
-  duplicate instruction:   %conv35_dmr = fptrunc x86_fp80 %sub to double
-  operand 0 before repair:   %sub = fsub x86_fp80 %conv33, %div34
-    replacing with:   %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
-  operand 0 after repair:    %sub_dmr = fsub x86_fp80 %conv33_dmr, %div34_dmr
+  original instruction:    %conv = fpext double %div to x86_fp80
+  duplicate instruction:   %conv_dmr = fpext double %div to x86_fp80
+  operand 0 before repair:   %div = fdiv double %0, %1
+    replacing with:   %div_dmr = fdiv double %0, %1
+  operand 0 after repair:    %div_dmr = fdiv double %0, %1
 After operand repair:
-  original instruction:    %conv35 = fptrunc x86_fp80 %sub to double
-  duplicate instruction:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+  original instruction:    %conv = fpext double %div to x86_fp80
+  duplicate instruction:   %conv_dmr = fpext double %div_dmr to x86_fp80
 
 Before operand repair:
-  original instruction:    %17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
-  duplicate instruction:   %dmr_copy_1 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
-  operand 0 before repair: x86_fp80 0xK4003D800000000000000
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %16 = load x86_fp80, ptr %a3, align 16
-    no duplicate found for defining instruction:   %16 = load x86_fp80, ptr %a3, align 16
-  operand 2 before repair:   %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
-    replacing with:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7_dmr, x86_fp80 %12, x86_fp80 %neg11_dmr)
-  operand 2 after repair:    %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7_dmr, x86_fp80 %12, x86_fp80 %neg11_dmr)
-  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
-
-    no instruction duplicate (constant or argument)
+  original instruction:    %mul44 = fmul double %mul38, %call43
+  duplicate instruction:   %mul44_dmr = fmul double %mul38, %call43
+  operand 0 before repair:   %mul38 = fmul double -2.000000e+00, %call37
+    replacing with:   %mul38_dmr = fmul double -2.000000e+00, %call37
+  operand 0 after repair:    %mul38_dmr = fmul double -2.000000e+00, %call37
+  operand 1 before repair:   %call43 = call double @cos(double noundef %div42) #5
+    no duplicate found for defining instruction:   %call43 = call double @cos(double noundef %div42) #5
 After operand repair:
-  original instruction:    %17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %15)
-  duplicate instruction:   %dmr_copy_1 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %16, x86_fp80 %dmr_copy_0)
+  original instruction:    %mul44 = fmul double %mul38, %call43
+  duplicate instruction:   %mul44_dmr = fmul double %mul38_dmr, %call43
 
 Before operand repair:
-  original instruction:    %mul21 = fmul x86_fp80 %mul20, %29
-  duplicate instruction:   %mul21_dmr = fmul x86_fp80 %mul20, %29
-  operand 0 before repair:   %mul20 = fmul x86_fp80 %27, %28
-    replacing with:   %mul20_dmr = fmul x86_fp80 %27, %28
-  operand 0 after repair:    %mul20_dmr = fmul x86_fp80 %27, %28
-  operand 1 before repair:   %29 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %29 = load x86_fp80, ptr %Q, align 16
+  original instruction:    %conv69 = fpext double %51 to x86_fp80
+  duplicate instruction:   %conv69_dmr = fpext double %51 to x86_fp80
+  operand 0 before repair:   %51 = load double, ptr %arrayidx68, align 8
+    no duplicate found for defining instruction:   %51 = load double, ptr %arrayidx68, align 8
 After operand repair:
-  original instruction:    %mul21 = fmul x86_fp80 %mul20, %29
-  duplicate instruction:   %mul21_dmr = fmul x86_fp80 %mul20_dmr, %29
+  original instruction:    %conv69 = fpext double %51 to x86_fp80
+  duplicate instruction:   %conv69_dmr = fpext double %51 to x86_fp80
 
 Before operand repair:
-  original instruction:    %arrayidx49 = getelementptr inbounds double, ptr %38, i64 1
-  duplicate instruction:   %arrayidx49_dmr = getelementptr inbounds double, ptr %38, i64 1
-  operand 0 before repair:   %38 = load ptr, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %38 = load ptr, ptr %x.addr, align 8
-  operand 1 before repair: i64 1
+  original instruction:    %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
+  duplicate instruction:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
+  operand 0 before repair:   %42 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %42 = load x86_fp80, ptr %a1, align 16
+  operand 1 before repair: x86_fp80 0xK4000C000000000000000
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %arrayidx49 = getelementptr inbounds double, ptr %38, i64 1
-  duplicate instruction:   %arrayidx49_dmr = getelementptr inbounds double, ptr %38, i64 1
+  original instruction:    %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
+  duplicate instruction:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
 
 Before operand repair:
-  original instruction:    %mul79 = fmul double %57, %conv77
-  duplicate instruction:   %mul79_dmr = fmul double %57, %conv77
-  operand 0 before repair:   %57 = load double, ptr %arrayidx78, align 8
-    no duplicate found for defining instruction:   %57 = load double, ptr %arrayidx78, align 8
-  operand 1 before repair:   %conv77 = sitofp i32 %cond to double
-    replacing with:   %conv77_dmr = sitofp i32 %cond_dmr to double
-  operand 1 after repair:    %conv77_dmr = sitofp i32 %cond_dmr to double
+  original instruction:    %neg11 = fneg x86_fp80 %mul10
+  duplicate instruction:   %neg11_dmr = fneg x86_fp80 %mul10
+  operand 0 before repair:   %mul10 = fmul x86_fp80 %mul9, %14
+    replacing with:   %mul10_dmr = fmul x86_fp80 %mul9_dmr, %14
+  operand 0 after repair:    %mul10_dmr = fmul x86_fp80 %mul9_dmr, %14
 After operand repair:
-  original instruction:    %mul79 = fmul double %57, %conv77
-  duplicate instruction:   %mul79_dmr = fmul double %57, %conv77_dmr
+  original instruction:    %neg11 = fneg x86_fp80 %mul10
+  duplicate instruction:   %neg11_dmr = fneg x86_fp80 %mul10_dmr
+
+Before operand repair:
+  original instruction:    %conv45 = fpext double %mul44 to x86_fp80
+  duplicate instruction:   %conv45_dmr = fpext double %mul44 to x86_fp80
+  operand 0 before repair:   %mul44 = fmul double %mul38, %call43
+    replacing with:   %mul44_dmr = fmul double %mul38_dmr, %call43
+  operand 0 after repair:    %mul44_dmr = fmul double %mul38_dmr, %call43
+After operand repair:
+  original instruction:    %conv45 = fpext double %mul44 to x86_fp80
+  duplicate instruction:   %conv45_dmr = fpext double %mul44_dmr to x86_fp80
+
+Before operand repair:
+  original instruction:    %47 = call double @llvm.fabs.f64(double %conv65)
+  duplicate instruction:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65)
+  operand 0 before repair:   %conv65 = fptrunc x86_fp80 %46 to double
+    replacing with:   %conv65_dmr = fptrunc x86_fp80 %46 to double
+  operand 0 after repair:    %conv65_dmr = fptrunc x86_fp80 %46 to double
+  operand 1 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.fabs.f64(double) #3
+
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %47 = call double @llvm.fabs.f64(double %conv65)
+  duplicate instruction:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65_dmr)
+
+Before operand repair:
+  original instruction:    %mul52 = fmul double -2.000000e+00, %call51
+  duplicate instruction:   %mul52_dmr = fmul double -2.000000e+00, %call51
+  operand 0 before repair: double -2.000000e+00
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %call51 = call double @sqrt(double noundef %conv50) #5
+    no duplicate found for defining instruction:   %call51 = call double @sqrt(double noundef %conv50) #5
+After operand repair:
+  original instruction:    %mul52 = fmul double -2.000000e+00, %call51
+  duplicate instruction:   %mul52_dmr = fmul double -2.000000e+00, %call51
+
+Before operand repair:
+  original instruction:    %55 = zext i1 %cmp75 to i64
+  duplicate instruction:   %dmr_copy_4 = zext i1 %cmp75 to i64
+  operand 0 before repair:   %cmp75 = fcmp olt x86_fp80 %54, 0xK00000000000000000000
+    replacing with:   %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
+  operand 0 after repair:    %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
+After operand repair:
+  original instruction:    %55 = zext i1 %cmp75 to i64
+  duplicate instruction:   %dmr_copy_4 = zext i1 %cmp75_dmr to i64
+
+Before operand repair:
+  original instruction:    %cmp = fcmp ole double %24, 0.000000e+00
+  duplicate instruction:   %cmp_dmr = fcmp ole double %24, 0.000000e+00
+  operand 0 before repair:   %24 = load double, ptr %R2_Q3, align 8
+    no duplicate found for defining instruction:   %24 = load double, ptr %R2_Q3, align 8
+  operand 1 before repair: double 0.000000e+00
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %cmp = fcmp ole double %24, 0.000000e+00
+  duplicate instruction:   %cmp_dmr = fcmp ole double %24, 0.000000e+00
+
+Before operand repair:
+  original instruction:    %div30 = fdiv double %31, 3.000000e+00
+  duplicate instruction:   %div30_dmr = fdiv double %31, 3.000000e+00
+  operand 0 before repair:   %31 = load double, ptr %theta, align 8
+    no duplicate found for defining instruction:   %31 = load double, ptr %theta, align 8
+  operand 1 before repair: double 3.000000e+00
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %div30 = fdiv double %31, 3.000000e+00
+  duplicate instruction:   %div30_dmr = fdiv double %31, 3.000000e+00
+
+Before operand repair:
+  original instruction:    %conv18 = fptrunc x86_fp80 %23 to double
+  duplicate instruction:   %conv18_dmr = fptrunc x86_fp80 %23 to double
+  operand 0 before repair:   %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+    replacing with:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+  operand 0 after repair:    %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+After operand repair:
+  original instruction:    %conv18 = fptrunc x86_fp80 %23 to double
+  duplicate instruction:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_3 to double
 
 Before operand repair:
   original instruction:    %div70 = fdiv x86_fp80 %49, %conv69
@@ -4585,21 +4664,11 @@ After operand repair:
   duplicate instruction:   %div70_dmr = fdiv x86_fp80 %49, %conv69_dmr
 
 Before operand repair:
-  original instruction:    %conv62 = fptrunc x86_fp80 %sub61 to double
-  duplicate instruction:   %conv62_dmr = fptrunc x86_fp80 %sub61 to double
-  operand 0 before repair:   %sub61 = fsub x86_fp80 %conv59, %div60
-    replacing with:   %sub61_dmr = fsub x86_fp80 %conv59, %div60
-  operand 0 after repair:    %sub61_dmr = fsub x86_fp80 %conv59, %div60
-After operand repair:
-  original instruction:    %conv62 = fptrunc x86_fp80 %sub61 to double
-  duplicate instruction:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
-
-Before operand repair:
   original instruction:    %div6 = fdiv x86_fp80 %9, 0xK40029000000000000000
   duplicate instruction:   %div6_dmr = fdiv x86_fp80 %9, 0xK40029000000000000000
   operand 0 before repair:   %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
-    replacing with:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
-  operand 0 after repair:    %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
+    replacing with:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg_dmr)
+  operand 0 after repair:    %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg_dmr)
   operand 1 before repair: x86_fp80 0xK40029000000000000000
     no instruction duplicate (constant or argument)
 After operand repair:
@@ -4621,6 +4690,27 @@ After operand repair:
   duplicate instruction:   %cond_dmr = select i1 %cmp75_dmr, i32 1, i32 -1
 
 Before operand repair:
+  original instruction:    %arrayidx78 = getelementptr inbounds double, ptr %56, i64 0
+  duplicate instruction:   %arrayidx78_dmr = getelementptr inbounds double, ptr %56, i64 0
+  operand 0 before repair:   %56 = load ptr, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %56 = load ptr, ptr %x.addr, align 8
+  operand 1 before repair: i64 0
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %arrayidx78 = getelementptr inbounds double, ptr %56, i64 0
+  duplicate instruction:   %arrayidx78_dmr = getelementptr inbounds double, ptr %56, i64 0
+
+Before operand repair:
+  original instruction:    %conv59 = fpext double %mul58 to x86_fp80
+  duplicate instruction:   %conv59_dmr = fpext double %mul58 to x86_fp80
+  operand 0 before repair:   %mul58 = fmul double %mul52, %call57
+    replacing with:   %mul58_dmr = fmul double %mul52_dmr, %call57
+  operand 0 after repair:    %mul58_dmr = fmul double %mul52_dmr, %call57
+After operand repair:
+  original instruction:    %conv59 = fpext double %mul58 to x86_fp80
+  duplicate instruction:   %conv59_dmr = fpext double %mul58_dmr to x86_fp80
+
+Before operand repair:
   original instruction:    %conv23 = fpext double %call to x86_fp80
   duplicate instruction:   %conv23_dmr = fpext double %call to x86_fp80
   operand 0 before repair:   %call = call double @sqrt(double noundef %conv22) #5
@@ -4640,27 +4730,16 @@ After operand repair:
   duplicate instruction:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
 
 Before operand repair:
-  original instruction:    %sub61 = fsub x86_fp80 %conv59, %div60
-  duplicate instruction:   %sub61_dmr = fsub x86_fp80 %conv59, %div60
-  operand 0 before repair:   %conv59 = fpext double %mul58 to x86_fp80
-    replacing with:   %conv59_dmr = fpext double %mul58 to x86_fp80
-  operand 0 after repair:    %conv59_dmr = fpext double %mul58 to x86_fp80
-  operand 1 before repair:   %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
-    replacing with:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
-  operand 1 after repair:    %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
+  original instruction:    %div24 = fdiv x86_fp80 %26, %conv23
+  duplicate instruction:   %div24_dmr = fdiv x86_fp80 %26, %conv23
+  operand 0 before repair:   %26 = load x86_fp80, ptr %R, align 16
+    no duplicate found for defining instruction:   %26 = load x86_fp80, ptr %R, align 16
+  operand 1 before repair:   %conv23 = fpext double %call to x86_fp80
+    replacing with:   %conv23_dmr = fpext double %call to x86_fp80
+  operand 1 after repair:    %conv23_dmr = fpext double %call to x86_fp80
 After operand repair:
-  original instruction:    %sub61 = fsub x86_fp80 %conv59, %div60
-  duplicate instruction:   %sub61_dmr = fsub x86_fp80 %conv59_dmr, %div60_dmr
-
-Before operand repair:
-  original instruction:    %conv = fpext double %div to x86_fp80
-  duplicate instruction:   %conv_dmr = fpext double %div to x86_fp80
-  operand 0 before repair:   %div = fdiv double %0, %1
-    replacing with:   %div_dmr = fdiv double %0, %1
-  operand 0 after repair:    %div_dmr = fdiv double %0, %1
-After operand repair:
-  original instruction:    %conv = fpext double %div to x86_fp80
-  duplicate instruction:   %conv_dmr = fpext double %div_dmr to x86_fp80
+  original instruction:    %div24 = fdiv x86_fp80 %26, %conv23
+  duplicate instruction:   %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
 
 Before operand repair:
   original instruction:    %arrayidx63 = getelementptr inbounds double, ptr %43, i64 2
@@ -4674,61 +4753,6 @@ After operand repair:
   duplicate instruction:   %arrayidx63_dmr = getelementptr inbounds double, ptr %43, i64 2
 
 Before operand repair:
-  original instruction:    %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
-  duplicate instruction:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
-  operand 0 before repair:   %37 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %37 = load x86_fp80, ptr %a1, align 16
-  operand 1 before repair: x86_fp80 0xK4000C000000000000000
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
-  duplicate instruction:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
-
-Before operand repair:
-  original instruction:    %conv69 = fpext double %51 to x86_fp80
-  duplicate instruction:   %conv69_dmr = fpext double %51 to x86_fp80
-  operand 0 before repair:   %51 = load double, ptr %arrayidx68, align 8
-    no duplicate found for defining instruction:   %51 = load double, ptr %arrayidx68, align 8
-After operand repair:
-  original instruction:    %conv69 = fpext double %51 to x86_fp80
-  duplicate instruction:   %conv69_dmr = fpext double %51 to x86_fp80
-
-Before operand repair:
-  original instruction:    %neg11 = fneg x86_fp80 %mul10
-  duplicate instruction:   %neg11_dmr = fneg x86_fp80 %mul10
-  operand 0 before repair:   %mul10 = fmul x86_fp80 %mul9, %14
-    replacing with:   %mul10_dmr = fmul x86_fp80 %mul9, %14
-  operand 0 after repair:    %mul10_dmr = fmul x86_fp80 %mul9, %14
-After operand repair:
-  original instruction:    %neg11 = fneg x86_fp80 %mul10
-  duplicate instruction:   %neg11_dmr = fneg x86_fp80 %mul10_dmr
-
-Before operand repair:
-  original instruction:    %add = fadd double %call64, %47
-  duplicate instruction:   %add_dmr = fadd double %call64, %47
-  operand 0 before repair:   %call64 = call double @sqrt(double noundef %45) #5
-    no duplicate found for defining instruction:   %call64 = call double @sqrt(double noundef %45) #5
-  operand 1 before repair:   %47 = call double @llvm.fabs.f64(double %conv65)
-    replacing with:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65)
-  operand 1 after repair:    %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65)
-After operand repair:
-  original instruction:    %add = fadd double %call64, %47
-  duplicate instruction:   %add_dmr = fadd double %call64, %dmr_copy_5
-
-Before operand repair:
-  original instruction:    %sub47 = fsub x86_fp80 %conv45, %div46
-  duplicate instruction:   %sub47_dmr = fsub x86_fp80 %conv45, %div46
-  operand 0 before repair:   %conv45 = fpext double %mul44 to x86_fp80
-    replacing with:   %conv45_dmr = fpext double %mul44 to x86_fp80
-  operand 0 after repair:    %conv45_dmr = fpext double %mul44 to x86_fp80
-  operand 1 before repair:   %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
-    replacing with:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
-  operand 1 after repair:    %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
-After operand repair:
-  original instruction:    %sub47 = fsub x86_fp80 %conv45, %div46
-  duplicate instruction:   %sub47_dmr = fsub x86_fp80 %conv45_dmr, %div46_dmr
-
-Before operand repair:
   original instruction:    %mul38 = fmul double -2.000000e+00, %call37
   duplicate instruction:   %mul38_dmr = fmul double -2.000000e+00, %call37
   operand 0 before repair: double -2.000000e+00
@@ -4740,61 +4764,121 @@ After operand repair:
   duplicate instruction:   %mul38_dmr = fmul double -2.000000e+00, %call37
 
 Before operand repair:
-  original instruction:    %55 = zext i1 %cmp75 to i64
-  duplicate instruction:   %dmr_copy_4 = zext i1 %cmp75 to i64
-  operand 0 before repair:   %cmp75 = fcmp olt x86_fp80 %54, 0xK00000000000000000000
-    replacing with:   %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
-  operand 0 after repair:    %cmp75_dmr = fcmp olt x86_fp80 %54, 0xK00000000000000000000
-After operand repair:
-  original instruction:    %55 = zext i1 %cmp75 to i64
-  duplicate instruction:   %dmr_copy_4 = zext i1 %cmp75_dmr to i64
-
-Before operand repair:
-  original instruction:    %47 = call double @llvm.fabs.f64(double %conv65)
-  duplicate instruction:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65)
-  operand 0 before repair:   %conv65 = fptrunc x86_fp80 %46 to double
-    replacing with:   %conv65_dmr = fptrunc x86_fp80 %46 to double
-  operand 0 after repair:    %conv65_dmr = fptrunc x86_fp80 %46 to double
-  operand 1 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.fabs.f64(double) #3
-
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %47 = call double @llvm.fabs.f64(double %conv65)
-  duplicate instruction:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65_dmr)
-
-Before operand repair:
-  original instruction:    %div30 = fdiv double %31, 3.000000e+00
-  duplicate instruction:   %div30_dmr = fdiv double %31, 3.000000e+00
-  operand 0 before repair:   %31 = load double, ptr %theta, align 8
-    no duplicate found for defining instruction:   %31 = load double, ptr %theta, align 8
-  operand 1 before repair: double 3.000000e+00
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div30 = fdiv double %31, 3.000000e+00
-  duplicate instruction:   %div30_dmr = fdiv double %31, 3.000000e+00
-
-Before operand repair:
-  original instruction:    %cmp = fcmp ole double %24, 0.000000e+00
-  duplicate instruction:   %cmp_dmr = fcmp ole double %24, 0.000000e+00
-  operand 0 before repair:   %24 = load double, ptr %R2_Q3, align 8
-    no duplicate found for defining instruction:   %24 = load double, ptr %R2_Q3, align 8
-  operand 1 before repair: double 0.000000e+00
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %cmp = fcmp ole double %24, 0.000000e+00
-  duplicate instruction:   %cmp_dmr = fcmp ole double %24, 0.000000e+00
-
-Before operand repair:
-  original instruction:    %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
-  duplicate instruction:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
-  operand 0 before repair:   %58 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %58 = load x86_fp80, ptr %a1, align 16
+  original instruction:    %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
+  duplicate instruction:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
+  operand 0 before repair:   %37 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %37 = load x86_fp80, ptr %a1, align 16
   operand 1 before repair: x86_fp80 0xK4000C000000000000000
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
-  duplicate instruction:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  original instruction:    %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
+  duplicate instruction:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
+
+Before operand repair:
+  original instruction:    %sub83 = fsub x86_fp80 %conv82, %div80
+  duplicate instruction:   %sub83_dmr = fsub x86_fp80 %conv82, %div80
+  operand 0 before repair:   %conv82 = fpext double %60 to x86_fp80
+    replacing with:   %conv82_dmr = fpext double %60 to x86_fp80
+  operand 0 after repair:    %conv82_dmr = fpext double %60 to x86_fp80
+  operand 1 before repair:   %div80 = fdiv x86_fp80 %58, 0xK4000C000000000000000
+    replacing with:   %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+  operand 1 after repair:    %div80_dmr = fdiv x86_fp80 %58, 0xK4000C000000000000000
+After operand repair:
+  original instruction:    %sub83 = fsub x86_fp80 %conv82, %div80
+  duplicate instruction:   %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
+
+Before operand repair:
+  original instruction:    %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+  duplicate instruction:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+  operand 0 before repair:   %18 = load x86_fp80, ptr %R, align 16
+    no duplicate found for defining instruction:   %18 = load x86_fp80, ptr %R, align 16
+  operand 1 before repair:   %19 = load x86_fp80, ptr %R, align 16
+    no duplicate found for defining instruction:   %19 = load x86_fp80, ptr %R, align 16
+  operand 2 before repair:   %neg17 = fneg x86_fp80 %mul16
+    replacing with:   %neg17_dmr = fneg x86_fp80 %mul16
+  operand 2 after repair:    %neg17_dmr = fneg x86_fp80 %mul16
+  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
+
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17)
+  duplicate instruction:   %dmr_copy_3 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %18, x86_fp80 %19, x86_fp80 %neg17_dmr)
+
+Before operand repair:
+  original instruction:    %add = fadd double %call64, %47
+  duplicate instruction:   %add_dmr = fadd double %call64, %47
+  operand 0 before repair:   %call64 = call double @sqrt(double noundef %45) #5
+    no duplicate found for defining instruction:   %call64 = call double @sqrt(double noundef %45) #5
+  operand 1 before repair:   %47 = call double @llvm.fabs.f64(double %conv65)
+    replacing with:   %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65_dmr)
+  operand 1 after repair:    %dmr_copy_5 = call double @llvm.fabs.f64(double %conv65_dmr)
+After operand repair:
+  original instruction:    %add = fadd double %call64, %47
+  duplicate instruction:   %add_dmr = fadd double %call64, %dmr_copy_5
+
+Before operand repair:
+  original instruction:    %sub47 = fsub x86_fp80 %conv45, %div46
+  duplicate instruction:   %sub47_dmr = fsub x86_fp80 %conv45, %div46
+  operand 0 before repair:   %conv45 = fpext double %mul44 to x86_fp80
+    replacing with:   %conv45_dmr = fpext double %mul44_dmr to x86_fp80
+  operand 0 after repair:    %conv45_dmr = fpext double %mul44_dmr to x86_fp80
+  operand 1 before repair:   %div46 = fdiv x86_fp80 %37, 0xK4000C000000000000000
+    replacing with:   %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
+  operand 1 after repair:    %div46_dmr = fdiv x86_fp80 %37, 0xK4000C000000000000000
+After operand repair:
+  original instruction:    %sub47 = fsub x86_fp80 %conv45, %div46
+  duplicate instruction:   %sub47_dmr = fsub x86_fp80 %conv45_dmr, %div46_dmr
+
+Before operand repair:
+  original instruction:    %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+  duplicate instruction:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+  operand 0 before repair:   %mul7 = fmul x86_fp80 %mul, %11
+    replacing with:   %mul7_dmr = fmul x86_fp80 %mul_dmr, %11
+  operand 0 after repair:    %mul7_dmr = fmul x86_fp80 %mul_dmr, %11
+  operand 1 before repair:   %12 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %12 = load x86_fp80, ptr %a1, align 16
+  operand 2 before repair:   %neg11 = fneg x86_fp80 %mul10
+    replacing with:   %neg11_dmr = fneg x86_fp80 %mul10_dmr
+  operand 2 after repair:    %neg11_dmr = fneg x86_fp80 %mul10_dmr
+  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
+
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %12, x86_fp80 %neg11)
+  duplicate instruction:   %dmr_copy_0 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7_dmr, x86_fp80 %12, x86_fp80 %neg11_dmr)
+
+Before operand repair:
+  original instruction:    %conv25 = fptrunc x86_fp80 %div24 to double
+  duplicate instruction:   %conv25_dmr = fptrunc x86_fp80 %div24 to double
+  operand 0 before repair:   %div24 = fdiv x86_fp80 %26, %conv23
+    replacing with:   %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
+  operand 0 after repair:    %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
+After operand repair:
+  original instruction:    %conv25 = fptrunc x86_fp80 %div24 to double
+  duplicate instruction:   %conv25_dmr = fptrunc x86_fp80 %div24_dmr to double
+
+Before operand repair:
+  original instruction:    %conv84 = fptrunc x86_fp80 %sub83 to double
+  duplicate instruction:   %conv84_dmr = fptrunc x86_fp80 %sub83 to double
+  operand 0 before repair:   %sub83 = fsub x86_fp80 %conv82, %div80
+    replacing with:   %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
+  operand 0 after repair:    %sub83_dmr = fsub x86_fp80 %conv82_dmr, %div80_dmr
+After operand repair:
+  original instruction:    %conv84 = fptrunc x86_fp80 %sub83 to double
+  duplicate instruction:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+
+Before operand repair:
+  original instruction:    %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
+  duplicate instruction:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
+  operand 0 before repair: x86_fp80 0xK40029000000000000000
+    no instruction duplicate (constant or argument)
+  operand 1 before repair:   %13 = load x86_fp80, ptr %a1, align 16
+    no duplicate found for defining instruction:   %13 = load x86_fp80, ptr %a1, align 16
+After operand repair:
+  original instruction:    %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
+  duplicate instruction:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
 
 Before operand repair:
   original instruction:    %mul54 = fmul double 4.000000e+00, %call53
@@ -4808,6 +4892,16 @@ After operand repair:
   duplicate instruction:   %mul54_dmr = fmul double 4.000000e+00, %call53
 
 Before operand repair:
+  original instruction:    %neg17 = fneg x86_fp80 %mul16
+  duplicate instruction:   %neg17_dmr = fneg x86_fp80 %mul16
+  operand 0 before repair:   %mul16 = fmul x86_fp80 %mul15, %22
+    replacing with:   %mul16_dmr = fmul x86_fp80 %mul15, %22
+  operand 0 after repair:    %mul16_dmr = fmul x86_fp80 %mul15, %22
+After operand repair:
+  original instruction:    %neg17 = fneg x86_fp80 %mul16
+  duplicate instruction:   %neg17_dmr = fneg x86_fp80 %mul16_dmr
+
+Before operand repair:
   original instruction:    %arrayidx68 = getelementptr inbounds double, ptr %50, i64 0
   duplicate instruction:   %arrayidx68_dmr = getelementptr inbounds double, ptr %50, i64 0
   operand 0 before repair:   %50 = load ptr, ptr %x.addr, align 8
@@ -4817,6 +4911,37 @@ Before operand repair:
 After operand repair:
   original instruction:    %arrayidx68 = getelementptr inbounds double, ptr %50, i64 0
   duplicate instruction:   %arrayidx68_dmr = getelementptr inbounds double, ptr %50, i64 0
+
+Before operand repair:
+  original instruction:    %conv82 = fpext double %60 to x86_fp80
+  duplicate instruction:   %conv82_dmr = fpext double %60 to x86_fp80
+  operand 0 before repair:   %60 = load double, ptr %arrayidx81, align 8
+    no duplicate found for defining instruction:   %60 = load double, ptr %arrayidx81, align 8
+After operand repair:
+  original instruction:    %conv82 = fpext double %60 to x86_fp80
+  duplicate instruction:   %conv82_dmr = fpext double %60 to x86_fp80
+
+Before operand repair:
+  original instruction:    %conv62 = fptrunc x86_fp80 %sub61 to double
+  duplicate instruction:   %conv62_dmr = fptrunc x86_fp80 %sub61 to double
+  operand 0 before repair:   %sub61 = fsub x86_fp80 %conv59, %div60
+    replacing with:   %sub61_dmr = fsub x86_fp80 %conv59, %div60
+  operand 0 after repair:    %sub61_dmr = fsub x86_fp80 %conv59, %div60
+After operand repair:
+  original instruction:    %conv62 = fptrunc x86_fp80 %sub61 to double
+  duplicate instruction:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+
+Before operand repair:
+  original instruction:    %mul16 = fmul x86_fp80 %mul15, %22
+  duplicate instruction:   %mul16_dmr = fmul x86_fp80 %mul15, %22
+  operand 0 before repair:   %mul15 = fmul x86_fp80 %20, %21
+    replacing with:   %mul15_dmr = fmul x86_fp80 %20, %21
+  operand 0 after repair:    %mul15_dmr = fmul x86_fp80 %20, %21
+  operand 1 before repair:   %22 = load x86_fp80, ptr %Q, align 16
+    no duplicate found for defining instruction:   %22 = load x86_fp80, ptr %Q, align 16
+After operand repair:
+  original instruction:    %mul16 = fmul x86_fp80 %mul15, %22
+  duplicate instruction:   %mul16_dmr = fmul x86_fp80 %mul15_dmr, %22
 
 Before operand repair:
   original instruction:    %neg = fneg x86_fp80 %mul5
@@ -4848,6 +4973,16 @@ After operand repair:
   duplicate instruction:   %conv65_dmr = fptrunc x86_fp80 %46 to double
 
 Before operand repair:
+  original instruction:    %conv77 = sitofp i32 %cond to double
+  duplicate instruction:   %conv77_dmr = sitofp i32 %cond to double
+  operand 0 before repair:   %cond = select i1 %cmp75, i32 1, i32 -1
+    replacing with:   %cond_dmr = select i1 %cmp75_dmr, i32 1, i32 -1
+  operand 0 after repair:    %cond_dmr = select i1 %cmp75_dmr, i32 1, i32 -1
+After operand repair:
+  original instruction:    %conv77 = sitofp i32 %cond to double
+  duplicate instruction:   %conv77_dmr = sitofp i32 %cond_dmr to double
+
+Before operand repair:
   original instruction:    %conv72 = fpext double %53 to x86_fp80
   duplicate instruction:   %conv72_dmr = fpext double %53 to x86_fp80
   operand 0 before repair:   %53 = load double, ptr %arrayidx71, align 8
@@ -4868,16 +5003,6 @@ After operand repair:
   duplicate instruction:   %div_dmr = fdiv double %0, %1
 
 Before operand repair:
-  original instruction:    %conv59 = fpext double %mul58 to x86_fp80
-  duplicate instruction:   %conv59_dmr = fpext double %mul58 to x86_fp80
-  operand 0 before repair:   %mul58 = fmul double %mul52, %call57
-    replacing with:   %mul58_dmr = fmul double %mul52_dmr, %call57
-  operand 0 after repair:    %mul58_dmr = fmul double %mul52_dmr, %call57
-After operand repair:
-  original instruction:    %conv59 = fpext double %mul58 to x86_fp80
-  duplicate instruction:   %conv59_dmr = fpext double %mul58_dmr to x86_fp80
-
-Before operand repair:
   original instruction:    %mul32 = fmul double %mul29, %call31
   duplicate instruction:   %mul32_dmr = fmul double %mul29, %call31
   operand 0 before repair:   %mul29 = fmul double -2.000000e+00, %call28
@@ -4890,142 +5015,17 @@ After operand repair:
   duplicate instruction:   %mul32_dmr = fmul double %mul29_dmr, %call31
 
 Before operand repair:
-  original instruction:    %mul10 = fmul x86_fp80 %mul9, %14
-  duplicate instruction:   %mul10_dmr = fmul x86_fp80 %mul9, %14
-  operand 0 before repair:   %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
-    replacing with:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
-  operand 0 after repair:    %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
-  operand 1 before repair:   %14 = load x86_fp80, ptr %a2, align 16
-    no duplicate found for defining instruction:   %14 = load x86_fp80, ptr %a2, align 16
+  original instruction:    %sub61 = fsub x86_fp80 %conv59, %div60
+  duplicate instruction:   %sub61_dmr = fsub x86_fp80 %conv59, %div60
+  operand 0 before repair:   %conv59 = fpext double %mul58 to x86_fp80
+    replacing with:   %conv59_dmr = fpext double %mul58_dmr to x86_fp80
+  operand 0 after repair:    %conv59_dmr = fpext double %mul58_dmr to x86_fp80
+  operand 1 before repair:   %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
+    replacing with:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
+  operand 1 after repair:    %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
 After operand repair:
-  original instruction:    %mul10 = fmul x86_fp80 %mul9, %14
-  duplicate instruction:   %mul10_dmr = fmul x86_fp80 %mul9_dmr, %14
-
-Before operand repair:
-  original instruction:    %conv36 = fptrunc x86_fp80 %34 to double
-  duplicate instruction:   %conv36_dmr = fptrunc x86_fp80 %34 to double
-  operand 0 before repair:   %34 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %34 = load x86_fp80, ptr %Q, align 16
-After operand repair:
-  original instruction:    %conv36 = fptrunc x86_fp80 %34 to double
-  duplicate instruction:   %conv36_dmr = fptrunc x86_fp80 %34 to double
-
-Before operand repair:
-  original instruction:    %mul44 = fmul double %mul38, %call43
-  duplicate instruction:   %mul44_dmr = fmul double %mul38, %call43
-  operand 0 before repair:   %mul38 = fmul double -2.000000e+00, %call37
-    replacing with:   %mul38_dmr = fmul double -2.000000e+00, %call37
-  operand 0 after repair:    %mul38_dmr = fmul double -2.000000e+00, %call37
-  operand 1 before repair:   %call43 = call double @cos(double noundef %div42) #5
-    no duplicate found for defining instruction:   %call43 = call double @cos(double noundef %div42) #5
-After operand repair:
-  original instruction:    %mul44 = fmul double %mul38, %call43
-  duplicate instruction:   %mul44_dmr = fmul double %mul38_dmr, %call43
-
-Before operand repair:
-  original instruction:    %div24 = fdiv x86_fp80 %26, %conv23
-  duplicate instruction:   %div24_dmr = fdiv x86_fp80 %26, %conv23
-  operand 0 before repair:   %26 = load x86_fp80, ptr %R, align 16
-    no duplicate found for defining instruction:   %26 = load x86_fp80, ptr %R, align 16
-  operand 1 before repair:   %conv23 = fpext double %call to x86_fp80
-    replacing with:   %conv23_dmr = fpext double %call to x86_fp80
-  operand 1 after repair:    %conv23_dmr = fpext double %call to x86_fp80
-After operand repair:
-  original instruction:    %div24 = fdiv x86_fp80 %26, %conv23
-  duplicate instruction:   %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
-
-Before operand repair:
-  original instruction:    %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
-  duplicate instruction:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
-  operand 0 before repair:   %42 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %42 = load x86_fp80, ptr %a1, align 16
-  operand 1 before repair: x86_fp80 0xK4000C000000000000000
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div60 = fdiv x86_fp80 %42, 0xK4000C000000000000000
-  duplicate instruction:   %div60_dmr = fdiv x86_fp80 %42, 0xK4000C000000000000000
-
-Before operand repair:
-  original instruction:    %arrayidx81 = getelementptr inbounds double, ptr %59, i64 0
-  duplicate instruction:   %arrayidx81_dmr = getelementptr inbounds double, ptr %59, i64 0
-  operand 0 before repair:   %59 = load ptr, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %59 = load ptr, ptr %x.addr, align 8
-  operand 1 before repair: i64 0
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %arrayidx81 = getelementptr inbounds double, ptr %59, i64 0
-  duplicate instruction:   %arrayidx81_dmr = getelementptr inbounds double, ptr %59, i64 0
-
-Before operand repair:
-  original instruction:    %conv45 = fpext double %mul44 to x86_fp80
-  duplicate instruction:   %conv45_dmr = fpext double %mul44 to x86_fp80
-  operand 0 before repair:   %mul44 = fmul double %mul38, %call43
-    replacing with:   %mul44_dmr = fmul double %mul38_dmr, %call43
-  operand 0 after repair:    %mul44_dmr = fmul double %mul38_dmr, %call43
-After operand repair:
-  original instruction:    %conv45 = fpext double %mul44 to x86_fp80
-  duplicate instruction:   %conv45_dmr = fpext double %mul44_dmr to x86_fp80
-
-Before operand repair:
-  original instruction:    %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
-  duplicate instruction:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
-  operand 0 before repair:   %6 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %6 = load x86_fp80, ptr %a1, align 16
-  operand 1 before repair:   %7 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %7 = load x86_fp80, ptr %a1, align 16
-  operand 2 before repair:   %neg = fneg x86_fp80 %mul5
-    replacing with:   %neg_dmr = fneg x86_fp80 %mul5_dmr
-  operand 2 after repair:    %neg_dmr = fneg x86_fp80 %mul5_dmr
-  operand 3 before repair: ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare x86_fp80 @llvm.fmuladd.f80(x86_fp80, x86_fp80, x86_fp80) #3
-
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg)
-  duplicate instruction:   %dmr_copy_2 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %6, x86_fp80 %7, x86_fp80 %neg_dmr)
-
-Before operand repair:
-  original instruction:    %mul52 = fmul double -2.000000e+00, %call51
-  duplicate instruction:   %mul52_dmr = fmul double -2.000000e+00, %call51
-  operand 0 before repair: double -2.000000e+00
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %call51 = call double @sqrt(double noundef %conv50) #5
-    no duplicate found for defining instruction:   %call51 = call double @sqrt(double noundef %conv50) #5
-After operand repair:
-  original instruction:    %mul52 = fmul double -2.000000e+00, %call51
-  duplicate instruction:   %mul52_dmr = fmul double -2.000000e+00, %call51
-
-Before operand repair:
-  original instruction:    %conv25 = fptrunc x86_fp80 %div24 to double
-  duplicate instruction:   %conv25_dmr = fptrunc x86_fp80 %div24 to double
-  operand 0 before repair:   %div24 = fdiv x86_fp80 %26, %conv23
-    replacing with:   %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
-  operand 0 after repair:    %div24_dmr = fdiv x86_fp80 %26, %conv23_dmr
-After operand repair:
-  original instruction:    %conv25 = fptrunc x86_fp80 %div24 to double
-  duplicate instruction:   %conv25_dmr = fptrunc x86_fp80 %div24_dmr to double
-
-Before operand repair:
-  original instruction:    %mul15 = fmul x86_fp80 %20, %21
-  duplicate instruction:   %mul15_dmr = fmul x86_fp80 %20, %21
-  operand 0 before repair:   %20 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %20 = load x86_fp80, ptr %Q, align 16
-  operand 1 before repair:   %21 = load x86_fp80, ptr %Q, align 16
-    no duplicate found for defining instruction:   %21 = load x86_fp80, ptr %Q, align 16
-After operand repair:
-  original instruction:    %mul15 = fmul x86_fp80 %20, %21
-  duplicate instruction:   %mul15_dmr = fmul x86_fp80 %20, %21
-
-Before operand repair:
-  original instruction:    %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
-  duplicate instruction:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
-  operand 0 before repair: x86_fp80 0xK40029000000000000000
-    no instruction duplicate (constant or argument)
-  operand 1 before repair:   %13 = load x86_fp80, ptr %a1, align 16
-    no duplicate found for defining instruction:   %13 = load x86_fp80, ptr %a1, align 16
-After operand repair:
-  original instruction:    %mul9 = fmul x86_fp80 0xK40029000000000000000, %13
-  duplicate instruction:   %mul9_dmr = fmul x86_fp80 0xK40029000000000000000, %13
+  original instruction:    %sub61 = fsub x86_fp80 %conv59, %div60
+  duplicate instruction:   %sub61_dmr = fsub x86_fp80 %conv59_dmr, %div60_dmr
 
 
 Function SolveCubic had a total of 222 def-use chains
@@ -5354,47 +5354,36 @@ Created duplicate:
 
 --- First 10 entries in Duplicates ---
 Entry 1:
-  original:    %shl1 = shl i64 %3, 2
-  duplicate:   %shl1_dmr = shl i64 %3, 2
-Entry 2:
   original:    %inc = add i64 %10, 1
   duplicate:   %inc_dmr = add i64 %10, 1
+Entry 2:
+  original:    %cmp = icmp slt i32 %0, 32
+  duplicate:   %cmp_dmr = icmp slt i32 %0, 32
 Entry 3:
-  original:    %shl2 = shl i64 %4, 1
-  duplicate:   %shl2_dmr = shl i64 %4, 1
+  original:    %cmp5 = icmp uge i64 %6, %7
+  duplicate:   %cmp5_dmr = icmp uge i64 %6, %7
 Entry 4:
-  original:    %sub = sub i64 %9, %8
-  duplicate:   %sub_dmr = sub i64 %9, %8
+  original:    %add = add i64 %shl, %shr
+  duplicate:   %add_dmr = add i64 %shl, %shr
 Entry 5:
-  original:    %inc6 = add nsw i32 %11, 1
-  duplicate:   %inc6_dmr = add nsw i32 %11, 1
-Entry 6:
-  original:    %shl3 = shl i64 %5, 1
-  duplicate:   %shl3_dmr = shl i64 %5, 1
-Entry 7:
-  original:    %shl = shl i64 %1, 2
-  duplicate:   %shl_dmr = shl i64 %1, 2
-Entry 8:
-  original:    %and = and i64 %2, 3221225472
-  duplicate:   %and_dmr = and i64 %2, 3221225472
-Entry 9:
-  original:    %add4 = add i64 %shl3, 1
-  duplicate:   %add4_dmr = add i64 %shl3, 1
-Entry 10:
   original:    %shr = lshr i64 %and, 30
   duplicate:   %shr_dmr = lshr i64 %and, 30
+Entry 6:
+  original:    %and = and i64 %2, 3221225472
+  duplicate:   %and_dmr = and i64 %2, 3221225472
+Entry 7:
+  original:    %add4 = add i64 %shl3, 1
+  duplicate:   %add4_dmr = add i64 %shl3, 1
+Entry 8:
+  original:    %sub = sub i64 %9, %8
+  duplicate:   %sub_dmr = sub i64 %9, %8
+Entry 9:
+  original:    %inc6 = add nsw i32 %11, 1
+  duplicate:   %inc6_dmr = add nsw i32 %11, 1
+Entry 10:
+  original:    %shl3 = shl i64 %5, 1
+  duplicate:   %shl3_dmr = shl i64 %5, 1
   displayed 10 entries
-
-Before operand repair:
-  original instruction:    %shl1 = shl i64 %3, 2
-  duplicate instruction:   %shl1_dmr = shl i64 %3, 2
-  operand 0 before repair:   %3 = load i64, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %3 = load i64, ptr %x.addr, align 8
-  operand 1 before repair: i64 2
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %shl1 = shl i64 %3, 2
-  duplicate instruction:   %shl1_dmr = shl i64 %3, 2
 
 Before operand repair:
   original instruction:    %inc = add i64 %10, 1
@@ -5408,15 +5397,74 @@ After operand repair:
   duplicate instruction:   %inc_dmr = add i64 %10, 1
 
 Before operand repair:
-  original instruction:    %shl2 = shl i64 %4, 1
-  duplicate instruction:   %shl2_dmr = shl i64 %4, 1
-  operand 0 before repair:   %4 = load i64, ptr %a, align 8
-    no duplicate found for defining instruction:   %4 = load i64, ptr %a, align 8
+  original instruction:    %cmp = icmp slt i32 %0, 32
+  duplicate instruction:   %cmp_dmr = icmp slt i32 %0, 32
+  operand 0 before repair:   %0 = load i32, ptr %i, align 4
+    no duplicate found for defining instruction:   %0 = load i32, ptr %i, align 4
+  operand 1 before repair: i32 32
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %cmp = icmp slt i32 %0, 32
+  duplicate instruction:   %cmp_dmr = icmp slt i32 %0, 32
+
+Before operand repair:
+  original instruction:    %cmp5 = icmp uge i64 %6, %7
+  duplicate instruction:   %cmp5_dmr = icmp uge i64 %6, %7
+  operand 0 before repair:   %6 = load i64, ptr %r, align 8
+    no duplicate found for defining instruction:   %6 = load i64, ptr %r, align 8
+  operand 1 before repair:   %7 = load i64, ptr %e, align 8
+    no duplicate found for defining instruction:   %7 = load i64, ptr %e, align 8
+After operand repair:
+  original instruction:    %cmp5 = icmp uge i64 %6, %7
+  duplicate instruction:   %cmp5_dmr = icmp uge i64 %6, %7
+
+Before operand repair:
+  original instruction:    %add = add i64 %shl, %shr
+  duplicate instruction:   %add_dmr = add i64 %shl, %shr
+  operand 0 before repair:   %shl = shl i64 %1, 2
+    replacing with:   %shl_dmr = shl i64 %1, 2
+  operand 0 after repair:    %shl_dmr = shl i64 %1, 2
+  operand 1 before repair:   %shr = lshr i64 %and, 30
+    replacing with:   %shr_dmr = lshr i64 %and, 30
+  operand 1 after repair:    %shr_dmr = lshr i64 %and, 30
+After operand repair:
+  original instruction:    %add = add i64 %shl, %shr
+  duplicate instruction:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+
+Before operand repair:
+  original instruction:    %shr = lshr i64 %and, 30
+  duplicate instruction:   %shr_dmr = lshr i64 %and, 30
+  operand 0 before repair:   %and = and i64 %2, 3221225472
+    replacing with:   %and_dmr = and i64 %2, 3221225472
+  operand 0 after repair:    %and_dmr = and i64 %2, 3221225472
+  operand 1 before repair: i64 30
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %shr = lshr i64 %and, 30
+  duplicate instruction:   %shr_dmr = lshr i64 %and_dmr, 30
+
+Before operand repair:
+  original instruction:    %and = and i64 %2, 3221225472
+  duplicate instruction:   %and_dmr = and i64 %2, 3221225472
+  operand 0 before repair:   %2 = load i64, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %2 = load i64, ptr %x.addr, align 8
+  operand 1 before repair: i64 3221225472
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %and = and i64 %2, 3221225472
+  duplicate instruction:   %and_dmr = and i64 %2, 3221225472
+
+Before operand repair:
+  original instruction:    %add4 = add i64 %shl3, 1
+  duplicate instruction:   %add4_dmr = add i64 %shl3, 1
+  operand 0 before repair:   %shl3 = shl i64 %5, 1
+    replacing with:   %shl3_dmr = shl i64 %5, 1
+  operand 0 after repair:    %shl3_dmr = shl i64 %5, 1
   operand 1 before repair: i64 1
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %shl2 = shl i64 %4, 1
-  duplicate instruction:   %shl2_dmr = shl i64 %4, 1
+  original instruction:    %add4 = add i64 %shl3, 1
+  duplicate instruction:   %add4_dmr = add i64 %shl3_dmr, 1
 
 Before operand repair:
   original instruction:    %sub = sub i64 %9, %8
@@ -5463,74 +5511,26 @@ After operand repair:
   duplicate instruction:   %shl_dmr = shl i64 %1, 2
 
 Before operand repair:
-  original instruction:    %and = and i64 %2, 3221225472
-  duplicate instruction:   %and_dmr = and i64 %2, 3221225472
-  operand 0 before repair:   %2 = load i64, ptr %x.addr, align 8
-    no duplicate found for defining instruction:   %2 = load i64, ptr %x.addr, align 8
-  operand 1 before repair: i64 3221225472
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %and = and i64 %2, 3221225472
-  duplicate instruction:   %and_dmr = and i64 %2, 3221225472
-
-Before operand repair:
-  original instruction:    %add4 = add i64 %shl3, 1
-  duplicate instruction:   %add4_dmr = add i64 %shl3, 1
-  operand 0 before repair:   %shl3 = shl i64 %5, 1
-    replacing with:   %shl3_dmr = shl i64 %5, 1
-  operand 0 after repair:    %shl3_dmr = shl i64 %5, 1
+  original instruction:    %shl2 = shl i64 %4, 1
+  duplicate instruction:   %shl2_dmr = shl i64 %4, 1
+  operand 0 before repair:   %4 = load i64, ptr %a, align 8
+    no duplicate found for defining instruction:   %4 = load i64, ptr %a, align 8
   operand 1 before repair: i64 1
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %add4 = add i64 %shl3, 1
-  duplicate instruction:   %add4_dmr = add i64 %shl3_dmr, 1
+  original instruction:    %shl2 = shl i64 %4, 1
+  duplicate instruction:   %shl2_dmr = shl i64 %4, 1
 
 Before operand repair:
-  original instruction:    %shr = lshr i64 %and, 30
-  duplicate instruction:   %shr_dmr = lshr i64 %and, 30
-  operand 0 before repair:   %and = and i64 %2, 3221225472
-    replacing with:   %and_dmr = and i64 %2, 3221225472
-  operand 0 after repair:    %and_dmr = and i64 %2, 3221225472
-  operand 1 before repair: i64 30
+  original instruction:    %shl1 = shl i64 %3, 2
+  duplicate instruction:   %shl1_dmr = shl i64 %3, 2
+  operand 0 before repair:   %3 = load i64, ptr %x.addr, align 8
+    no duplicate found for defining instruction:   %3 = load i64, ptr %x.addr, align 8
+  operand 1 before repair: i64 2
     no instruction duplicate (constant or argument)
 After operand repair:
-  original instruction:    %shr = lshr i64 %and, 30
-  duplicate instruction:   %shr_dmr = lshr i64 %and_dmr, 30
-
-Before operand repair:
-  original instruction:    %cmp = icmp slt i32 %0, 32
-  duplicate instruction:   %cmp_dmr = icmp slt i32 %0, 32
-  operand 0 before repair:   %0 = load i32, ptr %i, align 4
-    no duplicate found for defining instruction:   %0 = load i32, ptr %i, align 4
-  operand 1 before repair: i32 32
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %cmp = icmp slt i32 %0, 32
-  duplicate instruction:   %cmp_dmr = icmp slt i32 %0, 32
-
-Before operand repair:
-  original instruction:    %cmp5 = icmp uge i64 %6, %7
-  duplicate instruction:   %cmp5_dmr = icmp uge i64 %6, %7
-  operand 0 before repair:   %6 = load i64, ptr %r, align 8
-    no duplicate found for defining instruction:   %6 = load i64, ptr %r, align 8
-  operand 1 before repair:   %7 = load i64, ptr %e, align 8
-    no duplicate found for defining instruction:   %7 = load i64, ptr %e, align 8
-After operand repair:
-  original instruction:    %cmp5 = icmp uge i64 %6, %7
-  duplicate instruction:   %cmp5_dmr = icmp uge i64 %6, %7
-
-Before operand repair:
-  original instruction:    %add = add i64 %shl, %shr
-  duplicate instruction:   %add_dmr = add i64 %shl, %shr
-  operand 0 before repair:   %shl = shl i64 %1, 2
-    replacing with:   %shl_dmr = shl i64 %1, 2
-  operand 0 after repair:    %shl_dmr = shl i64 %1, 2
-  operand 1 before repair:   %shr = lshr i64 %and, 30
-    replacing with:   %shr_dmr = lshr i64 %and_dmr, 30
-  operand 1 after repair:    %shr_dmr = lshr i64 %and_dmr, 30
-After operand repair:
-  original instruction:    %add = add i64 %shl, %shr
-  duplicate instruction:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+  original instruction:    %shl1 = shl i64 %3, 2
+  duplicate instruction:   %shl1_dmr = shl i64 %3, 2
 
 
 Function usqrt had a total of 53 def-use chains
@@ -5706,11 +5706,11 @@ Entry 1:
   original:    %mul = fmul double 4.000000e+00, %call
   duplicate:   %mul_dmr = fmul double 4.000000e+00, %call
 Entry 2:
-  original:    %mul1 = fmul double %mul, %0
-  duplicate:   %mul1_dmr = fmul double %mul, %0
-Entry 3:
   original:    %div = fdiv double %mul1, 1.800000e+02
   duplicate:   %div_dmr = fdiv double %mul1, 1.800000e+02
+Entry 3:
+  original:    %mul1 = fmul double %mul, %0
+  duplicate:   %mul1_dmr = fmul double %mul, %0
   displayed 3 entries
 
 Before operand repair:
@@ -5725,6 +5725,18 @@ After operand repair:
   duplicate instruction:   %mul_dmr = fmul double 4.000000e+00, %call
 
 Before operand repair:
+  original instruction:    %div = fdiv double %mul1, 1.800000e+02
+  duplicate instruction:   %div_dmr = fdiv double %mul1, 1.800000e+02
+  operand 0 before repair:   %mul1 = fmul double %mul, %0
+    replacing with:   %mul1_dmr = fmul double %mul, %0
+  operand 0 after repair:    %mul1_dmr = fmul double %mul, %0
+  operand 1 before repair: double 1.800000e+02
+    no instruction duplicate (constant or argument)
+After operand repair:
+  original instruction:    %div = fdiv double %mul1, 1.800000e+02
+  duplicate instruction:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+
+Before operand repair:
   original instruction:    %mul1 = fmul double %mul, %0
   duplicate instruction:   %mul1_dmr = fmul double %mul, %0
   operand 0 before repair:   %mul = fmul double 4.000000e+00, %call
@@ -5735,18 +5747,6 @@ Before operand repair:
 After operand repair:
   original instruction:    %mul1 = fmul double %mul, %0
   duplicate instruction:   %mul1_dmr = fmul double %mul_dmr, %0
-
-Before operand repair:
-  original instruction:    %div = fdiv double %mul1, 1.800000e+02
-  duplicate instruction:   %div_dmr = fdiv double %mul1, 1.800000e+02
-  operand 0 before repair:   %mul1 = fmul double %mul, %0
-    replacing with:   %mul1_dmr = fmul double %mul_dmr, %0
-  operand 0 after repair:    %mul1_dmr = fmul double %mul_dmr, %0
-  operand 1 before repair: double 1.800000e+02
-    no instruction duplicate (constant or argument)
-After operand repair:
-  original instruction:    %div = fdiv double %mul1, 1.800000e+02
-  duplicate instruction:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
 
 
 Function deg2rad had a total of 7 def-use chains

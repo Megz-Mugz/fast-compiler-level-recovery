@@ -62,7 +62,7 @@ public:
       Phase II: 
       
       Create all duplicate chains. for better separation of concerns, 
-      his phase is only concerned with duplicating instructions, we 
+      this phase is only concerned with duplicating instructions, we 
       will manipulate the actual operands to adhere to the DMR 
       convention in Phase III. 
     */
@@ -136,9 +136,6 @@ private:
 
 /*
   Recursively find all def-use chains.
-
-  Chain contains the current path.
-  Current is the instruction whose users are examined.
 */
 void FindUses(SmallVector<Instruction *, 16> Chain,
               Instruction *Current) {
@@ -158,9 +155,10 @@ void FindUses(SmallVector<Instruction *, 16> Chain,
     FindUses(NextChain, User);
   }
 
+  // once you have no more users, the def-use chain is complete
   if (!HasInstructionUser) {
     ++TotalDefUseChains;
-    Chains.push_back(std::move(Chain));
+    Chains.push_back(Chain);
   }
 }
 
