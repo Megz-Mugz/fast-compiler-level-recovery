@@ -19,67 +19,96 @@ class DualModularRedundancyPass
 public:
   PreservedAnalyses run(Function &Function, FunctionAnalysisManager &) {
 
-    outs() << "Beginning analysis on " << Function.getName() << " function \n";
+    errs() << "Beginning analysis on " << Function.getName() << " function \n";
 
     TotalDefUseChains = 0;
     NextCopyID = 0;
     Chains.clear();
     Duplicates.clear();
 
-    // first phase: discover every def-use chain
+    /* 
+    
+      Phase I: 
+      
+      Discover every def-use chain
+    */
     for (BasicBlock &BB : Function) {
       for (Instruction &Def : BB) {
 
-        // skip instructions that do not produce an SSA value
+        // if the instruction is a void type, like "ret" or "store", skip over them
+        // since they don't produce SSA values
         if (Def.getType()->isVoidTy()) continue;
 
+        // TODO potentially add more guard clauses depending on what we don't want to duplicate
+        
+        // LLVM's custom std::vector implementation
+        // starts off stack allocated, as it grows larger, it goes to heap
+        // meant to reduce performance overheard
         SmallVector<Instruction *, 16> Chain;
         Chain.push_back(&Def);
-
+        
+        // for this current chain & defintion instruction, find ALL of it's uses
         FindUses(Chain, &Def);
       }
     }
 
-    outs() << "\n--- Def-use chains ---\n";
+    errs() << "\n--- Def-use chains ---\n";
 
-    for (const SmallVector<Instruction *, 16> &Chain : Chains)
+    for (const SmallVector<Instruction *, 16> &Chain : Chains){
       PrintChain(Chain);
+    }
 
     /*
-      second phase: create all duplicates first.
-
-      At this point, operands are still unchanged. This guarantees
-      that every original instruction has a duplicate in Duplicates
-      before operand replacement begins.
+      Phase II: 
+      
+      Create all duplicate chains. for better separation of concerns, 
+      his phase is only concerned with duplicating instructions, we 
+      will manipulate the actual operands to adhere to the DMR 
+      convention in Phase III. 
     */
-    outs() << "\n--- Creating duplicates ---\n";
+    errs() << "\n--- Creating duplicates ---\n";
 
-    for (const SmallVector<Instruction *, 16> &Chain : Chains)
+    for (const SmallVector<Instruction *, 16> &Chain : Chains){
       CreateDuplicates(Chain);
+    }
 
     /*
-      third phase: repair duplicate operands.
+      Phase III:
 
-      This is what connects the duplicate stream correctly.
+      Adjust the operands for the newly duplicated operands. In short, 
+      the duplicated chains should run "parallel" to the original chains, 
+      and use the "_dmr" suffixed SSA values as their source operands. This 
+      ensures the duplicated chains do not "intersect" with the original chains. 
 
-        %mul = fmul double 4.0, %call89
-        %mul_dmr = fmul double 4.0, %call89
+      Example w/ Phase III:
 
-        %mul90 = fmul double %63, %mul
+      %mul = fmul double 4.000000e+00, %call89
+        %mul_dmr = fmul double 4.000000e+00, %call89
+        
+      %mul90 = fmul double %63, %mul
         %mul90_dmr = fmul double %63, %mul_dmr
+        
+      %div = fdiv double %mul90, 1.800000e+02
+        %div_dmr = fdiv double %mul90_dmr, 1.800000e+02
+
     */
-    outs() << "\n--- Repairing duplicate operands ---\n";
+    // errs() << "\n--- Repairing duplicate operands ---\n";
+
+
+    PrintFirstTenDuplicates();
 
     RepairDuplicateOperands();
 
-    outs() << "\nFunction " << Function.getName()
+    errs() << "\nFunction " << Function.getName()
            << " had a total of " << TotalDefUseChains
            << " def-use chains\n";
 
-    outs() << "====================================================\n";
-    outs() << "====================================================\n";
-    outs() << "====================================================\n";
+    errs() << "====================================================\n";
+    errs() << "====================================================\n";
+    errs() << "====================================================\n";
 
+    // pass "may have" changed the function therefore, any cached versions of 
+    // this function invalidated 
     return PreservedAnalyses::none();
   }
 
@@ -97,115 +126,92 @@ private:
     Print one complete def-use chain.
   */
   void PrintChain(const SmallVectorImpl<Instruction *> &Chain) {
-    outs() << "Def-use chain:\n";
+    errs() << "Def-use chain:\n";
 
     for (Instruction *I : Chain)
-      outs() << "  " << *I << "\n";
+      errs() << "  " << *I << "\n";
 
-    outs() << "\n";
+    errs() << "\n";
   }
 
-  /*
-    Recursively find all def-use chains.
+/*
+  Recursively find all def-use chains.
 
-    Chain contains the current path.
-    Current is the instruction whose users are examined.
-  */
-  void FindUses(SmallVector<Instruction *, 16> &Chain,
-                Instruction *Current) {
+  Chain contains the current path.
+  Current is the instruction whose users are examined.
+*/
+void FindUses(SmallVector<Instruction *, 16> Chain,
+              Instruction *Current) {
+  
+  bool HasInstructionUser = false;
 
-    bool HasInstructionUser = false;
+  for (Use &UseRecord : Current->uses()) {
+    Instruction * User = dyn_cast<Instruction>(UseRecord.getUser());
+    
+    if (!User) continue;
 
-    for (Use &U : Current->uses()) {
+    HasInstructionUser = true;
 
-      auto *User = dyn_cast<Instruction>(U.getUser());
+    SmallVector<Instruction *, 16> NextChain = Chain;
+    NextChain.push_back(User);
 
-      if (!User)
-        continue;
-
-      HasInstructionUser = true;
-
-      // avoid infinite recursion through PHI nodes
-      if (is_contained(Chain, User)) {
-        outs() << "Cycle detected in def-use chain:\n";
-
-        for (Instruction *I : Chain)
-          outs() << "  " << *I << "\n";
-
-        outs() << "  cycles back to: "
-               << *User << "\n\n";
-
-        continue;
-      }
-
-      Chain.push_back(User);
-      FindUses(Chain, User);
-      Chain.pop_back();
-    }
-
-    if (!HasInstructionUser) {
-      ++TotalDefUseChains;
-      Chains.push_back(Chain);
-    }
+    FindUses(NextChain, User);
   }
+
+  if (!HasInstructionUser) {
+    ++TotalDefUseChains;
+    Chains.push_back(std::move(Chain));
+  }
+}
 
   /*
     Create duplicates for a chain.
 
-    This function only creates clones and records them.
-    Operand replacement happens later in RepairDuplicateOperands().
+    This function only duplicates and records them, however the actual operands
+    may be incorrect after this stage, which will be handled by RepairDuplicateOperands().
   */
   void CreateDuplicates(const SmallVectorImpl<Instruction *> &Chain) {
 
-    for (Instruction *Original : Chain) {
+    for (Instruction *OriginalInstruction : Chain) {
+
+      // for the time being, don't duplicate anything that touches memory
+      if (isa<AllocaInst>(OriginalInstruction) || OriginalInstruction->mayReadOrWriteMemory()) continue;
+
+      // from above - skip instructions that do not produce SSA values
+      // this is inclusive of terminator instructions (br)
+      if (OriginalInstruction->getType()->isVoidTy()) continue;
 
       // do not duplicate the same instruction twice
-      if (Duplicates.contains(Original)) continue;
+      if (Duplicates.contains(OriginalInstruction)) continue;
 
-      // skip instructions that do not produce SSA values
-      if (Original->getType()->isVoidTy()) continue;
+      // terminators must remain the final instruction in a block 
+      // (without this clause I had issues)
+      // if (OriginalInstruction->isTerminator()) continue;
 
-      // terminators must remain the final instruction in a block
-      if (Original->isTerminator()) continue;
+      // clone the instruction (creates a deep copy)
+      Instruction *DuplicateInstruction = OriginalInstruction->clone();
 
-      // PHI nodes require special placement and handling
-      if (isa<PHINode>(Original)) continue;
-
-      /*
-        Skip memory instructions for now.
-
-        Loads, stores, and allocas require coordinated memory handling.
-      */
-      if (isa<AllocaInst>(Original) ||
-          Original->mayReadOrWriteMemory()) {
-        continue;
-      }
-
-      // skip side-effecting instructions
-      if (Original->mayHaveSideEffects())
-        continue;
-
-      // clone the instruction
-      Instruction *Duplicate = Original->clone();
-
-      // assign a readable name
-      if (Original->hasName()) {
-        Duplicate->setName(
-            Twine(Original->getName()) + "_dmr");
+      // assign a readable name using the original name
+      // Twine is the LLVM idiomatic structure to concatenate strings
+      if (OriginalInstruction->hasName()) {
+        DuplicateInstruction->setName(
+            Twine(OriginalInstruction->getName()) + "_dmr");
+      // in certain cases, like when returning from call, the instruction doesn't 
+      // have a specific name, in that case, handle it differently
       } else {
-        Duplicate->setName(
+        DuplicateInstruction->setName(
             Twine("dmr_copy_") + Twine(NextCopyID++));
       }
 
-      // insert the duplicate immediately after the original
-      Duplicate->insertAfter(Original);
+      // insert the duplicate instruction immediately after the original instruction
+      DuplicateInstruction->insertAfter(OriginalInstruction);
 
-      // record the duplicate
-      Duplicates[Original] = Duplicate;
+      // save the duplicate instruction in the DenseMap
+      Duplicates[OriginalInstruction] = DuplicateInstruction;
 
-      outs() << "Created duplicate:\n"
-             << "  original:  " << *Original << "\n"
-             << "  duplicate: " << *Duplicate << "\n\n";
+      errs() << "Created duplicate:\n"
+             << "  original:  " << *OriginalInstruction << "\n"
+             << "  duplicate: " << *DuplicateInstruction << "\n\n";
     }
   }
 
@@ -216,38 +222,68 @@ private:
   */
   void RepairDuplicateOperands() {
 
-    for (auto &Entry : Duplicates) {
-      Instruction *Original = Entry.first;
-      Instruction *Duplicate = Entry.second;
+    for (auto &[OriginalInstruction, DuplicateInstruction] : Duplicates) {
 
-      for (unsigned OperandIndex = 0;
-           OperandIndex < Duplicate->getNumOperands();
-           ++OperandIndex) {
+      errs() << "Before operand repair:\n"
+             << "  original instruction:  " << *OriginalInstruction << "\n"
+             << "  duplicate instruction: " << *DuplicateInstruction << "\n";
 
-        Value *Operand = Duplicate->getOperand(OperandIndex);
+      for (unsigned OperandIndex = 0; OperandIndex < DuplicateInstruction->getNumOperands(); OperandIndex++) {
 
+        Value *Operand = DuplicateInstruction->getOperand(OperandIndex);
+
+        errs() << "  operand " << OperandIndex
+               << " before repair: " << *Operand << "\n";
+        
+        // type cast operand to an instruction before doing DenseMap lookup
         auto *OperandInstruction = dyn_cast<Instruction>(Operand);
-
-        // constants and arguments have no duplicate instruction
-        if (!OperandInstruction)
+        if (!OperandInstruction) {
+          errs() << "    no instruction duplicate (constant or argument)\n";
           continue;
-
-        auto ExistingDuplicate =
-            Duplicates.find(OperandInstruction);
-
-        if (ExistingDuplicate == Duplicates.end())
+        }
+        
+        // get the operand duplicate instruction that corresponds to the original instruction
+        Value *DuplicateValue = Duplicates.lookup(OperandInstruction);
+        if (!DuplicateValue) {
+          errs() << "    no duplicate found for defining instruction: "
+                 << *OperandInstruction << "\n";
           continue;
+        }
 
-        // connect this duplicate to the operand's duplicate
-        Duplicate->setOperand(
+
+        errs() << "    replacing with: " << *DuplicateValue << "\n";
+
+        // repair the duplicate instruction to use the duplicated operand name so it reads correctly
+        DuplicateInstruction->setOperand(
             OperandIndex,
-            ExistingDuplicate->second);
+            DuplicateValue);
+
+        errs() << "  operand " << OperandIndex
+               << " after repair:  "
+               << *DuplicateInstruction->getOperand(OperandIndex) << "\n";
       }
 
-      outs() << "Repaired duplicate:\n"
-             << "  original:  " << *Original << "\n"
-             << "  duplicate: " << *Duplicate << "\n\n";
+      errs() << "After operand repair:\n"
+             << "  original instruction:  " << *OriginalInstruction << "\n"
+             << "  duplicate instruction: " << *DuplicateInstruction << "\n\n";
     }
+  }
+
+  void PrintFirstTenDuplicates() {
+    errs() << "\n--- First 10 entries in Duplicates ---\n";
+
+    unsigned EntryCount = 0;
+    for (const auto &[OriginalInstruction, DuplicateInstruction] : Duplicates) {
+      errs() << "Entry " << EntryCount + 1 << ":\n"
+             << "  original:  " << *OriginalInstruction << "\n"
+             << "  duplicate: " << *DuplicateInstruction << "\n";
+
+      if (++EntryCount == 10)
+        break;
+    }
+
+    errs() << "  displayed " << EntryCount << " entr"
+           << (EntryCount == 1 ? "y" : "ies") << "\n\n";
   }
 };
 
