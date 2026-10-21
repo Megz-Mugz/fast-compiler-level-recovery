@@ -100,8 +100,10 @@ def main():
     
     if TMRArgument in sys.argv:
         transform_basicmath_small(pass_name="TripleModularRedundancy")
-    else:
+    elif DMRArgument in sys.argv:
         transform_basicmath_small(pass_name="DualModularRedundancy")
+    else:
+        raise ValueError("Must provide argument flag --dmr or --tmr")
 
 
 if __name__ == "__main__":
