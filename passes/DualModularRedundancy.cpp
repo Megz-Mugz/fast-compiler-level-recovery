@@ -185,7 +185,6 @@ void FindUses(SmallVector<Instruction *, 16> Chain,
       if (Duplicates.contains(OriginalInstruction)) continue;
 
       // terminators must remain the final instruction in a block 
-      // (without this clause I had issues)
       // if (OriginalInstruction->isTerminator()) continue;
 
       // clone the instruction (creates a deep copy)

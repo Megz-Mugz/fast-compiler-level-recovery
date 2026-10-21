@@ -1,0 +1,17 @@
+mul -> mul_dmr
+mul90_dmr -> mul90_dmr 
+
+Before operand repair:
+  original instruction:    %mul90 = fmul double %63, %mul
+  duplicate instruction:   %mul90_dmr = fmul double %63, %mul
+
+  operand 0 before repair:   %63 = load double, ptr %X, align 8
+    no duplicate found for defining instruction:   %63 = load double, ptr %X, align 8
+
+  operand 1 before repair:   %mul = fmul double 4.000000e+00, %call89
+    replacing with:   %mul_dmr = fmul double 4.000000e+00, %call89
+  operand 1 after repair:    %mul_dmr = fmul double 4.000000e+00, %call89
+
+After operand repair:
+  original instruction:    %mul90 = fmul double %63, %mul
+  duplicate instruction:   %mul90_dmr = fmul double %63, %mul_dmr
