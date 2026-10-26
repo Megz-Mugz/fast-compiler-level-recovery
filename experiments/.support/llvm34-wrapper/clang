@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+exec "${LLVM34_ROOT:-/home/rmengle/opt/llvm-3.4-build}/bin/clang" \
+  -target x86_64-pc-linux-gnu \
+  --gcc-toolchain="${GCC_TOOLCHAIN_ROOT:-/opt/ohpc/pub/compiler/gcc/9.3.0}" "$@"
