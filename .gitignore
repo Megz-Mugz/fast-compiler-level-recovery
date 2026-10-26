@@ -1,4 +1,5 @@
 /build/
+/execs/
 experiments/*
 !experiments/README.md
 !experiments/generate_llfi_ir.sh
@@ -14,6 +15,3 @@ experiments/history/**
 !experiments/history/**/input.yaml
 !experiments/history/**/source-path.txt
 !experiments/history/**/program.ll
-!experiments/history/**/basicmath_small_before.ll
-!experiments/history/**/basicmath_small_after.ll
-/execs/

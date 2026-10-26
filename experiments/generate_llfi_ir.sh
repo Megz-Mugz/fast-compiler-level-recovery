@@ -6,9 +6,9 @@ llvm34_root="${LLVM34_ROOT:-/home/rmengle/opt/llvm-3.4-build}"
 gcc_toolchain_root="${GCC_TOOLCHAIN_ROOT:-/opt/ohpc/pub/compiler/gcc/9.3.0}"
 cxx="${CXX:-g++}"
 out_dir="$repo_root/build/llfi"
-plugin="$out_dir/DMR34.so"
-before="$out_dir/basicmath_before.ll"
-after="$out_dir/basicmath_after.ll"
+plugin="$out_dir/DualModularRedundancy-llvm34.so"
+before="$repo_root/build/basicmath_small_before.ll"
+after="$repo_root/build/basicmath_small_after.ll"
 llvm_config="$llvm34_root/bin/llvm-config"
 clang="$llvm34_root/bin/clang"
 opt="$llvm34_root/bin/opt"
@@ -26,13 +26,13 @@ fi
 
 mkdir -p "$out_dir"
 
-# Build the small legacy-PM DMR pass as an unresolved-symbol plugin. LLVM 3.4's
-# opt provides the LLVM symbols; linking the static LLVM archives here would
-# register duplicate command-line options inside opt.
+# Build the shared DMR implementation with its LLVM 3.4 legacy-PM adapter.
+# LLVM 3.4's opt provides the LLVM symbols; linking the static LLVM archives
+# here would register duplicate command-line options inside opt.
 # llvm-config's cxxflags are intentionally word-split into compiler arguments.
 # shellcheck disable=SC2046
-"$cxx" -shared -fPIC $("$llvm_config" --cxxflags) \
-  "$repo_root/experiments/.support/basicmath/DMR34.cpp" \
+"$cxx" -DLLFI_LEGACY_LLVM34=1 -shared -fPIC $("$llvm_config" --cxxflags) \
+  "$repo_root/passes/DualModularRedundancy.cpp" \
   -o "$plugin"
 
 # LLVM 3.4 predates -fno-discard-value-names and the newer warning controls
@@ -51,4 +51,16 @@ EOF
 "$opt" -verify -disable-output "$before"
 "$opt" -verify -disable-output "$after"
 
+exec_dir="$repo_root/execs"
+mkdir -p "$exec_dir"
+for suffix in before after; do
+  "$clang" -target x86_64-pc-linux-gnu \
+    --gcc-toolchain="$gcc_toolchain_root" \
+    "$repo_root/build/basicmath_small_${suffix}.ll" -lm \
+    -o "$exec_dir/exec_basicmath_small_${suffix}"
+done
+
 printf 'LLFI-compatible IR written to:\n  %s\n  %s\n' "$before" "$after"
+printf 'Manual executables written to:\n  %s\n  %s\n' \
+  "$exec_dir/exec_basicmath_small_before" \
+  "$exec_dir/exec_basicmath_small_after"

@@ -1,15 +1,11 @@
-import subprocess
-import re
-import sys
+import argparse
 import os
-from datetime import datetime, date
+import re
+import subprocess
 from pathlib import Path
-import shutil
 
 TMRArgument = "--tmr"
 DMRArgument = "--dmr"
-DebugArgument = "--debug"
-InjectFlagsArgument = "--inject-flags"
 
 
 def manipulate_pass_name(pass_name: str) -> str:
@@ -30,7 +26,7 @@ def manipulate_pass_name(pass_name: str) -> str:
     return final_pass_name[:len(final_pass_name)-1]
 
 def transform_basicmath_small(
-    pass_name: str = "DualModularRedundancy", debug: bool = False
+    pass_name: str = "TripleModularRedundancy",
 ) -> None:
     formal_pass_name = manipulate_pass_name(pass_name=pass_name)
     benchmark_dir = "Benchmarks/basicmath"
@@ -76,49 +72,17 @@ def transform_basicmath_small(
         "-o",
         "build/basicmath_small_after.ll",
     ]
-    if debug:
-        opt_command[1:1] = ["-debug-pass-manager", "-verify-each"]
     subprocess.run(opt_command, check=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M")
-    
-    # TODO clean up later, but for time being clean out everything in execs folder
-    folder = Path("execs/basicmath")
-    folder.mkdir(parents=True, exist_ok=True)
-    
-    # Delete everything inside it.
-    for item in folder.iterdir():
-        if item.is_dir() and not item.is_symlink():
-            shutil.rmtree(str(item))
-        else:
-            item.unlink()
-    
-    # Link both versions so the documented ./basicmath_small_* commands work.
-    for suffix in ("before", "after"):
-        subprocess.run(
-            [
-                "clang",
-                f"build/basicmath_small_{suffix}.ll",
-                "-lm",
-                "-o",
-                f"execs/basicmath/basicmath_small_{suffix}_{timestamp}",
-            ],
-            check=True,
-        )
-
-    # LLFI is built against LLVM 3.4, so also emit a separate legacy IR pair.
-    # Keep these artifacts distinct from the LLVM version used by this pass.
-    if pass_name == "DualModularRedundancy":
-        subprocess.run(["bash", "experiments/generate_llfi_ir.sh"], check=True)
 
 def rebuild_passes() -> None:
     subprocess.run(["cmake", "--build", "build"], check=True)
 
-def run_llfi_injection(run_llfi_injection : int = 25) -> None:
+def run_llfi_injection(run_count: int) -> None:
     repo_root = Path(__file__).resolve().parent
-    llfi_input = repo_root / "build/llfi/basicmath_after.ll"
+    llfi_input = repo_root / "build/basicmath_small_after.ll"
     runner = repo_root / "experiments/run_fault_injection.sh"
     env = os.environ.copy()
-    env.setdefault("LLFI_RUNS", f"{run_llfi_injection}")
+    env["LLFI_RUNS"] = str(run_count)
     subprocess.run(
         ["bash", str(runner), str(llfi_input)],
         cwd=repo_root,
@@ -126,30 +90,43 @@ def run_llfi_injection(run_llfi_injection : int = 25) -> None:
         check=True,
     )
 
+def positive_run_count(value: str) -> int:
+    try:
+        count = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("run count must be an integer") from error
+    if count < 1:
+        raise argparse.ArgumentTypeError("run count must be at least 1")
+    return count
+
+
 def main():
-    number_of_fi_runs = 25
-    
-    debug = DebugArgument in sys.argv
-    inject_flags = InjectFlagsArgument in sys.argv
-    if DMRArgument in sys.argv and TMRArgument in sys.argv:
-        raise ValueError("Choose either --dmr or --tmr, not both")
-    if debug and DMRArgument not in sys.argv:
-        raise ValueError("--debug can only be used with --dmr")
-    if inject_flags and (DMRArgument not in sys.argv or TMRArgument in sys.argv):
-        raise ValueError("--inject-flags can only be used with --dmr")
+    parser = argparse.ArgumentParser(
+        description="Build Basicmath LLVM IR and optionally inject LLFI faults."
+    )
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument(DMRArgument, action="store_true", help="run the DMR pass")
+    modes.add_argument(TMRArgument, action="store_true", help="run the TMR pass")
+    parser.add_argument(
+        "--inject-flags", nargs="?", const=25, type=positive_run_count,
+        metavar="RUNS",
+        help="after DMR, inject faults with LLFI (default: 25 runs)",
+    )
+    args = parser.parse_args()
+
+    if args.inject_flags is not None and not args.dmr:
+        parser.error("--inject-flags is currently supported with --dmr only")
+
     rebuild_passes()
-    
-    if TMRArgument in sys.argv:
-        transform_basicmath_small(pass_name="TripleModularRedundancy")
-    elif DMRArgument in sys.argv:
-        transform_basicmath_small(pass_name="DualModularRedundancy", debug=debug)
-        if inject_flags:
-            try:
-                number_of_fi_runs = sys.argv[3]
-            finally:
-                run_llfi_injection(number_of_fi_runs)
+
+    if args.dmr:
+        # The shared DMR source is rebuilt for LLVM 3.4 and writes the
+        # canonical, LLFI-compatible build/basicmath_small_after.ll.
+        subprocess.run(["bash", "experiments/generate_llfi_ir.sh"], check=True)
+        if args.inject_flags is not None:
+            run_llfi_injection(args.inject_flags)
     else:
-        raise ValueError("Must provide argument flag --dmr or --tmr")
+        transform_basicmath_small(pass_name="TripleModularRedundancy")
 
 
 if __name__ == "__main__":

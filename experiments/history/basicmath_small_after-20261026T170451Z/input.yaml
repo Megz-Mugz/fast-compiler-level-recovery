@@ -9,6 +9,6 @@ compileOption:
 
 runOption:
   - run:
-      numOfRuns: 25
+      numOfRuns: 10
       fi_type: bitflip
       fi_random_seed: 3417
