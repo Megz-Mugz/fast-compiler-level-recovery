@@ -1,19 +1,12 @@
-// Shared DMR transformation, built as either an LLVM 22 new-PM plugin or an
-// LLVM 3.4 legacy-PM plugin for LLFI. Keep both wrappers on this implementation
-// so the transformation logic cannot drift between the two toolchains.
+// DMR transformation implemented as an LLVM new-pass-manager plugin.
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
-#include "llvm/Support/raw_ostream.h"
-
-#ifdef LLFI_LEGACY_LLVM34
-#include "llvm/Pass.h"
-#else
 #include "llvm/IR/PassManager.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
-#endif
+#include "llvm/Support/raw_ostream.h"
 
 #include <string>
 
@@ -37,10 +30,9 @@ public:
     Duplicates.clear();
 
     // Discover the same leaf-ending def-use paths as the original DMR pass.
-    for (Function::iterator BI = F.begin(), BE = F.end(); BI != BE; ++BI) {
-      BasicBlock &BB = *BI;
-      for (BasicBlock::iterator I = BB.begin(), E = BB.end(); I != E; ++I) {
-        Instruction *Def = &*I;
+    for (BasicBlock &BB : F) {
+      for (Instruction &I : BB) {
+        Instruction *Def = &I;
         if (Def->getType()->isVoidTy())
           continue;
 
@@ -51,8 +43,8 @@ public:
     }
 
     // Clone each eligible instruction once, even if it appears on many paths.
-    for (unsigned I = 0; I < Chains.size(); ++I)
-      CreateDuplicates(Chains[I]);
+    for (const auto &Chain : Chains)
+      CreateDuplicates(Chain);
 
     RepairDuplicateOperands();
     if (DEBUG_MODE)
@@ -68,10 +60,8 @@ private:
 
   void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current) {
     bool HasInstructionUser = false;
-    for (Value::use_iterator UI = Current->use_begin(),
-                             UE = Current->use_end();
-         UI != UE; ++UI) {
-      Instruction *User = dyn_cast<Instruction>(*UI);
+    for (Use &Use : Current->uses()) {
+      Instruction *User = dyn_cast<Instruction>(Use.getUser());
       if (!User)
         continue;
 
@@ -79,8 +69,8 @@ private:
       // example alloca -> store -> load -> store). Stop this path when it
       // reaches an instruction already on the current chain.
       bool AlreadyOnPath = false;
-      for (unsigned ChainIndex = 0; ChainIndex < Chain.size(); ++ChainIndex) {
-        if (Chain[ChainIndex] == User) {
+      for (Instruction *ChainInstruction : Chain) {
+        if (ChainInstruction == User) {
           AlreadyOnPath = true;
           break;
         }
@@ -98,18 +88,17 @@ private:
       Chains.push_back(Chain);
       if (DEBUG_MODE) {
         errs() << "Def-use chain:\n";
-        for (unsigned I = 0; I < Chain.size(); ++I)
-          errs() << "  " << *Chain[I] << "\n";
+        for (Instruction *Inst : Chain)
+          errs() << "  " << *Inst << "\n";
       }
     }
   }
 
   void CreateDuplicates(const SmallVector<Instruction *, 16> &Chain) {
-    for (unsigned I = 0; I < Chain.size(); ++I) {
-      Instruction *Original = Chain[I];
+    for (Instruction *Original : Chain) {
       LoadInst *Load = dyn_cast<LoadInst>(Original);
       bool IsSimpleLoad = Load && Load->isSimple();
-      
+
       if (isa<AllocaInst>(Original) ||
           (Original->mayReadOrWriteMemory() && !IsSimpleLoad) ||
           Original->getType()->isVoidTy() || Duplicates.count(Original))
@@ -117,10 +106,13 @@ private:
 
       Instruction *Copy = Original->clone();
 
-      if (Original->hasName())
+      if (Original->hasName()) {
         Copy->setName(Original->getName().str() + "_dmr");
-      else
-        Copy->setName("dmr_copy_" + std::to_string(NextCopyID++) + "_dmr");
+      } else {
+        const std::string CopyID = std::to_string(NextCopyID++);
+        Original->setName("original_" + CopyID);
+        Copy->setName("dmr_copy_" + CopyID);
+      }
 
       Copy->insertAfter(Original);
       Duplicates[Original] = Copy;
@@ -131,10 +123,9 @@ private:
   }
 
   void RepairDuplicateOperands() {
-    for (DenseMap<Instruction *, Instruction *>::iterator I = Duplicates.begin(),
-                                                          E = Duplicates.end();
-         I != E; ++I) {
-      Instruction *Copy = I->second;
+    for (const auto &Entry : Duplicates) {
+      Instruction *Copy = Entry.second;
+
       for (unsigned OperandIndex = 0;
            OperandIndex < Copy->getNumOperands(); ++OperandIndex) {
         Instruction *Operand =
@@ -142,8 +133,7 @@ private:
         if (!Operand)
           continue;
 
-        DenseMap<Instruction *, Instruction *>::iterator Duplicate =
-            Duplicates.find(Operand);
+        auto Duplicate = Duplicates.find(Operand);
         if (Duplicate != Duplicates.end()) {
           if (DEBUG_MODE)
             errs() << "Repairing operand of " << *Copy << " from " << *Operand
@@ -154,25 +144,6 @@ private:
     }
   }
 };
-
-#ifdef LLFI_LEGACY_LLVM34
-
-class DualModularRedundancyPass : public FunctionPass {
-public:
-  static char ID;
-  DualModularRedundancyPass() : FunctionPass(ID) {}
-
-  bool runOnFunction(Function &F) override { return Transformation.run(F); }
-
-private:
-  DMRTransformation Transformation;
-};
-
-char DualModularRedundancyPass::ID = 0;
-RegisterPass<DualModularRedundancyPass> X(
-    "dual-modular-redundancy", "Dual Modular Redundancy", false, false);
-
-#else
 
 class DualModularRedundancyPass
     : public PassInfoMixin<DualModularRedundancyPass> {
@@ -186,11 +157,8 @@ private:
   DMRTransformation Transformation;
 };
 
-#endif
-
 } // namespace
 
-#ifndef LLFI_LEGACY_LLVM34
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {
       LLVM_PLUGIN_API_VERSION,
@@ -207,4 +175,3 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             });
       }};
 }
-#endif

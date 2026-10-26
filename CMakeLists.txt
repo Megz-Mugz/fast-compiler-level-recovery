@@ -2,9 +2,14 @@ cmake_minimum_required(VERSION 3.20)
 
 project(fast_compiler_level_recovery LANGUAGES CXX)
 
-# Point CMake at the same LLVM installation as `opt` and `clang++`:
+# Requires LLVM 20 or newer and must match the `opt` and `clang` used at runtime.
+# Point CMake at that installation:
 #   cmake -S . -B build -DLLVM_DIR="$(llvm-config --cmakedir)"
 find_package(LLVM REQUIRED CONFIG)
+string(REGEX MATCH "^[0-9]+" LLVM_PACKAGE_MAJOR "${LLVM_PACKAGE_VERSION}")
+if(NOT LLVM_PACKAGE_MAJOR OR LLVM_PACKAGE_MAJOR LESS 20)
+    message(FATAL_ERROR "LLVM 20 or newer is required (found ${LLVM_PACKAGE_VERSION})")
+endif()
 
 list(APPEND CMAKE_MODULE_PATH "${LLVM_CMAKE_DIR}")
 include(AddLLVM)

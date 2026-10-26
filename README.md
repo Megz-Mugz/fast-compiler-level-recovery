@@ -1,61 +1,35 @@
 # Fast Compiler Level Recovery
 
-This repository contains LLVM DMR and TMR pass plugins and a Basicmath
-benchmark. The supported LLFI campaign currently runs on the DMR output.
+This project builds LLVM DMR and TMR passes and applies them to the Basicmath
+benchmark. DMR output can be run through LLTFI for fault injection.
 
-## Build
+## Requirements
 
-Use matching `clang`, `opt`, and LLVM development files. Configure once from the
-repository root:
+- Python 3.6 or newer with PyYAML
+- Git, CMake, and a C++ compiler
+- LLVM 20 or newer, with its `llvm-config`, `clang`, and `opt` on `PATH`
 
-```bash
-export PATH="$HOME/llvm-project/build/bin:$PATH"
-cmake -S . -B build -DLLVM_DIR="$(llvm-config --cmakedir)"
-```
+## Run DMR and LLTFI
 
-## DMR and LLFI
-
-Build the DMR IR and run 50 LLFI trials:
+From the repository root:
 
 ```bash
-python3 run_command.py --dmr --inject-flags 50
+python3 run_command.py --dmr --inject-flags 25
 ```
 
-`--inject-flags` accepts an optional run count and defaults to 25. To generate
-the DMR files without starting LLFI, omit that option:
+Omit `25` to run the default 25 trials, or omit `--inject-flags` to generate
+DMR IR without running LLTFI.
 
-```bash
-python3 run_command.py --dmr
-```
+On first use, the command builds this project's pass plugin and, if LLTFI is
+not already installed, downloads the pinned LLTFI source and builds it under
+`build/`. LLVM 22 receives a small compatibility patch during that build. Set
+`LLVM_CONFIG` or `LLTFI_BUILD_ROOT` only when you need different installations.
 
-The DMR command writes `build/basicmath_small_before.ll` and
-`build/basicmath_small_after.ll` using clang and `opt` from LLVM 3.4. It builds
-the shared implementation in `passes/DualModularRedundancy.cpp` with its LLVM
-3.4 legacy-pass adapter, so `basicmath_small_after.ll` is the file LLFI injects
-into. The same transformation code is also built as an LLVM 22 plugin by
-CMake. The Basicmath source is recompiled with clang 3.4 for this output;
-LLVM 3.4 cannot parse IR produced by LLVM 22.
+The generated IR and manual comparison executables are written under `build/`
+and `execs/`. Each LLTFI campaign is retained under `experiments/history/` with
+its input, instrumented IR, logs, baseline, and trial outputs. Fault indices in
+`llfi/llfi_stat_output/` map to `!llfi_index` entries in
+`llfi/program-llfi_index.ll`.
 
-DMR duplicates simple loads as well as eligible arithmetic and other
-side-effect-free instructions. Volatile or atomic loads remain excluded.
-Each run also creates manual comparison executables:
-
-```bash
-./execs/exec_basicmath_small_before
-./execs/exec_basicmath_small_after
-```
-
-Each campaign is saved under `experiments/history/`. Per-trial fault locations
-are recorded in the campaign's `llfi/llfi_stat_output/` files and can be mapped
-to instructions in `llfi/program-llfi_index.ll` using `fi_index`.
-
-The LLFI runner defaults to `/home/rmengle/opt/llfi-build`,
-`/home/rmengle/opt/llvm-3.4-build`, and
-`/opt/ohpc/pub/compiler/gcc/9.3.0`. Set `LLFI_BUILD_ROOT`, `LLVM34_ROOT`, or
-`GCC_TOOLCHAIN_ROOT` to override those paths.
-
-## TMR
-
-`python3 run_command.py --tmr` is registered as a placeholder. The TMR
-transformation and its LLFI-compatible output path are not implemented yet.
-
+`python3 run_command.py --tmr` generates the TMR-transformed Basicmath IR.
+Fault injection is currently supported with DMR only.

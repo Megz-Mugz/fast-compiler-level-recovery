@@ -1,5 +1,0 @@
-Campaign: basicmath_small_after-20261026T171146Z
-Trials: 10
-Baseline output matches: 7
-Different outputs: 3
-Exit status counts: -11: 1, 0: 9

@@ -1,0 +1,79 @@
+diff --git a/llvm_passes/core/InstTracePass.cpp b/llvm_passes/core/InstTracePass.cpp
+index dfafe15..e3afb7f 100644
+--- a/llvm_passes/core/InstTracePass.cpp
++++ b/llvm_passes/core/InstTracePass.cpp
+@@ -123,10 +123,11 @@ bool InstTrace::runOnFunction(Function &F) {
+         continue;
+       }
+ 
+-      Instruction *alloca_insertPoint = inst->getParent()
+-                                            ->getParent()
+-                                            ->begin()
+-                                            ->getFirstNonPHIOrDbgOrLifetime();
++      BasicBlock::iterator alloca_insertPoint =
++          inst->getParent()
++              ->getParent()
++              ->begin()
++              ->getFirstNonPHIOrDbgOrLifetime();
+ 
+       // Fetch size of instruction value
+       // The size must be rounded up before conversion to bytes because some
+diff --git a/llvm_passes/core/Utils.cpp b/llvm_passes/core/Utils.cpp
+index cea51a8..937e369 100644
+--- a/llvm_passes/core/Utils.cpp
++++ b/llvm_passes/core/Utils.cpp
+@@ -3,6 +3,15 @@
+ 
+ namespace llfi {
+ 
++Instruction *getNextNonDebugInstruction(Instruction *inst) {
++  BasicBlock *block = inst->getParent();
++  BasicBlock::iterator next = inst->getIterator();
++  ++next;
++  while (next != block->end() && next->isDebugOrPseudoInst())
++    ++next;
++  return next == block->end() ? nullptr : &*next;
++}
++
+ std::string demangleFuncName(std::string func) {
+   std::string ret = func;
+   // Check for name mangling. C++ functions will always start with _Z
+@@ -123,7 +132,7 @@ Instruction *changeInsertPtrIfInjectFaultInst(Instruction *inst) {
+   MDNode *mdnode = inst->getMetadata("llfi_injectfault");
+   if (mdnode) {
+     if (cast<MDString>(mdnode->getOperand(0).get())->getString() == "after") {
+-      return inst->getNextNonDebugInstruction();
++      return getNextNonDebugInstruction(inst);
+     } else {
+       return inst;
+     }
+diff --git a/llvm_passes/core/Utils.h b/llvm_passes/core/Utils.h
+index 0da6855..e76b532 100644
+--- a/llvm_passes/core/Utils.h
++++ b/llvm_passes/core/Utils.h
+@@ -34,6 +34,7 @@ std::string demangleFuncName(std::string func);
+ Instruction *getTermInstofFunction(Function *func);
+ // return instumentation code insertion point for fi in reg of inst
+ Instruction *getInsertPtrforRegsofInst(Value *reg, Instruction *inst);
++Instruction *getNextNonDebugInstruction(Instruction *inst);
+ 
+ void getProgramExitInsts(Module &M, std::set<Instruction *> &exitinsts);
+ 
+diff --git a/llvm_passes/instruction_duplication/InstructionDuplication.cpp b/llvm_passes/instruction_duplication/InstructionDuplication.cpp
+index b605b05..b4fc42b 100644
+--- a/llvm_passes/instruction_duplication/InstructionDuplication.cpp
++++ b/llvm_passes/instruction_duplication/InstructionDuplication.cpp
+@@ -440,10 +440,10 @@ public:
+           Instruction *currInst = inst;
+           while (true) {
+             if (isArithmeticInstruction(
+-                    currInst->getNextNonDebugInstruction()) &&
+-                checkInstructionIndex(currInst->getNextNonDebugInstruction())) {
++                    getNextNonDebugInstruction(currInst)) &&
++                checkInstructionIndex(getNextNonDebugInstruction(currInst))) {
+               ++i;
+-              currInst = currInst->getNextNonDebugInstruction();
++              currInst = getNextNonDebugInstruction(currInst);
+               temp.push_back(currInst);
+             } else
+               break;
