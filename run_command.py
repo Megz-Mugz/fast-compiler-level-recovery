@@ -1,6 +1,7 @@
 import subprocess
 import re
 import sys
+import os
 from datetime import datetime, date
 from pathlib import Path
 import shutil
@@ -8,6 +9,7 @@ import shutil
 TMRArgument = "--tmr"
 DMRArgument = "--dmr"
 DebugArgument = "--debug"
+InjectFlagsArgument = "--inject-flags"
 
 
 def manipulate_pass_name(pass_name: str) -> str:
@@ -103,19 +105,49 @@ def transform_basicmath_small(
             check=True,
         )
 
+    # LLFI is built against LLVM 3.4, so also emit a separate legacy IR pair.
+    # Keep these artifacts distinct from the LLVM version used by this pass.
+    if pass_name == "DualModularRedundancy":
+        subprocess.run(["bash", "experiments/generate_llfi_ir.sh"], check=True)
+
 def rebuild_passes() -> None:
     subprocess.run(["cmake", "--build", "build"], check=True)
 
+def run_llfi_injection(run_llfi_injection : int = 25) -> None:
+    repo_root = Path(__file__).resolve().parent
+    llfi_input = repo_root / "build/llfi/basicmath_after.ll"
+    runner = repo_root / "experiments/run_fault_injection.sh"
+    env = os.environ.copy()
+    env.setdefault("LLFI_RUNS", f"{run_llfi_injection}")
+    subprocess.run(
+        ["bash", str(runner), str(llfi_input)],
+        cwd=repo_root,
+        env=env,
+        check=True,
+    )
+
 def main():
+    number_of_fi_runs = 25
+    
     debug = DebugArgument in sys.argv
+    inject_flags = InjectFlagsArgument in sys.argv
+    if DMRArgument in sys.argv and TMRArgument in sys.argv:
+        raise ValueError("Choose either --dmr or --tmr, not both")
     if debug and DMRArgument not in sys.argv:
         raise ValueError("--debug can only be used with --dmr")
+    if inject_flags and (DMRArgument not in sys.argv or TMRArgument in sys.argv):
+        raise ValueError("--inject-flags can only be used with --dmr")
     rebuild_passes()
     
     if TMRArgument in sys.argv:
         transform_basicmath_small(pass_name="TripleModularRedundancy")
     elif DMRArgument in sys.argv:
         transform_basicmath_small(pass_name="DualModularRedundancy", debug=debug)
+        if inject_flags:
+            try:
+                number_of_fi_runs = sys.argv[3]
+            finally:
+                run_llfi_injection(number_of_fi_runs)
     else:
         raise ValueError("Must provide argument flag --dmr or --tmr")
 

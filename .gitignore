@@ -1,5 +1,7 @@
 /build/
 experiments/*
+!experiments/README.md
+!experiments/generate_llfi_ir.sh
 !experiments/run_fault_injection.sh
 !experiments/.support/
 !experiments/.support/**

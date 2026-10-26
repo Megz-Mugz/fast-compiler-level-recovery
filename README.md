@@ -54,6 +54,22 @@ The transformed IR is still written to `build/basicmath_small_after.ll`.
 Interactive C++ source stepping is a separate option and requires a working
 LLDB or GDB executable on the cluster.
 
+When run with `--dmr`, the script also creates LLVM 3.4-compatible LLFI inputs
+at `build/llfi/basicmath_before.ll` and `build/llfi/basicmath_after.ll`. This
+uses the separate legacy DMR pass in `experiments/.support/basicmath/DMR34.cpp`;
+the current LLVM pass output cannot be read by LLFI's LLVM 3.4 tools. Add
+`--inject-flags` to run LLFI on the generated DMR file immediately. This
+defaults to 25 trials; a `LLFI_RUNS` environment variable overrides that count:
+
+```bash
+python3 run_command.py --dmr --inject-flags
+# For example, request 50 trials:
+LLFI_RUNS=50 python3 run_command.py --dmr --inject-flags
+```
+
+The flag requires `--dmr`. The LLFI runner still keeps each campaign under
+`experiments/history/`.
+
 ## LLFI fault-injection workflow
 
 LLFI uses a separate legacy toolchain. The runner requires:
@@ -89,8 +105,8 @@ trial outputs, and a summary. Optional settings are `LLFI_RUNS` (default
 `3417`). The current configuration injects bit flips into destination
 registers.
 
-LLVM 22 DMR/TMR IR cannot be passed directly to LLFI’s LLVM 3.4 tools. Use a
-separate LLVM 3.4-compatible input for LLFI. See
+LLVM 22 DMR/TMR IR cannot be passed directly to LLFI’s LLVM 3.4 tools. The DMR
+workflow creates a separate LLVM 3.4-compatible pair as described above. See
 [experiments/README.md](experiments/README.md) and
 [experiments/history/README.md](experiments/history/README.md) for the retained
 legacy Basicmath assets and campaign records.
