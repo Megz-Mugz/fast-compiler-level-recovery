@@ -1,0 +1,3567 @@
+=========== Start of a new chain: ===========
+  %retval = alloca i32, align 4
+  store i32 0, ptr %retval, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  store double %inc72, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  %original_0 = load double, ptr %a1, align 8
+  %inc72 = fadd double %original_0, 1.000000e+00
+  store double %inc72, ptr %a1, align 8
+Duplicate:   %inc72_dmr = fadd double %dmr_copy_0, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  %original_1 = load double, ptr %a1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_1 = load double, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  %original_2 = load double, ptr %a1, align 8
+  %cmp41 = fcmp olt double %original_2, 1.000000e+01
+  br i1 %cmp41, label %for.body42, label %for.end73
+Duplicate:   %cmp41_dmr = fcmp olt double %dmr_copy_2, 1.000000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  store double 1.000000e+00, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  %original_3 = load double, ptr %a1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_3 = load double, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca double, align 8
+  store double 1.000000e+00, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  store double %dec69, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  %original_4 = load double, ptr %b1, align 8
+  %dec69 = fadd double %original_4, -1.000000e+00
+  store double %dec69, ptr %b1, align 8
+Duplicate:   %dec69_dmr = fadd double %dmr_copy_4, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  %original_5 = load double, ptr %b1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_5 = load double, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  %original_6 = load double, ptr %b1, align 8
+  %cmp44 = fcmp ogt double %original_6, 0.000000e+00
+  br i1 %cmp44, label %for.body45, label %for.end70
+Duplicate:   %cmp44_dmr = fcmp ogt double %dmr_copy_6, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  store double 1.000000e+01, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  %original_7 = load double, ptr %b1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_7 = load double, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b1 = alloca double, align 8
+  store double -1.050000e+01, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  store double %add, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  %original_8 = load double, ptr %c1, align 8
+  %add = fadd double %original_8, 5.000000e-01
+  store double %add, ptr %c1, align 8
+Duplicate:   %add_dmr = fadd double %dmr_copy_8, 5.000000e-01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  %original_9 = load double, ptr %c1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_9 = load double, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  %original_10 = load double, ptr %c1, align 8
+  %cmp47 = fcmp olt double %original_10, 1.500000e+01
+  br i1 %cmp47, label %for.body48, label %for.end67
+Duplicate:   %cmp47_dmr = fcmp olt double %dmr_copy_10, 1.500000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  store double 5.000000e+00, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  %original_11 = load double, ptr %c1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_11 = load double, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c1 = alloca double, align 8
+  store double 3.200000e+01, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  store double %dec, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  %original_12 = load double, ptr %d1, align 8
+  %dec = fadd double %original_12, -1.000000e+00
+  store double %dec, ptr %d1, align 8
+Duplicate:   %dec_dmr = fadd double %dmr_copy_12, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  %original_13 = load double, ptr %d1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_13 = load double, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  %original_14 = load double, ptr %d1, align 8
+  %cmp50 = fcmp ogt double %original_14, -1.100000e+01
+  br i1 %cmp50, label %for.body51, label %for.end65
+Duplicate:   %cmp50_dmr = fcmp ogt double %dmr_copy_14, -1.100000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  store double -1.000000e+00, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  %original_15 = load double, ptr %d1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_15 = load double, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d1 = alloca double, align 8
+  store double -3.000000e+01, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a2 = alloca double, align 8
+  %original_16 = load double, ptr %a2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_16 = load double, ptr %a2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a2 = alloca double, align 8
+  store double 1.000000e+00, ptr %a2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b2 = alloca double, align 8
+  %original_17 = load double, ptr %b2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_17 = load double, ptr %b2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b2 = alloca double, align 8
+  store double -4.500000e+00, ptr %b2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c2 = alloca double, align 8
+  %original_18 = load double, ptr %c2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_18 = load double, ptr %c2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c2 = alloca double, align 8
+  store double 1.700000e+01, ptr %c2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d2 = alloca double, align 8
+  %original_19 = load double, ptr %d2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_19 = load double, ptr %d2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d2 = alloca double, align 8
+  store double -3.000000e+01, ptr %d2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a3 = alloca double, align 8
+  %original_20 = load double, ptr %a3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_20 = load double, ptr %a3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a3 = alloca double, align 8
+  store double 1.000000e+00, ptr %a3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b3 = alloca double, align 8
+  %original_21 = load double, ptr %b3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_21 = load double, ptr %b3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b3 = alloca double, align 8
+  store double -3.500000e+00, ptr %b3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c3 = alloca double, align 8
+  %original_22 = load double, ptr %c3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_22 = load double, ptr %c3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c3 = alloca double, align 8
+  store double 2.200000e+01, ptr %c3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d3 = alloca double, align 8
+  %original_23 = load double, ptr %d3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_23 = load double, ptr %d3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d3 = alloca double, align 8
+  store double -3.100000e+01, ptr %d3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a4 = alloca double, align 8
+  %original_24 = load double, ptr %a4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_24 = load double, ptr %a4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a4 = alloca double, align 8
+  store double 1.000000e+00, ptr %a4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b4 = alloca double, align 8
+  %original_25 = load double, ptr %b4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_25 = load double, ptr %b4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b4 = alloca double, align 8
+  store double -1.370000e+01, ptr %b4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c4 = alloca double, align 8
+  %original_26 = load double, ptr %c4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_26 = load double, ptr %c4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c4 = alloca double, align 8
+  store double 1.000000e+00, ptr %c4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d4 = alloca double, align 8
+  %original_27 = load double, ptr %d4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_27 = load double, ptr %d4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d4 = alloca double, align 8
+  store double -3.500000e+01, ptr %d4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arraydecay16 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %arraydecay16_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x = alloca [3 x double], align 16
+  %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  store double %add112, ptr %X, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_33 = load double, ptr %X, align 8
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_34 = load double, ptr %X, align 8
+  %mul103 = fmul double %original_34, 1.800000e+02
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_35 = load double, ptr %X, align 8
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_36 = load double, ptr %X, align 8
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  store double 0.000000e+00, ptr %X, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  store double %add93, ptr %X, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_37 = load double, ptr %X, align 8
+  %add93 = fadd double %original_37, 1.000000e+00
+  store double %add93, ptr %X, align 8
+Duplicate:   %add93_dmr = fadd double %dmr_copy_37, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_38 = load double, ptr %X, align 8
+  %mul90 = fmul double %original_38, %mul
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_39 = load double, ptr %X, align 8
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  %original_40 = load double, ptr %X, align 8
+  %cmp86 = fcmp ole double %original_40, 3.600000e+02
+  br i1 %cmp86, label %for.body88, label %for.end94
+Duplicate:   %cmp86_dmr = fcmp ole double %dmr_copy_40, 3.600000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %X = alloca double, align 8
+  store double 0.000000e+00, ptr %X, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  %original_41 = load i32, ptr %solutions, align 4
+  %cmp55 = icmp slt i32 %original_52, %original_41
+  br i1 %cmp55, label %for.body56, label %for.end62
+Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  %original_42 = load i32, ptr %solutions, align 4
+  %cmp31 = icmp slt i32 %original_55, %original_42
+  br i1 %cmp31, label %for.body32, label %for.end38
+Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  %original_43 = load i32, ptr %solutions, align 4
+  %cmp19 = icmp slt i32 %original_58, %original_43
+  br i1 %cmp19, label %for.body20, label %for.end26
+Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  %original_44 = load i32, ptr %solutions, align 4
+  %cmp7 = icmp slt i32 %original_61, %original_44
+  br i1 %cmp7, label %for.body8, label %for.end14
+Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  %original_45 = load i32, ptr %solutions, align 4
+  %cmp = icmp slt i32 %original_64, %original_45
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions = alloca i32, align 4
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc80, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_46 = load i32, ptr %i, align 4
+  %inc80 = add nsw i32 %original_46, 1
+  store i32 %inc80, ptr %i, align 4
+Duplicate:   %inc80_dmr = add nsw i32 %dmr_copy_46, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_47 = load i32, ptr %i, align 4
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_48 = load i32, ptr %i, align 4
+  %conv = sext i32 %original_48 to i64
+  call void @usqrt(i64 noundef %conv, ptr noundef %q)
+Duplicate:   %conv_dmr = sext i32 %dmr_copy_48 to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_49 = load i32, ptr %i, align 4
+  %cmp76 = icmp slt i32 %original_49, 1001
+  br i1 %cmp76, label %for.body77, label %for.end81
+Duplicate:   %cmp76_dmr = icmp slt i32 %dmr_copy_49, 1001
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc61, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_50 = load i32, ptr %i, align 4
+  %inc61 = add nsw i32 %original_50, 1
+  store i32 %inc61, ptr %i, align 4
+Duplicate:   %inc61_dmr = add nsw i32 %dmr_copy_50, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_51 = load i32, ptr %i, align 4
+  %idxprom57 = sext i32 %original_51 to i64
+  %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_52 = load i32, ptr %i, align 4
+  %cmp55 = icmp slt i32 %original_52, %original_41
+  br i1 %cmp55, label %for.body56, label %for.end62
+Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc37, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_53 = load i32, ptr %i, align 4
+  %inc37 = add nsw i32 %original_53, 1
+  store i32 %inc37, ptr %i, align 4
+Duplicate:   %inc37_dmr = add nsw i32 %dmr_copy_53, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_54 = load i32, ptr %i, align 4
+  %idxprom33 = sext i32 %original_54 to i64
+  %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_55 = load i32, ptr %i, align 4
+  %cmp31 = icmp slt i32 %original_55, %original_42
+  br i1 %cmp31, label %for.body32, label %for.end38
+Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc25, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_56 = load i32, ptr %i, align 4
+  %inc25 = add nsw i32 %original_56, 1
+  store i32 %inc25, ptr %i, align 4
+Duplicate:   %inc25_dmr = add nsw i32 %dmr_copy_56, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_57 = load i32, ptr %i, align 4
+  %idxprom21 = sext i32 %original_57 to i64
+  %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_58 = load i32, ptr %i, align 4
+  %cmp19 = icmp slt i32 %original_58, %original_43
+  br i1 %cmp19, label %for.body20, label %for.end26
+Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc13, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_59 = load i32, ptr %i, align 4
+  %inc13 = add nsw i32 %original_59, 1
+  store i32 %inc13, ptr %i, align 4
+Duplicate:   %inc13_dmr = add nsw i32 %dmr_copy_59, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_60 = load i32, ptr %i, align 4
+  %idxprom9 = sext i32 %original_60 to i64
+  %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_61 = load i32, ptr %i, align 4
+  %cmp7 = icmp slt i32 %original_61, %original_44
+  br i1 %cmp7, label %for.body8, label %for.end14
+Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_62 = load i32, ptr %i, align 4
+  %inc = add nsw i32 %original_62, 1
+  store i32 %inc, ptr %i, align 4
+Duplicate:   %inc_dmr = add nsw i32 %dmr_copy_62, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_63 = load i32, ptr %i, align 4
+  %idxprom = sext i32 %original_63 to i64
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_64 = load i32, ptr %i, align 4
+  %cmp = icmp slt i32 %original_64, %original_45
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %l = alloca i64, align 8
+  %original_65 = load i64, ptr %l, align 8
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %l = alloca i64, align 8
+  %original_66 = load i64, ptr %l, align 8
+  call void @usqrt(i64 noundef %original_66, ptr noundef %q)
+Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %l = alloca i64, align 8
+  store i64 1072497001, ptr %l, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q = alloca %struct.int_sqrt, align 4
+  %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  %original_67 = load i32, ptr %sqrt82, align 4
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q = alloca %struct.int_sqrt, align 4
+  call void @usqrt(i64 noundef %original_66, ptr noundef %q)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q = alloca %struct.int_sqrt, align 4
+  %sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  %original_68 = load i32, ptr %sqrt, align 4
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q = alloca %struct.int_sqrt, align 4
+  call void @usqrt(i64 noundef %conv, ptr noundef %q)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %n = alloca i64, align 8
+  store i64 0, ptr %n, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call = call i32 (ptr, ...) @printf(ptr noundef @.str)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_3 = load double, ptr %a1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_3 = load double, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_7 = load double, ptr %b1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_7 = load double, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_11 = load double, ptr %c1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_11 = load double, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_15 = load double, ptr %d1, align 8
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %dmr_copy_15 = load double, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_3, double noundef %original_7, double noundef %original_11, double noundef %original_15, ptr noundef %solutions, ptr noundef %arraydecay)
+Duplicate:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call1 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_64 = load i32, ptr %i, align 4
+  %cmp = icmp slt i32 %original_64, %original_45
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_45 = load i32, ptr %solutions, align 4
+  %cmp = icmp slt i32 %original_64, %original_45
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp = icmp slt i32 %original_64, %original_45
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_63 = load i32, ptr %i, align 4
+  %idxprom = sext i32 %original_63 to i64
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %idxprom = sext i32 %original_63 to i64
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_32 = load double, ptr %arrayidx, align 8
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_62 = load i32, ptr %i, align 4
+  %inc = add nsw i32 %original_62, 1
+  store i32 %inc, ptr %i, align 4
+Duplicate:   %inc_dmr = add nsw i32 %dmr_copy_62, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc = add nsw i32 %original_62, 1
+  store i32 %inc, ptr %i, align 4
+Duplicate:   %inc_dmr = add nsw i32 %dmr_copy_62, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call3 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_16 = load double, ptr %a2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_16 = load double, ptr %a2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_17 = load double, ptr %b2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_17 = load double, ptr %b2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_18 = load double, ptr %c2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_18 = load double, ptr %c2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_19 = load double, ptr %d2, align 8
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %dmr_copy_19 = load double, ptr %d2, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_16, double noundef %original_17, double noundef %original_18, double noundef %original_19, ptr noundef %solutions, ptr noundef %arraydecay4)
+Duplicate:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call5 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_61 = load i32, ptr %i, align 4
+  %cmp7 = icmp slt i32 %original_61, %original_44
+  br i1 %cmp7, label %for.body8, label %for.end14
+Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_44 = load i32, ptr %solutions, align 4
+  %cmp7 = icmp slt i32 %original_61, %original_44
+  br i1 %cmp7, label %for.body8, label %for.end14
+Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp7 = icmp slt i32 %original_61, %original_44
+  br i1 %cmp7, label %for.body8, label %for.end14
+Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_60 = load i32, ptr %i, align 4
+  %idxprom9 = sext i32 %original_60 to i64
+  %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %idxprom9 = sext i32 %original_60 to i64
+  %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_31 = load double, ptr %arrayidx10, align 8
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_59 = load i32, ptr %i, align 4
+  %inc13 = add nsw i32 %original_59, 1
+  store i32 %inc13, ptr %i, align 4
+Duplicate:   %inc13_dmr = add nsw i32 %dmr_copy_59, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc13 = add nsw i32 %original_59, 1
+  store i32 %inc13, ptr %i, align 4
+Duplicate:   %inc13_dmr = add nsw i32 %dmr_copy_59, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call15 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_20 = load double, ptr %a3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_20 = load double, ptr %a3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_21 = load double, ptr %b3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_21 = load double, ptr %b3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_22 = load double, ptr %c3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_22 = load double, ptr %c3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_23 = load double, ptr %d3, align 8
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %dmr_copy_23 = load double, ptr %d3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arraydecay16 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_20, double noundef %original_21, double noundef %original_22, double noundef %original_23, ptr noundef %solutions, ptr noundef %arraydecay16)
+Duplicate:   %arraydecay16_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call17 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_58 = load i32, ptr %i, align 4
+  %cmp19 = icmp slt i32 %original_58, %original_43
+  br i1 %cmp19, label %for.body20, label %for.end26
+Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_43 = load i32, ptr %solutions, align 4
+  %cmp19 = icmp slt i32 %original_58, %original_43
+  br i1 %cmp19, label %for.body20, label %for.end26
+Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp19 = icmp slt i32 %original_58, %original_43
+  br i1 %cmp19, label %for.body20, label %for.end26
+Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_57 = load i32, ptr %i, align 4
+  %idxprom21 = sext i32 %original_57 to i64
+  %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %idxprom21 = sext i32 %original_57 to i64
+  %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_30 = load double, ptr %arrayidx22, align 8
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_56 = load i32, ptr %i, align 4
+  %inc25 = add nsw i32 %original_56, 1
+  store i32 %inc25, ptr %i, align 4
+Duplicate:   %inc25_dmr = add nsw i32 %dmr_copy_56, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc25 = add nsw i32 %original_56, 1
+  store i32 %inc25, ptr %i, align 4
+Duplicate:   %inc25_dmr = add nsw i32 %dmr_copy_56, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call27 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_24 = load double, ptr %a4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_24 = load double, ptr %a4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_25 = load double, ptr %b4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_25 = load double, ptr %b4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_26 = load double, ptr %c4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_26 = load double, ptr %c4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_27 = load double, ptr %d4, align 8
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %dmr_copy_27 = load double, ptr %d4, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_24, double noundef %original_25, double noundef %original_26, double noundef %original_27, ptr noundef %solutions, ptr noundef %arraydecay28)
+Duplicate:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call29 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_55 = load i32, ptr %i, align 4
+  %cmp31 = icmp slt i32 %original_55, %original_42
+  br i1 %cmp31, label %for.body32, label %for.end38
+Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_42 = load i32, ptr %solutions, align 4
+  %cmp31 = icmp slt i32 %original_55, %original_42
+  br i1 %cmp31, label %for.body32, label %for.end38
+Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp31 = icmp slt i32 %original_55, %original_42
+  br i1 %cmp31, label %for.body32, label %for.end38
+Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_54 = load i32, ptr %i, align 4
+  %idxprom33 = sext i32 %original_54 to i64
+  %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %idxprom33 = sext i32 %original_54 to i64
+  %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_29 = load double, ptr %arrayidx34, align 8
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_53 = load i32, ptr %i, align 4
+  %inc37 = add nsw i32 %original_53, 1
+  store i32 %inc37, ptr %i, align 4
+Duplicate:   %inc37_dmr = add nsw i32 %dmr_copy_53, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc37 = add nsw i32 %original_53, 1
+  store i32 %inc37, ptr %i, align 4
+Duplicate:   %inc37_dmr = add nsw i32 %dmr_copy_53, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call39 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_2 = load double, ptr %a1, align 8
+  %cmp41 = fcmp olt double %original_2, 1.000000e+01
+  br i1 %cmp41, label %for.body42, label %for.end73
+Duplicate:   %cmp41_dmr = fcmp olt double %dmr_copy_2, 1.000000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp41 = fcmp olt double %original_2, 1.000000e+01
+  br i1 %cmp41, label %for.body42, label %for.end73
+Duplicate:   %cmp41_dmr = fcmp olt double %dmr_copy_2, 1.000000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_6 = load double, ptr %b1, align 8
+  %cmp44 = fcmp ogt double %original_6, 0.000000e+00
+  br i1 %cmp44, label %for.body45, label %for.end70
+Duplicate:   %cmp44_dmr = fcmp ogt double %dmr_copy_6, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp44 = fcmp ogt double %original_6, 0.000000e+00
+  br i1 %cmp44, label %for.body45, label %for.end70
+Duplicate:   %cmp44_dmr = fcmp ogt double %dmr_copy_6, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_10 = load double, ptr %c1, align 8
+  %cmp47 = fcmp olt double %original_10, 1.500000e+01
+  br i1 %cmp47, label %for.body48, label %for.end67
+Duplicate:   %cmp47_dmr = fcmp olt double %dmr_copy_10, 1.500000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp47 = fcmp olt double %original_10, 1.500000e+01
+  br i1 %cmp47, label %for.body48, label %for.end67
+Duplicate:   %cmp47_dmr = fcmp olt double %dmr_copy_10, 1.500000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_14 = load double, ptr %d1, align 8
+  %cmp50 = fcmp ogt double %original_14, -1.100000e+01
+  br i1 %cmp50, label %for.body51, label %for.end65
+Duplicate:   %cmp50_dmr = fcmp ogt double %dmr_copy_14, -1.100000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp50 = fcmp ogt double %original_14, -1.100000e+01
+  br i1 %cmp50, label %for.body51, label %for.end65
+Duplicate:   %cmp50_dmr = fcmp ogt double %dmr_copy_14, -1.100000e+01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_1 = load double, ptr %a1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_1 = load double, ptr %a1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_5 = load double, ptr %b1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_5 = load double, ptr %b1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_9 = load double, ptr %c1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_9 = load double, ptr %c1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_13 = load double, ptr %d1, align 8
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %dmr_copy_13 = load double, ptr %d1, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+  call void @SolveCubic(double noundef %original_1, double noundef %original_5, double noundef %original_9, double noundef %original_13, ptr noundef %solutions, ptr noundef %arraydecay52)
+Duplicate:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call53 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_52 = load i32, ptr %i, align 4
+  %cmp55 = icmp slt i32 %original_52, %original_41
+  br i1 %cmp55, label %for.body56, label %for.end62
+Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_41 = load i32, ptr %solutions, align 4
+  %cmp55 = icmp slt i32 %original_52, %original_41
+  br i1 %cmp55, label %for.body56, label %for.end62
+Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp55 = icmp slt i32 %original_52, %original_41
+  br i1 %cmp55, label %for.body56, label %for.end62
+Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_51 = load i32, ptr %i, align 4
+  %idxprom57 = sext i32 %original_51 to i64
+  %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %idxprom57 = sext i32 %original_51 to i64
+  %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_28 = load double, ptr %arrayidx58, align 8
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_50 = load i32, ptr %i, align 4
+  %inc61 = add nsw i32 %original_50, 1
+  store i32 %inc61, ptr %i, align 4
+Duplicate:   %inc61_dmr = add nsw i32 %dmr_copy_50, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc61 = add nsw i32 %original_50, 1
+  store i32 %inc61, ptr %i, align 4
+Duplicate:   %inc61_dmr = add nsw i32 %dmr_copy_50, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call63 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_12 = load double, ptr %d1, align 8
+  %dec = fadd double %original_12, -1.000000e+00
+  store double %dec, ptr %d1, align 8
+Duplicate:   %dec_dmr = fadd double %dmr_copy_12, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %dec = fadd double %original_12, -1.000000e+00
+  store double %dec, ptr %d1, align 8
+Duplicate:   %dec_dmr = fadd double %dmr_copy_12, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_8 = load double, ptr %c1, align 8
+  %add = fadd double %original_8, 5.000000e-01
+  store double %add, ptr %c1, align 8
+Duplicate:   %add_dmr = fadd double %dmr_copy_8, 5.000000e-01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add = fadd double %original_8, 5.000000e-01
+  store double %add, ptr %c1, align 8
+Duplicate:   %add_dmr = fadd double %dmr_copy_8, 5.000000e-01
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_4 = load double, ptr %b1, align 8
+  %dec69 = fadd double %original_4, -1.000000e+00
+  store double %dec69, ptr %b1, align 8
+Duplicate:   %dec69_dmr = fadd double %dmr_copy_4, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %dec69 = fadd double %original_4, -1.000000e+00
+  store double %dec69, ptr %b1, align 8
+Duplicate:   %dec69_dmr = fadd double %dmr_copy_4, -1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_0 = load double, ptr %a1, align 8
+  %inc72 = fadd double %original_0, 1.000000e+00
+  store double %inc72, ptr %a1, align 8
+Duplicate:   %inc72_dmr = fadd double %dmr_copy_0, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc72 = fadd double %original_0, 1.000000e+00
+  store double %inc72, ptr %a1, align 8
+Duplicate:   %inc72_dmr = fadd double %dmr_copy_0, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call74 = call i32 (ptr, ...) @printf(ptr noundef @.str.4)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_49 = load i32, ptr %i, align 4
+  %cmp76 = icmp slt i32 %original_49, 1001
+  br i1 %cmp76, label %for.body77, label %for.end81
+Duplicate:   %cmp76_dmr = icmp slt i32 %dmr_copy_49, 1001
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp76 = icmp slt i32 %original_49, 1001
+  br i1 %cmp76, label %for.body77, label %for.end81
+Duplicate:   %cmp76_dmr = icmp slt i32 %dmr_copy_49, 1001
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_48 = load i32, ptr %i, align 4
+  %conv = sext i32 %original_48 to i64
+  call void @usqrt(i64 noundef %conv, ptr noundef %q)
+Duplicate:   %conv_dmr = sext i32 %dmr_copy_48 to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv = sext i32 %original_48 to i64
+  call void @usqrt(i64 noundef %conv, ptr noundef %q)
+Duplicate:   %conv_dmr = sext i32 %dmr_copy_48 to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_47 = load i32, ptr %i, align 4
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  %original_68 = load i32, ptr %sqrt, align 4
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_68 = load i32, ptr %sqrt, align 4
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_46 = load i32, ptr %i, align 4
+  %inc80 = add nsw i32 %original_46, 1
+  store i32 %inc80, ptr %i, align 4
+Duplicate:   %inc80_dmr = add nsw i32 %dmr_copy_46, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc80 = add nsw i32 %original_46, 1
+  store i32 %inc80, ptr %i, align 4
+Duplicate:   %inc80_dmr = add nsw i32 %dmr_copy_46, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_66 = load i64, ptr %l, align 8
+  call void @usqrt(i64 noundef %original_66, ptr noundef %q)
+Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_65 = load i64, ptr %l, align 8
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
+  %original_67 = load i32, ptr %sqrt82, align 4
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_67 = load i32, ptr %sqrt82, align 4
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call84 = call i32 (ptr, ...) @printf(ptr noundef @.str.7)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_40 = load double, ptr %X, align 8
+  %cmp86 = fcmp ole double %original_40, 3.600000e+02
+  br i1 %cmp86, label %for.body88, label %for.end94
+Duplicate:   %cmp86_dmr = fcmp ole double %dmr_copy_40, 3.600000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp86 = fcmp ole double %original_40, 3.600000e+02
+  br i1 %cmp86, label %for.body88, label %for.end94
+Duplicate:   %cmp86_dmr = fcmp ole double %dmr_copy_40, 3.600000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_39 = load double, ptr %X, align 8
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_38 = load double, ptr %X, align 8
+  %mul90 = fmul double %original_38, %mul
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call89 = call double @atan(double noundef 1.000000e+00) #5
+  %mul = fmul double 4.000000e+00, %call89
+  %mul90 = fmul double %original_38, %mul
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul = fmul double 4.000000e+00, %call89
+  %mul90 = fmul double %original_38, %mul
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul90 = fmul double %original_38, %mul
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div = fdiv double %mul90, 1.800000e+02
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_37 = load double, ptr %X, align 8
+  %add93 = fadd double %original_37, 1.000000e+00
+  store double %add93, ptr %X, align 8
+Duplicate:   %add93_dmr = fadd double %dmr_copy_37, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add93 = fadd double %original_37, 1.000000e+00
+  store double %add93, ptr %X, align 8
+Duplicate:   %add93_dmr = fadd double %dmr_copy_37, 1.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call95 = call i32 @puts(ptr noundef @.str.9)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_36 = load double, ptr %X, align 8
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call97 = call double @atan(double noundef 1.000000e+00) #5
+  %mul98 = fmul double 4.000000e+00, %call97
+  %original_69 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul98 = fmul double 4.000000e+00, %call97
+  %original_69 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_69 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul98, double 0x3EB0C6F7A0B5ED8D)
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp100 = fcmp ole double %original_36, %original_69
+  br i1 %cmp100, label %for.body102, label %for.end113
+Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_35 = load double, ptr %X, align 8
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_34 = load double, ptr %X, align 8
+  %mul103 = fmul double %original_34, 1.800000e+02
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul103 = fmul double %original_34, 1.800000e+02
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call104 = call double @atan(double noundef 1.000000e+00) #5
+  %mul105 = fmul double 4.000000e+00, %call104
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul105 = fmul double 4.000000e+00, %call104
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div106 = fdiv double %mul103, %mul105
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call109 = call double @atan(double noundef 1.000000e+00) #5
+  %mul110 = fmul double 4.000000e+00, %call109
+  %div111 = fdiv double %mul110, 1.800000e+02
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul110 = fmul double 4.000000e+00, %call109
+  %div111 = fdiv double %mul110, 1.800000e+02
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div111 = fdiv double %mul110, 1.800000e+02
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_33 = load double, ptr %X, align 8
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add112 = fadd double %original_33, %div111
+  store double %add112, ptr %X, align 8
+Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a.addr = alloca double, align 8
+  %original_0 = load double, ptr %a.addr, align 8
+  %div3 = fdiv double %original_5, %original_0
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a.addr = alloca double, align 8
+  %original_1 = load double, ptr %a.addr, align 8
+  %div1 = fdiv double %original_4, %original_1
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a.addr = alloca double, align 8
+  %original_2 = load double, ptr %a.addr, align 8
+  %div = fdiv double %original_3, %original_2
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a.addr = alloca double, align 8
+  store double %a, ptr %a.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b.addr = alloca double, align 8
+  %original_3 = load double, ptr %b.addr, align 8
+  %div = fdiv double %original_3, %original_2
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %b.addr = alloca double, align 8
+  store double %b, ptr %b.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c.addr = alloca double, align 8
+  %original_4 = load double, ptr %c.addr, align 8
+  %div1 = fdiv double %original_4, %original_1
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %c.addr = alloca double, align 8
+  store double %c, ptr %c.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d.addr = alloca double, align 8
+  %original_5 = load double, ptr %d.addr, align 8
+  %div3 = fdiv double %original_5, %original_0
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %d.addr = alloca double, align 8
+  store double %d, ptr %d.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions.addr = alloca ptr, align 8
+  %original_6 = load ptr, ptr %solutions.addr, align 8
+  store i32 1, ptr %original_6, align 4
+Duplicate:   %dmr_copy_6 = load ptr, ptr %solutions.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions.addr = alloca ptr, align 8
+  %original_7 = load ptr, ptr %solutions.addr, align 8
+  store i32 3, ptr %original_7, align 4
+Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %solutions.addr = alloca ptr, align 8
+  store ptr %solutions, ptr %solutions.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_8 = load ptr, ptr %x.addr, align 8
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %arrayidx81_dmr = getelementptr inbounds double, ptr %dmr_copy_8, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_8 = load ptr, ptr %x.addr, align 8
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  %original_9 = load double, ptr %arrayidx81, align 8
+  %conv82 = fpext double %original_9 to x86_fp80
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_10 = load ptr, ptr %x.addr, align 8
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %arrayidx78_dmr = getelementptr inbounds double, ptr %dmr_copy_10, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_10 = load ptr, ptr %x.addr, align 8
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  %original_11 = load double, ptr %arrayidx78, align 8
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_12 = load ptr, ptr %x.addr, align 8
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %arrayidx71_dmr = getelementptr inbounds double, ptr %dmr_copy_12, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_12 = load ptr, ptr %x.addr, align 8
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  %original_13 = load double, ptr %arrayidx71, align 8
+  %conv72 = fpext double %original_13 to x86_fp80
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_14 = load ptr, ptr %x.addr, align 8
+  %arrayidx68 = getelementptr inbounds double, ptr %original_14, i64 0
+  %original_15 = load double, ptr %arrayidx68, align 8
+  %conv69 = fpext double %original_15 to x86_fp80
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_16 = load ptr, ptr %x.addr, align 8
+  %arrayidx67 = getelementptr inbounds double, ptr %original_16, i64 0
+  store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %arrayidx67_dmr = getelementptr inbounds double, ptr %dmr_copy_16, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_17 = load ptr, ptr %x.addr, align 8
+  %arrayidx63 = getelementptr inbounds double, ptr %original_17, i64 2
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %arrayidx63_dmr = getelementptr inbounds double, ptr %dmr_copy_17, i64 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_18 = load ptr, ptr %x.addr, align 8
+  %arrayidx49 = getelementptr inbounds double, ptr %original_18, i64 1
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %arrayidx49_dmr = getelementptr inbounds double, ptr %dmr_copy_18, i64 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  %original_19 = load ptr, ptr %x.addr, align 8
+  %arrayidx = getelementptr inbounds double, ptr %original_19, i64 0
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %arrayidx_dmr = getelementptr inbounds double, ptr %dmr_copy_19, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca ptr, align 8
+  store ptr %x, ptr %x.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_20 = load x86_fp80, ptr %a1, align 16
+  %div80 = fdiv x86_fp80 %original_20, 0xK4000C000000000000000
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_21 = load x86_fp80, ptr %a1, align 16
+  %div60 = fdiv x86_fp80 %original_21, 0xK4000C000000000000000
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_22 = load x86_fp80, ptr %a1, align 16
+  %div46 = fdiv x86_fp80 %original_22, 0xK4000C000000000000000
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_23 = load x86_fp80, ptr %a1, align 16
+  %div34 = fdiv x86_fp80 %original_23, 0xK4000C000000000000000
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_24 = load x86_fp80, ptr %a1, align 16
+  %mul9 = fmul x86_fp80 0xK40029000000000000000, %original_24
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_27 = load x86_fp80, ptr %a1, align 16
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_28 = load x86_fp80, ptr %a1, align 16
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_29 = load x86_fp80, ptr %a1, align 16
+  %mul = fmul x86_fp80 0xK40008000000000000000, %original_29
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_30 = load x86_fp80, ptr %a1, align 16
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  %original_32 = load x86_fp80, ptr %a1, align 16
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a1 = alloca x86_fp80, align 16
+  store x86_fp80 %conv, ptr %a1, align 16
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a2 = alloca x86_fp80, align 16
+  %original_33 = load x86_fp80, ptr %a2, align 16
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a2 = alloca x86_fp80, align 16
+  %original_34 = load x86_fp80, ptr %a2, align 16
+  %mul5 = fmul x86_fp80 0xK4000C000000000000000, %original_34
+  %neg = fneg x86_fp80 %mul5
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a2 = alloca x86_fp80, align 16
+  store x86_fp80 %conv2, ptr %a2, align 16
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a3 = alloca x86_fp80, align 16
+  %original_35 = load x86_fp80, ptr %a3, align 16
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a3 = alloca x86_fp80, align 16
+  store x86_fp80 %conv4, ptr %a3, align 16
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_36 = load x86_fp80, ptr %Q, align 16
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_37 = load x86_fp80, ptr %Q, align 16
+  %conv50 = fptrunc x86_fp80 %original_37 to double
+  %call51 = call double @sqrt(double noundef %conv50) #5
+  %mul52 = fmul double -2.000000e+00, %call51
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_38 = load x86_fp80, ptr %Q, align 16
+  %conv36 = fptrunc x86_fp80 %original_38 to double
+  %call37 = call double @sqrt(double noundef %conv36) #5
+  %mul38 = fmul double -2.000000e+00, %call37
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_39 = load x86_fp80, ptr %Q, align 16
+  %conv27 = fptrunc x86_fp80 %original_39 to double
+  %call28 = call double @sqrt(double noundef %conv27) #5
+  %mul29 = fmul double -2.000000e+00, %call28
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_40 = load x86_fp80, ptr %Q, align 16
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_41 = load x86_fp80, ptr %Q, align 16
+  %mul20 = fmul x86_fp80 %original_42, %original_41
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_42 = load x86_fp80, ptr %Q, align 16
+  %mul20 = fmul x86_fp80 %original_42, %original_41
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_43 = load x86_fp80, ptr %Q, align 16
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_45 = load x86_fp80, ptr %Q, align 16
+  %mul15 = fmul x86_fp80 %original_46, %original_45
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  %original_46 = load x86_fp80, ptr %Q, align 16
+  %mul15 = fmul x86_fp80 %original_46, %original_45
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %Q = alloca x86_fp80, align 16
+  store x86_fp80 %div6, ptr %Q, align 16
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_47 = load x86_fp80, ptr %R, align 16
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %cond = select i1 %cmp75, i32 1, i32 -1
+  %conv77 = sitofp i32 %cond to double
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_47 = load x86_fp80, ptr %R, align 16
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %original_48 = zext i1 %cmp75 to i64
+Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_49 = load x86_fp80, ptr %R, align 16
+  %conv65 = fptrunc x86_fp80 %original_49 to double
+  %original_50 = call double @llvm.fabs.f64(double %conv65)
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_51 = load x86_fp80, ptr %R, align 16
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_52 = load x86_fp80, ptr %R, align 16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  %original_53 = load x86_fp80, ptr %R, align 16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R = alloca x86_fp80, align 16
+  store x86_fp80 %div13, ptr %R, align 16
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R2_Q3 = alloca double, align 8
+  %original_54 = load double, ptr %R2_Q3, align 8
+  %call64 = call double @sqrt(double noundef %original_54) #5
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R2_Q3 = alloca double, align 8
+  %original_55 = load double, ptr %R2_Q3, align 8
+  %cmp = fcmp ole double %original_55, 0.000000e+00
+  br i1 %cmp, label %if.then, label %if.else
+Duplicate:   %cmp_dmr = fcmp ole double %dmr_copy_55, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %R2_Q3 = alloca double, align 8
+  store double %conv18, ptr %R2_Q3, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %theta = alloca double, align 8
+  %original_56 = load double, ptr %theta, align 8
+  %original_57 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %original_56)
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %theta = alloca double, align 8
+  %original_58 = load double, ptr %theta, align 8
+  %original_59 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %original_58)
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %theta = alloca double, align 8
+  %original_60 = load double, ptr %theta, align 8
+  %div30 = fdiv double %original_60, 3.000000e+00
+  %call31 = call double @cos(double noundef %div30) #5
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %theta = alloca double, align 8
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_3 = load double, ptr %b.addr, align 8
+  %div = fdiv double %original_3, %original_2
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_2 = load double, ptr %a.addr, align 8
+  %div = fdiv double %original_3, %original_2
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div = fdiv double %original_3, %original_2
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv = fpext double %div to x86_fp80
+  store x86_fp80 %conv, ptr %a1, align 16
+Duplicate:   %conv_dmr = fpext double %div_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_4 = load double, ptr %c.addr, align 8
+  %div1 = fdiv double %original_4, %original_1
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_1 = load double, ptr %a.addr, align 8
+  %div1 = fdiv double %original_4, %original_1
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div1 = fdiv double %original_4, %original_1
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv2 = fpext double %div1 to x86_fp80
+  store x86_fp80 %conv2, ptr %a2, align 16
+Duplicate:   %conv2_dmr = fpext double %div1_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_5 = load double, ptr %d.addr, align 8
+  %div3 = fdiv double %original_5, %original_0
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_0 = load double, ptr %a.addr, align 8
+  %div3 = fdiv double %original_5, %original_0
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div3 = fdiv double %original_5, %original_0
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv4 = fpext double %div3 to x86_fp80
+  store x86_fp80 %conv4, ptr %a3, align 16
+Duplicate:   %conv4_dmr = fpext double %div3_dmr to x86_fp80
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_32 = load x86_fp80, ptr %a1, align 16
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_30 = load x86_fp80, ptr %a1, align 16
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_34 = load x86_fp80, ptr %a2, align 16
+  %mul5 = fmul x86_fp80 0xK4000C000000000000000, %original_34
+  %neg = fneg x86_fp80 %mul5
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul5 = fmul x86_fp80 0xK4000C000000000000000, %original_34
+  %neg = fneg x86_fp80 %mul5
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %neg = fneg x86_fp80 %mul5
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_31 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_32, x86_fp80 %original_30, x86_fp80 %neg)
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div6 = fdiv x86_fp80 %original_31, 0xK40029000000000000000
+  store x86_fp80 %div6, ptr %Q, align 16
+Duplicate:   %div6_dmr = fdiv x86_fp80 %dmr_copy_31, 0xK40029000000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_29 = load x86_fp80, ptr %a1, align 16
+  %mul = fmul x86_fp80 0xK40008000000000000000, %original_29
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul = fmul x86_fp80 0xK40008000000000000000, %original_29
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_28 = load x86_fp80, ptr %a1, align 16
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul7 = fmul x86_fp80 %mul, %original_28
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_27 = load x86_fp80, ptr %a1, align 16
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_24 = load x86_fp80, ptr %a1, align 16
+  %mul9 = fmul x86_fp80 0xK40029000000000000000, %original_24
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul9 = fmul x86_fp80 0xK40029000000000000000, %original_24
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_33 = load x86_fp80, ptr %a2, align 16
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul10 = fmul x86_fp80 %mul9, %original_33
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %neg11 = fneg x86_fp80 %mul10
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_25 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %mul7, x86_fp80 %original_27, x86_fp80 %neg11)
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_35 = load x86_fp80, ptr %a3, align 16
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_26 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %original_35, x86_fp80 %original_25)
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div13 = fdiv x86_fp80 %original_26, 0xK4004D800000000000000
+  store x86_fp80 %div13, ptr %R, align 16
+Duplicate:   %div13_dmr = fdiv x86_fp80 %dmr_copy_26, 0xK4004D800000000000000
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_53 = load x86_fp80, ptr %R, align 16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_52 = load x86_fp80, ptr %R, align 16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_46 = load x86_fp80, ptr %Q, align 16
+  %mul15 = fmul x86_fp80 %original_46, %original_45
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_45 = load x86_fp80, ptr %Q, align 16
+  %mul15 = fmul x86_fp80 %original_46, %original_45
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul15 = fmul x86_fp80 %original_46, %original_45
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_43 = load x86_fp80, ptr %Q, align 16
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul16 = fmul x86_fp80 %mul15, %original_43
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %neg17 = fneg x86_fp80 %mul16
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_44 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %original_53, x86_fp80 %original_52, x86_fp80 %neg17)
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv18 = fptrunc x86_fp80 %original_44 to double
+  store double %conv18, ptr %R2_Q3, align 8
+Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_55 = load double, ptr %R2_Q3, align 8
+  %cmp = fcmp ole double %original_55, 0.000000e+00
+  br i1 %cmp, label %if.then, label %if.else
+Duplicate:   %cmp_dmr = fcmp ole double %dmr_copy_55, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp = fcmp ole double %original_55, 0.000000e+00
+  br i1 %cmp, label %if.then, label %if.else
+Duplicate:   %cmp_dmr = fcmp ole double %dmr_copy_55, 0.000000e+00
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_7 = load ptr, ptr %solutions.addr, align 8
+  store i32 3, ptr %original_7, align 4
+Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_51 = load x86_fp80, ptr %R, align 16
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_42 = load x86_fp80, ptr %Q, align 16
+  %mul20 = fmul x86_fp80 %original_42, %original_41
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_41 = load x86_fp80, ptr %Q, align 16
+  %mul20 = fmul x86_fp80 %original_42, %original_41
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul20 = fmul x86_fp80 %original_42, %original_41
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_40 = load x86_fp80, ptr %Q, align 16
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul21 = fmul x86_fp80 %mul20, %original_40
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv22 = fptrunc x86_fp80 %mul21 to double
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call = call double @sqrt(double noundef %conv22) #5
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv23 = fpext double %call to x86_fp80
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div24 = fdiv x86_fp80 %original_51, %conv23
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv25 = fptrunc x86_fp80 %div24 to double
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call26 = call double @acos(double noundef %conv25) #5
+  store double %call26, ptr %theta, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_39 = load x86_fp80, ptr %Q, align 16
+  %conv27 = fptrunc x86_fp80 %original_39 to double
+  %call28 = call double @sqrt(double noundef %conv27) #5
+  %mul29 = fmul double -2.000000e+00, %call28
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv27 = fptrunc x86_fp80 %original_39 to double
+  %call28 = call double @sqrt(double noundef %conv27) #5
+  %mul29 = fmul double -2.000000e+00, %call28
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call28 = call double @sqrt(double noundef %conv27) #5
+  %mul29 = fmul double -2.000000e+00, %call28
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul29 = fmul double -2.000000e+00, %call28
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_60 = load double, ptr %theta, align 8
+  %div30 = fdiv double %original_60, 3.000000e+00
+  %call31 = call double @cos(double noundef %div30) #5
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div30 = fdiv double %original_60, 3.000000e+00
+  %call31 = call double @cos(double noundef %div30) #5
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call31 = call double @cos(double noundef %div30) #5
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul32 = fmul double %mul29, %call31
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv33 = fpext double %mul32 to x86_fp80
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_23 = load x86_fp80, ptr %a1, align 16
+  %div34 = fdiv x86_fp80 %original_23, 0xK4000C000000000000000
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div34 = fdiv x86_fp80 %original_23, 0xK4000C000000000000000
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sub = fsub x86_fp80 %conv33, %div34
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv35 = fptrunc x86_fp80 %sub to double
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_19 = load ptr, ptr %x.addr, align 8
+  %arrayidx = getelementptr inbounds double, ptr %original_19, i64 0
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %arrayidx_dmr = getelementptr inbounds double, ptr %dmr_copy_19, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx = getelementptr inbounds double, ptr %original_19, i64 0
+  store double %conv35, ptr %arrayidx, align 8
+Duplicate:   %arrayidx_dmr = getelementptr inbounds double, ptr %dmr_copy_19, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_38 = load x86_fp80, ptr %Q, align 16
+  %conv36 = fptrunc x86_fp80 %original_38 to double
+  %call37 = call double @sqrt(double noundef %conv36) #5
+  %mul38 = fmul double -2.000000e+00, %call37
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv36 = fptrunc x86_fp80 %original_38 to double
+  %call37 = call double @sqrt(double noundef %conv36) #5
+  %mul38 = fmul double -2.000000e+00, %call37
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call37 = call double @sqrt(double noundef %conv36) #5
+  %mul38 = fmul double -2.000000e+00, %call37
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul38 = fmul double -2.000000e+00, %call37
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_58 = load double, ptr %theta, align 8
+  %original_59 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %original_58)
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call39 = call double @atan(double noundef 1.000000e+00) #5
+  %mul40 = fmul double 4.000000e+00, %call39
+  %original_59 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %original_58)
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul40 = fmul double 4.000000e+00, %call39
+  %original_59 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %original_58)
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_59 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %mul40, double %original_58)
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div42 = fdiv double %original_59, 3.000000e+00
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call43 = call double @cos(double noundef %div42) #5
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul44 = fmul double %mul38, %call43
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv45 = fpext double %mul44 to x86_fp80
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_22 = load x86_fp80, ptr %a1, align 16
+  %div46 = fdiv x86_fp80 %original_22, 0xK4000C000000000000000
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div46 = fdiv x86_fp80 %original_22, 0xK4000C000000000000000
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sub47 = fsub x86_fp80 %conv45, %div46
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv48 = fptrunc x86_fp80 %sub47 to double
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %conv48_dmr = fptrunc x86_fp80 %sub47_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_18 = load ptr, ptr %x.addr, align 8
+  %arrayidx49 = getelementptr inbounds double, ptr %original_18, i64 1
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %arrayidx49_dmr = getelementptr inbounds double, ptr %dmr_copy_18, i64 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx49 = getelementptr inbounds double, ptr %original_18, i64 1
+  store double %conv48, ptr %arrayidx49, align 8
+Duplicate:   %arrayidx49_dmr = getelementptr inbounds double, ptr %dmr_copy_18, i64 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_37 = load x86_fp80, ptr %Q, align 16
+  %conv50 = fptrunc x86_fp80 %original_37 to double
+  %call51 = call double @sqrt(double noundef %conv50) #5
+  %mul52 = fmul double -2.000000e+00, %call51
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv50 = fptrunc x86_fp80 %original_37 to double
+  %call51 = call double @sqrt(double noundef %conv50) #5
+  %mul52 = fmul double -2.000000e+00, %call51
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call51 = call double @sqrt(double noundef %conv50) #5
+  %mul52 = fmul double -2.000000e+00, %call51
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul52 = fmul double -2.000000e+00, %call51
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_56 = load double, ptr %theta, align 8
+  %original_57 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %original_56)
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call53 = call double @atan(double noundef 1.000000e+00) #5
+  %mul54 = fmul double 4.000000e+00, %call53
+  %original_57 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %original_56)
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul54 = fmul double 4.000000e+00, %call53
+  %original_57 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %original_56)
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_57 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %mul54, double %original_56)
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div56 = fdiv double %original_57, 3.000000e+00
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call57 = call double @cos(double noundef %div56) #5
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul58 = fmul double %mul52, %call57
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv59 = fpext double %mul58 to x86_fp80
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_21 = load x86_fp80, ptr %a1, align 16
+  %div60 = fdiv x86_fp80 %original_21, 0xK4000C000000000000000
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div60 = fdiv x86_fp80 %original_21, 0xK4000C000000000000000
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sub61 = fsub x86_fp80 %conv59, %div60
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv62 = fptrunc x86_fp80 %sub61 to double
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %conv62_dmr = fptrunc x86_fp80 %sub61_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_17 = load ptr, ptr %x.addr, align 8
+  %arrayidx63 = getelementptr inbounds double, ptr %original_17, i64 2
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %arrayidx63_dmr = getelementptr inbounds double, ptr %dmr_copy_17, i64 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx63 = getelementptr inbounds double, ptr %original_17, i64 2
+  store double %conv62, ptr %arrayidx63, align 8
+Duplicate:   %arrayidx63_dmr = getelementptr inbounds double, ptr %dmr_copy_17, i64 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_6 = load ptr, ptr %solutions.addr, align 8
+  store i32 1, ptr %original_6, align 4
+Duplicate:   %dmr_copy_6 = load ptr, ptr %solutions.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_54 = load double, ptr %R2_Q3, align 8
+  %call64 = call double @sqrt(double noundef %original_54) #5
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call64 = call double @sqrt(double noundef %original_54) #5
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_49 = load x86_fp80, ptr %R, align 16
+  %conv65 = fptrunc x86_fp80 %original_49 to double
+  %original_50 = call double @llvm.fabs.f64(double %conv65)
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv65 = fptrunc x86_fp80 %original_49 to double
+  %original_50 = call double @llvm.fabs.f64(double %conv65)
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_50 = call double @llvm.fabs.f64(double %conv65)
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add = fadd double %call64, %original_50
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
+  store double %call66, ptr %arrayidx67, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_16 = load ptr, ptr %x.addr, align 8
+  %arrayidx67 = getelementptr inbounds double, ptr %original_16, i64 0
+  store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %arrayidx67_dmr = getelementptr inbounds double, ptr %dmr_copy_16, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx67 = getelementptr inbounds double, ptr %original_16, i64 0
+  store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %arrayidx67_dmr = getelementptr inbounds double, ptr %dmr_copy_16, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_36 = load x86_fp80, ptr %Q, align 16
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_14 = load ptr, ptr %x.addr, align 8
+  %arrayidx68 = getelementptr inbounds double, ptr %original_14, i64 0
+  %original_15 = load double, ptr %arrayidx68, align 8
+  %conv69 = fpext double %original_15 to x86_fp80
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx68 = getelementptr inbounds double, ptr %original_14, i64 0
+  %original_15 = load double, ptr %arrayidx68, align 8
+  %conv69 = fpext double %original_15 to x86_fp80
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_15 = load double, ptr %arrayidx68, align 8
+  %conv69 = fpext double %original_15 to x86_fp80
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv69 = fpext double %original_15 to x86_fp80
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div70 = fdiv x86_fp80 %original_36, %conv69
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_12 = load ptr, ptr %x.addr, align 8
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %arrayidx71_dmr = getelementptr inbounds double, ptr %dmr_copy_12, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_12 = load ptr, ptr %x.addr, align 8
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  %original_13 = load double, ptr %arrayidx71, align 8
+  %conv72 = fpext double %original_13 to x86_fp80
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %arrayidx71_dmr = getelementptr inbounds double, ptr %dmr_copy_12, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx71 = getelementptr inbounds double, ptr %original_12, i64 0
+  %original_13 = load double, ptr %arrayidx71, align 8
+  %conv72 = fpext double %original_13 to x86_fp80
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_13 = load double, ptr %arrayidx71, align 8
+  %conv72 = fpext double %original_13 to x86_fp80
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv72 = fpext double %original_13 to x86_fp80
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add73 = fadd x86_fp80 %conv72, %div70
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv74 = fptrunc x86_fp80 %add73 to double
+  store double %conv74, ptr %arrayidx71, align 8
+Duplicate:   %conv74_dmr = fptrunc x86_fp80 %add73_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_47 = load x86_fp80, ptr %R, align 16
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %cond = select i1 %cmp75, i32 1, i32 -1
+  %conv77 = sitofp i32 %cond to double
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_47 = load x86_fp80, ptr %R, align 16
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %original_48 = zext i1 %cmp75 to i64
+Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %cond = select i1 %cmp75, i32 1, i32 -1
+  %conv77 = sitofp i32 %cond to double
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp75 = fcmp olt x86_fp80 %original_47, 0xK00000000000000000000
+  %original_48 = zext i1 %cmp75 to i64
+Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_48 = zext i1 %cmp75 to i64
+Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cond = select i1 %cmp75, i32 1, i32 -1
+  %conv77 = sitofp i32 %cond to double
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv77 = sitofp i32 %cond to double
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_10 = load ptr, ptr %x.addr, align 8
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %arrayidx78_dmr = getelementptr inbounds double, ptr %dmr_copy_10, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_10 = load ptr, ptr %x.addr, align 8
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  %original_11 = load double, ptr %arrayidx78, align 8
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %arrayidx78_dmr = getelementptr inbounds double, ptr %dmr_copy_10, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx78 = getelementptr inbounds double, ptr %original_10, i64 0
+  %original_11 = load double, ptr %arrayidx78, align 8
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_11 = load double, ptr %arrayidx78, align 8
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul79 = fmul double %original_11, %conv77
+  store double %mul79, ptr %arrayidx78, align 8
+Duplicate:   %mul79_dmr = fmul double %dmr_copy_11, %conv77_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_20 = load x86_fp80, ptr %a1, align 16
+  %div80 = fdiv x86_fp80 %original_20, 0xK4000C000000000000000
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div80 = fdiv x86_fp80 %original_20, 0xK4000C000000000000000
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_8 = load ptr, ptr %x.addr, align 8
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %arrayidx81_dmr = getelementptr inbounds double, ptr %dmr_copy_8, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_8 = load ptr, ptr %x.addr, align 8
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  %original_9 = load double, ptr %arrayidx81, align 8
+  %conv82 = fpext double %original_9 to x86_fp80
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %arrayidx81_dmr = getelementptr inbounds double, ptr %dmr_copy_8, i64 0
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %arrayidx81 = getelementptr inbounds double, ptr %original_8, i64 0
+  %original_9 = load double, ptr %arrayidx81, align 8
+  %conv82 = fpext double %original_9 to x86_fp80
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_9 = load double, ptr %arrayidx81, align 8
+  %conv82 = fpext double %original_9 to x86_fp80
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv82 = fpext double %original_9 to x86_fp80
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sub83 = fsub x86_fp80 %conv82, %div80
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %conv84 = fptrunc x86_fp80 %sub83 to double
+  store double %conv84, ptr %arrayidx81, align 8
+Duplicate:   %conv84_dmr = fptrunc x86_fp80 %sub83_dmr to double
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca i64, align 8
+  store i64 %shl1, ptr %x.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca i64, align 8
+  %original_0 = load i64, ptr %x.addr, align 8
+  %shl1 = shl i64 %original_0, 2
+  store i64 %shl1, ptr %x.addr, align 8
+Duplicate:   %shl1_dmr = shl i64 %dmr_copy_0, 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca i64, align 8
+  %original_1 = load i64, ptr %x.addr, align 8
+  %and = and i64 %original_1, 3221225472
+  %shr = lshr i64 %and, 30
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %x.addr = alloca i64, align 8
+  store i64 %x, ptr %x.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q.addr = alloca ptr, align 8
+  %original_2 = load ptr, ptr %q.addr, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 4 %original_2, ptr align 8 %a, i64 8, i1 false)
+Duplicate:   %dmr_copy_2 = load ptr, ptr %q.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %q.addr = alloca ptr, align 8
+  store ptr %q, ptr %q.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 4 %original_2, ptr align 8 %a, i64 8, i1 false)
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  store i64 %inc, ptr %a, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  %original_3 = load i64, ptr %a, align 8
+  %inc = add i64 %original_3, 1
+  store i64 %inc, ptr %a, align 8
+Duplicate:   %inc_dmr = add i64 %dmr_copy_3, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  %original_4 = load i64, ptr %a, align 8
+  %shl3 = shl i64 %original_4, 1
+  %add4 = add i64 %shl3, 1
+  store i64 %add4, ptr %e, align 8
+Duplicate:   %add4_dmr = add i64 %shl3_dmr, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  store i64 %shl2, ptr %a, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  %original_5 = load i64, ptr %a, align 8
+  %shl2 = shl i64 %original_5, 1
+  store i64 %shl2, ptr %a, align 8
+Duplicate:   %shl2_dmr = shl i64 %dmr_copy_5, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %a = alloca i64, align 8
+  store i64 0, ptr %a, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  store i64 %sub, ptr %r, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  %original_6 = load i64, ptr %r, align 8
+  %sub = sub i64 %original_6, %original_9
+  store i64 %sub, ptr %r, align 8
+Duplicate:   %sub_dmr = sub i64 %dmr_copy_6, %dmr_copy_9
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  %original_7 = load i64, ptr %r, align 8
+  %cmp5 = icmp uge i64 %original_7, %original_10
+  br i1 %cmp5, label %if.then, label %if.end
+Duplicate:   %cmp5_dmr = icmp uge i64 %dmr_copy_7, %dmr_copy_10
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  store i64 %add, ptr %r, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  %original_8 = load i64, ptr %r, align 8
+  %shl = shl i64 %original_8, 2
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %r = alloca i64, align 8
+  store i64 0, ptr %r, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %e = alloca i64, align 8
+  %original_9 = load i64, ptr %e, align 8
+  %sub = sub i64 %original_6, %original_9
+  store i64 %sub, ptr %r, align 8
+Duplicate:   %sub_dmr = sub i64 %dmr_copy_6, %dmr_copy_9
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %e = alloca i64, align 8
+  %original_10 = load i64, ptr %e, align 8
+  %cmp5 = icmp uge i64 %original_7, %original_10
+  br i1 %cmp5, label %if.then, label %if.end
+Duplicate:   %cmp5_dmr = icmp uge i64 %dmr_copy_7, %dmr_copy_10
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %e = alloca i64, align 8
+  store i64 %add4, ptr %e, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %e = alloca i64, align 8
+  store i64 0, ptr %e, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 %inc6, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_11 = load i32, ptr %i, align 4
+  %inc6 = add nsw i32 %original_11, 1
+  store i32 %inc6, ptr %i, align 4
+Duplicate:   %inc6_dmr = add nsw i32 %dmr_copy_11, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  %original_12 = load i32, ptr %i, align 4
+  %cmp = icmp slt i32 %original_12, 32
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_12, 32
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %i = alloca i32, align 4
+  store i32 0, ptr %i, align 4
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_12 = load i32, ptr %i, align 4
+  %cmp = icmp slt i32 %original_12, 32
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_12, 32
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp = icmp slt i32 %original_12, 32
+  br i1 %cmp, label %for.body, label %for.end
+Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_12, 32
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_8 = load i64, ptr %r, align 8
+  %shl = shl i64 %original_8, 2
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %shl = shl i64 %original_8, 2
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_1 = load i64, ptr %x.addr, align 8
+  %and = and i64 %original_1, 3221225472
+  %shr = lshr i64 %and, 30
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %and = and i64 %original_1, 3221225472
+  %shr = lshr i64 %and, 30
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %shr = lshr i64 %and, 30
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add = add i64 %shl, %shr
+  store i64 %add, ptr %r, align 8
+Duplicate:   %add_dmr = add i64 %shl_dmr, %shr_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_0 = load i64, ptr %x.addr, align 8
+  %shl1 = shl i64 %original_0, 2
+  store i64 %shl1, ptr %x.addr, align 8
+Duplicate:   %shl1_dmr = shl i64 %dmr_copy_0, 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %shl1 = shl i64 %original_0, 2
+  store i64 %shl1, ptr %x.addr, align 8
+Duplicate:   %shl1_dmr = shl i64 %dmr_copy_0, 2
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_5 = load i64, ptr %a, align 8
+  %shl2 = shl i64 %original_5, 1
+  store i64 %shl2, ptr %a, align 8
+Duplicate:   %shl2_dmr = shl i64 %dmr_copy_5, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %shl2 = shl i64 %original_5, 1
+  store i64 %shl2, ptr %a, align 8
+Duplicate:   %shl2_dmr = shl i64 %dmr_copy_5, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_4 = load i64, ptr %a, align 8
+  %shl3 = shl i64 %original_4, 1
+  %add4 = add i64 %shl3, 1
+  store i64 %add4, ptr %e, align 8
+Duplicate:   %add4_dmr = add i64 %shl3_dmr, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %shl3 = shl i64 %original_4, 1
+  %add4 = add i64 %shl3, 1
+  store i64 %add4, ptr %e, align 8
+Duplicate:   %add4_dmr = add i64 %shl3_dmr, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %add4 = add i64 %shl3, 1
+  store i64 %add4, ptr %e, align 8
+Duplicate:   %add4_dmr = add i64 %shl3_dmr, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_7 = load i64, ptr %r, align 8
+  %cmp5 = icmp uge i64 %original_7, %original_10
+  br i1 %cmp5, label %if.then, label %if.end
+Duplicate:   %cmp5_dmr = icmp uge i64 %dmr_copy_7, %dmr_copy_10
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_10 = load i64, ptr %e, align 8
+  %cmp5 = icmp uge i64 %original_7, %original_10
+  br i1 %cmp5, label %if.then, label %if.end
+Duplicate:   %cmp5_dmr = icmp uge i64 %dmr_copy_7, %dmr_copy_10
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %cmp5 = icmp uge i64 %original_7, %original_10
+  br i1 %cmp5, label %if.then, label %if.end
+Duplicate:   %cmp5_dmr = icmp uge i64 %dmr_copy_7, %dmr_copy_10
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_9 = load i64, ptr %e, align 8
+  %sub = sub i64 %original_6, %original_9
+  store i64 %sub, ptr %r, align 8
+Duplicate:   %sub_dmr = sub i64 %dmr_copy_6, %dmr_copy_9
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_6 = load i64, ptr %r, align 8
+  %sub = sub i64 %original_6, %original_9
+  store i64 %sub, ptr %r, align 8
+Duplicate:   %sub_dmr = sub i64 %dmr_copy_6, %dmr_copy_9
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %sub = sub i64 %original_6, %original_9
+  store i64 %sub, ptr %r, align 8
+Duplicate:   %sub_dmr = sub i64 %dmr_copy_6, %dmr_copy_9
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_3 = load i64, ptr %a, align 8
+  %inc = add i64 %original_3, 1
+  store i64 %inc, ptr %a, align 8
+Duplicate:   %inc_dmr = add i64 %dmr_copy_3, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc = add i64 %original_3, 1
+  store i64 %inc, ptr %a, align 8
+Duplicate:   %inc_dmr = add i64 %dmr_copy_3, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_11 = load i32, ptr %i, align 4
+  %inc6 = add nsw i32 %original_11, 1
+  store i32 %inc6, ptr %i, align 4
+Duplicate:   %inc6_dmr = add nsw i32 %dmr_copy_11, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %inc6 = add nsw i32 %original_11, 1
+  store i32 %inc6, ptr %i, align 4
+Duplicate:   %inc6_dmr = add nsw i32 %dmr_copy_11, 1
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_2 = load ptr, ptr %q.addr, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 4 %original_2, ptr align 8 %a, i64 8, i1 false)
+Duplicate:   %dmr_copy_2 = load ptr, ptr %q.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %rad.addr = alloca double, align 8
+  %original_0 = load double, ptr %rad.addr, align 8
+  %mul = fmul double 1.800000e+02, %original_0
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %rad.addr = alloca double, align 8
+  store double %rad, ptr %rad.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_0 = load double, ptr %rad.addr, align 8
+  %mul = fmul double 1.800000e+02, %original_0
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul = fmul double 1.800000e+02, %original_0
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call = call double @atan(double noundef 1.000000e+00) #5
+  %mul1 = fmul double 4.000000e+00, %call
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul1 = fmul double 4.000000e+00, %call
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div = fdiv double %mul, %mul1
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul_dmr, %mul1_dmr
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %deg.addr = alloca double, align 8
+  %original_0 = load double, ptr %deg.addr, align 8
+  %mul1 = fmul double %mul, %original_0
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %deg.addr = alloca double, align 8
+  store double %deg, ptr %deg.addr, align 8
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %call = call double @atan(double noundef 1.000000e+00) #5
+  %mul = fmul double 4.000000e+00, %call
+  %mul1 = fmul double %mul, %original_0
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul = fmul double 4.000000e+00, %call
+  %mul1 = fmul double %mul, %original_0
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %original_0 = load double, ptr %deg.addr, align 8
+  %mul1 = fmul double %mul, %original_0
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %mul1 = fmul double %mul, %original_0
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========
+=========== Start of a new chain: ===========
+  %div = fdiv double %mul1, 1.800000e+02
+  ret double %div
+Duplicate:   %div_dmr = fdiv double %mul1_dmr, 1.800000e+02
+=========== End of a chain ===========

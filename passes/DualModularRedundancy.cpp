@@ -50,6 +50,11 @@ public:
     if (DEBUG_MODE)
       errs() << "Function " << F.getName() << " created "
              << Duplicates.size() << " duplicate instruction(s)\n";
+
+    
+    // for DMR, compare the original and _dmr'd value at the end, if there's a difference, crash the program
+    CompareOriginalAndDuplicate(Chains);
+
     return !Duplicates.empty();
   }
 
@@ -58,12 +63,42 @@ private:
   SmallVector<SmallVector<Instruction *, 16>, 64> Chains;
   DenseMap<Instruction *, Instruction *> Duplicates;
 
+  void CompareOriginalAndDuplicate(const SmallVector<SmallVector<Instruction *, 16>, 64>& Chains){
+    Instruction * LastComparableInstruction = nullptr;
+    for (const auto& Chain : Chains){
+      errs() << "=========== Start of a new chain: ===========" << "\n";
+      for (const auto& Instruction : Chain){
+        errs() << *Instruction << "\n";
+        if (Instruction->hasName()){
+          LastComparableInstruction = Instruction;
+        }
+      }
+      auto LastComparableInstructionDup = Duplicates.find(LastComparableInstruction);
+
+      if (LastComparableInstructionDup != Duplicates.end()){
+        errs() << "Duplicate: " << *LastComparableInstructionDup->second << "\n";
+      }
+
+      /* 
+      
+      take the chain you were just on
+      just before the last instruction, 
+      take LastComparableInstruction and LastComparableInstructionDup
+      and put them in a comparison sort of operation
+      if they are the same, it's cool continue
+      if they are different, then crash the program
+      
+      */
+
+      errs() << "=========== End of a chain ===========" << "\n";
+    }
+  }
+
   void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current) {
     bool HasInstructionUser = false;
     for (Use &Use : Current->uses()) {
       Instruction *User = dyn_cast<Instruction>(Use.getUser());
-      if (!User)
-        continue;
+      if (!User) continue;
 
       // Memory-related def-use graphs can cycle through an alloca (for
       // example alloca -> store -> load -> store). Stop this path when it
@@ -126,14 +161,13 @@ private:
     for (const auto &Entry : Duplicates) {
       Instruction *Copy = Entry.second;
 
-      for (unsigned OperandIndex = 0;
-           OperandIndex < Copy->getNumOperands(); ++OperandIndex) {
-        Instruction *Operand =
-            dyn_cast<Instruction>(Copy->getOperand(OperandIndex));
-        if (!Operand)
-          continue;
+      for (unsigned OperandIndex = 0; OperandIndex < Copy->getNumOperands(); ++OperandIndex) {
+        Instruction *Operand = dyn_cast<Instruction>(Copy->getOperand(OperandIndex));
+        
+        if (!Operand) continue;
 
         auto Duplicate = Duplicates.find(Operand);
+        
         if (Duplicate != Duplicates.end()) {
           if (DEBUG_MODE)
             errs() << "Repairing operand of " << *Copy << " from " << *Operand
@@ -143,6 +177,7 @@ private:
       }
     }
   }
+  
 };
 
 class DualModularRedundancyPass
