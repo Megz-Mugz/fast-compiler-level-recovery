@@ -1,5 +1,6 @@
 // DMR transformation implemented as an LLVM new-pass-manager plugin.
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
@@ -7,6 +8,10 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
+
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Intrinsics.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 
 #include <string>
 
@@ -28,6 +33,7 @@ public:
     NextCopyID = 0;
     Chains.clear();
     Duplicates.clear();
+    InstrumentedComparisons.clear();
 
     // Discover the same leaf-ending def-use paths as the original DMR pass.
     for (BasicBlock &BB : F) {
@@ -43,10 +49,12 @@ public:
     }
 
     // Clone each eligible instruction once, even if it appears on many paths.
-    for (const auto &Chain : Chains)
+    for (const auto &Chain : Chains){
       CreateDuplicates(Chain);
+    }
 
     RepairDuplicateOperands();
+    
     if (DEBUG_MODE)
       errs() << "Function " << F.getName() << " created "
              << Duplicates.size() << " duplicate instruction(s)\n";
@@ -62,36 +70,112 @@ private:
   unsigned NextCopyID;
   SmallVector<SmallVector<Instruction *, 16>, 64> Chains;
   DenseMap<Instruction *, Instruction *> Duplicates;
+  DenseSet<Instruction *> InstrumentedComparisons;
 
   void CompareOriginalAndDuplicate(const SmallVector<SmallVector<Instruction *, 16>, 64>& Chains){
-    Instruction * LastComparableInstruction = nullptr;
     for (const auto& Chain : Chains){
       errs() << "=========== Start of a new chain: ===========" << "\n";
       for (const auto& Instruction : Chain){
         errs() << *Instruction << "\n";
-        if (Instruction->hasName()){
-          LastComparableInstruction = Instruction;
+      }
+
+      // A chain can end in a non-duplicated instruction such as printf.
+      // Walk backward to find the last instruction that actually has a DMR
+      // copy, so the chain's duplicated result still gets compared.
+      Instruction *LastComparableInstruction = nullptr;
+      for (auto It = Chain.rbegin(); It != Chain.rend(); ++It) {
+        if (Duplicates.count(*It)) {
+          LastComparableInstruction = *It;
+          break;
         }
       }
+
+      // for (const auto& [key, val] : Duplicates){
+      //   errs() << *key << " --> " << *val << "\n";
+      // }
+
       auto LastComparableInstructionDup = Duplicates.find(LastComparableInstruction);
 
       if (LastComparableInstructionDup != Duplicates.end()){
         errs() << "Duplicate: " << *LastComparableInstructionDup->second << "\n";
+
+        /* 
+          take the chain you were just on
+          just before the last instruction, 
+          take LastComparableInstruction and LastComparableInstructionDup
+          and put them in a comparison sort of operation
+          if they are the same, it's cool continue
+          if they are different, then crash the program
+        */
+
+      InstrumentChainComparison(Chain, LastComparableInstruction,
+                                LastComparableInstructionDup->second);
       }
 
-      /* 
       
-      take the chain you were just on
-      just before the last instruction, 
-      take LastComparableInstruction and LastComparableInstructionDup
-      and put them in a comparison sort of operation
-      if they are the same, it's cool continue
-      if they are different, then crash the program
-      
-      */
 
-      errs() << "=========== End of a chain ===========" << "\n";
+      errs() << "=========== End of a chain ===========" << "\n\n";
     }
+  }
+
+  void InstrumentChainComparison(SmallVector<Instruction *, 16> Chain, 
+    Instruction * LastComparableInstruction, 
+    Instruction * LastComparableInstructionDup){
+      if (Chain.empty() || !LastComparableInstruction ||
+          !LastComparableInstructionDup)
+        return;
+        
+      if (InstrumentedComparisons.count(LastComparableInstruction))
+        return;
+
+      Instruction *EndOfChain = Chain.back();
+      Instruction *InsertBefore = EndOfChain;
+
+      // The duplicate is inserted immediately after the original. If the
+      // original is also the chain's last instruction, compare after the copy.
+      if (EndOfChain == LastComparableInstruction)
+        InsertBefore = LastComparableInstructionDup->getNextNode();
+      if (!InsertBefore)
+        return;
+
+      Type *Ty = LastComparableInstruction->getType();
+      if (Ty != LastComparableInstructionDup->getType()) {
+        errs() << "DMR comparison operands have different types\n";
+        return;
+      }
+
+      IRBuilder<> Builder(EndOfChain->getContext());
+      Value *CompareChains = nullptr;
+      if (Ty->isFloatingPointTy()) {
+        CompareChains = Builder.CreateFCmpUNE(LastComparableInstruction,
+                                              LastComparableInstructionDup,
+                                              "chain.diff");
+      } else if (Ty->isIntOrPtrTy()) {
+        CompareChains = Builder.CreateICmpNE(LastComparableInstruction,
+                                             LastComparableInstructionDup,
+                                             "chain.diff");
+      } else {
+        errs() << "DMR comparison does not support this result type: "
+               << *Ty << "\n";
+        return;
+      }
+      
+      Instruction *CompareInstruction = dyn_cast<Instruction>(CompareChains);
+      if (!CompareInstruction)
+        return;
+      CompareInstruction->insertBefore(InsertBefore->getIterator());
+
+      // CompareChains is true when the duplicated values differ. Split the
+      // block here so true reaches llvm.trap and false continues normally.
+      Instruction *TrapBlockTerminator =
+          SplitBlockAndInsertIfThen(CompareChains, InsertBefore,
+                                    /*Unreachable=*/true);
+      IRBuilder<> TrapBuilder(TrapBlockTerminator);
+      Function *TrapFunction = Intrinsic::getOrInsertDeclaration(
+          InsertBefore->getModule(), Intrinsic::trap);
+      TrapBuilder.CreateCall(TrapFunction);
+      
+      InstrumentedComparisons.insert(LastComparableInstruction);
   }
 
   void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current) {
@@ -133,11 +217,20 @@ private:
     for (Instruction *Original : Chain) {
       LoadInst *Load = dyn_cast<LoadInst>(Original);
       bool IsSimpleLoad = Load && Load->isSimple();
-      bool IsCall = isa<CallBase>(Original);
+      CallBase *Call = dyn_cast<CallBase>(Original);
+      Function *Callee = Call ? Call->getCalledFunction() : nullptr;
+      bool IsSafeCall = Callee && Callee->doesNotAccessMemory() &&
+                        Callee->hasFnAttribute(Attribute::Speculatable);
 
+      // Duplicate calls only when LLVM marks the callee as side-effect-free
+      // and safe to execute speculatively. This includes llvm.fmuladd, while
+      // excluding calls such as printf.
       if (isa<AllocaInst>(Original) ||
-          (Original->mayReadOrWriteMemory() && !IsSimpleLoad && !IsCall) ||
-          Original->getType()->isVoidTy() || Duplicates.count(Original))
+          (Call && !IsSafeCall) ||
+          (Original->mayReadOrWriteMemory() && !IsSimpleLoad && !IsSafeCall) ||
+          Original->getType()->isVoidTy() || 
+          Duplicates.count(Original)
+        )
         continue;
 
       Instruction *Copy = Original->clone();
@@ -165,8 +258,12 @@ private:
       for (unsigned OperandIndex = 0; OperandIndex < Copy->getNumOperands(); ++OperandIndex) {
         Instruction *Operand = dyn_cast<Instruction>(Copy->getOperand(OperandIndex));
         
+        
         if (!Operand) continue;
-
+        
+        if (DEBUG_MODE)
+          errs() << "Copy: " << *Copy << " has " << Copy->getNumOperands() << " operands." << "\n";
+        
         auto Duplicate = Duplicates.find(Operand);
         
         if (Duplicate != Duplicates.end()) {
