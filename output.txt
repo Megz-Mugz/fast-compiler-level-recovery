@@ -279,6 +279,7 @@ Duplicate:   %dmr_copy_27 = load double, ptr %d4, align 8
   %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %x = alloca [3 x double], align 16
@@ -291,6 +292,7 @@ Duplicate:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i6
   %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %x = alloca [3 x double], align 16
@@ -303,6 +305,7 @@ Duplicate:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i6
   %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %x = alloca [3 x double], align 16
@@ -315,6 +318,7 @@ Duplicate:   %arraydecay16_dmr = getelementptr inbounds [3 x double], ptr %x, i6
   %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %x = alloca [3 x double], align 16
@@ -327,6 +331,7 @@ Duplicate:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64
   %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %x = alloca [3 x double], align 16
@@ -351,11 +356,13 @@ Duplicate:   %add112_dmr = fadd double %dmr_copy_33, %div111_dmr
   %mul103 = fmul double %original_34, 1.800000e+02
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %X = alloca double, align 8
   %original_35 = load double, ptr %X, align 8
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %X = alloca double, align 8
@@ -385,11 +392,13 @@ Duplicate:   %add93_dmr = fadd double %dmr_copy_37, 1.000000e+00
   %mul90 = fmul double %original_38, %mul
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %X = alloca double, align 8
   %original_39 = load double, ptr %X, align 8
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %X = alloca double, align 8
@@ -472,6 +481,7 @@ Duplicate:   %inc80_dmr = add nsw i32 %dmr_copy_46, 1
   %i = alloca i32, align 4
   %original_47 = load i32, ptr %i, align 4
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -509,6 +519,7 @@ Duplicate:   %inc61_dmr = add nsw i32 %dmr_copy_50, 1
   %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -539,6 +550,7 @@ Duplicate:   %inc37_dmr = add nsw i32 %dmr_copy_53, 1
   %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -569,6 +581,7 @@ Duplicate:   %inc25_dmr = add nsw i32 %dmr_copy_56, 1
   %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -599,6 +612,7 @@ Duplicate:   %inc13_dmr = add nsw i32 %dmr_copy_59, 1
   %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -629,6 +643,7 @@ Duplicate:   %inc_dmr = add nsw i32 %dmr_copy_62, 1
   %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %i = alloca i32, align 4
@@ -645,6 +660,7 @@ Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
   %l = alloca i64, align 8
   %original_65 = load i64, ptr %l, align 8
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %l = alloca i64, align 8
@@ -661,6 +677,7 @@ Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
   %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
   %original_67 = load i32, ptr %sqrt82, align 4
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %q = alloca %struct.int_sqrt, align 4
@@ -671,6 +688,7 @@ Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
   %sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
   %original_68 = load i32, ptr %sqrt, align 4
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %q = alloca %struct.int_sqrt, align 4
@@ -682,6 +700,7 @@ Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call = call i32 (ptr, ...) @printf(ptr noundef @.str)
+Duplicate:   %call_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_3 = load double, ptr %a1, align 8
@@ -710,6 +729,7 @@ Duplicate:   %arraydecay_dmr = getelementptr inbounds [3 x double], ptr %x, i64 
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call1 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+Duplicate:   %call1_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_64 = load i32, ptr %i, align 4
@@ -734,24 +754,29 @@ Duplicate:   %cmp_dmr = icmp slt i32 %dmr_copy_64, %dmr_copy_45
   %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %idxprom = sext i32 %original_63 to i64
   %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_32 = load double, ptr %arrayidx, align 8
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_32)
+Duplicate:   %call2_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_32)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_62 = load i32, ptr %i, align 4
@@ -766,6 +791,7 @@ Duplicate:   %inc_dmr = add nsw i32 %dmr_copy_62, 1
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call3 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+Duplicate:   %call3_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_16 = load double, ptr %a2, align 8
@@ -794,6 +820,7 @@ Duplicate:   %arraydecay4_dmr = getelementptr inbounds [3 x double], ptr %x, i64
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call5 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+Duplicate:   %call5_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_61 = load i32, ptr %i, align 4
@@ -818,24 +845,29 @@ Duplicate:   %cmp7_dmr = icmp slt i32 %dmr_copy_61, %dmr_copy_44
   %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %idxprom9 = sext i32 %original_60 to i64
   %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom9
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_31 = load double, ptr %arrayidx10, align 8
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call11 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_31)
+Duplicate:   %call11_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_31)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_59 = load i32, ptr %i, align 4
@@ -850,6 +882,7 @@ Duplicate:   %inc13_dmr = add nsw i32 %dmr_copy_59, 1
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call15 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+Duplicate:   %call15_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_20 = load double, ptr %a3, align 8
@@ -878,6 +911,7 @@ Duplicate:   %arraydecay16_dmr = getelementptr inbounds [3 x double], ptr %x, i6
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call17 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+Duplicate:   %call17_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_58 = load i32, ptr %i, align 4
@@ -902,24 +936,29 @@ Duplicate:   %cmp19_dmr = icmp slt i32 %dmr_copy_58, %dmr_copy_43
   %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %idxprom21 = sext i32 %original_57 to i64
   %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom21
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_30 = load double, ptr %arrayidx22, align 8
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call23 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_30)
+Duplicate:   %call23_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_30)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_56 = load i32, ptr %i, align 4
@@ -934,6 +973,7 @@ Duplicate:   %inc25_dmr = add nsw i32 %dmr_copy_56, 1
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call27 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+Duplicate:   %call27_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_24 = load double, ptr %a4, align 8
@@ -962,6 +1002,7 @@ Duplicate:   %arraydecay28_dmr = getelementptr inbounds [3 x double], ptr %x, i6
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call29 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+Duplicate:   %call29_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_55 = load i32, ptr %i, align 4
@@ -986,24 +1027,29 @@ Duplicate:   %cmp31_dmr = icmp slt i32 %dmr_copy_55, %dmr_copy_42
   %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %idxprom33 = sext i32 %original_54 to i64
   %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom33
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_29 = load double, ptr %arrayidx34, align 8
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call35 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_29)
+Duplicate:   %call35_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_29)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_53 = load i32, ptr %i, align 4
@@ -1018,6 +1064,7 @@ Duplicate:   %inc37_dmr = add nsw i32 %dmr_copy_53, 1
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call39 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+Duplicate:   %call39_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_2 = load double, ptr %a1, align 8
@@ -1090,6 +1137,7 @@ Duplicate:   %arraydecay52_dmr = getelementptr inbounds [3 x double], ptr %x, i6
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call53 = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
+Duplicate:   %call53_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.1)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_52 = load i32, ptr %i, align 4
@@ -1114,24 +1162,29 @@ Duplicate:   %cmp55_dmr = icmp slt i32 %dmr_copy_52, %dmr_copy_41
   %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %idxprom57 = sext i32 %original_51 to i64
   %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom57
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_28 = load double, ptr %arrayidx58, align 8
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call59 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %original_28)
+Duplicate:   %call59_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %dmr_copy_28)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_50 = load i32, ptr %i, align 4
@@ -1146,6 +1199,7 @@ Duplicate:   %inc61_dmr = add nsw i32 %dmr_copy_50, 1
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call63 = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
+Duplicate:   %call63_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.3)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_12 = load double, ptr %d1, align 8
@@ -1193,6 +1247,7 @@ Duplicate:   %inc72_dmr = fadd double %dmr_copy_0, 1.000000e+00
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call74 = call i32 (ptr, ...) @printf(ptr noundef @.str.4)
+Duplicate:   %call74_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.4)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_49 = load i32, ptr %i, align 4
@@ -1219,18 +1274,22 @@ Duplicate:   %conv_dmr = sext i32 %dmr_copy_48 to i64
 =========== Start of a new chain: ===========
   %original_47 = load i32, ptr %i, align 4
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
   %original_68 = load i32, ptr %sqrt, align 4
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_68 = load i32, ptr %sqrt, align 4
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call78 = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %original_47, i32 noundef %original_68)
+Duplicate:   %call78_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.5, i32 noundef %dmr_copy_47, i32 noundef %dmr_copy_68)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_46 = load i32, ptr %i, align 4
@@ -1251,21 +1310,26 @@ Duplicate:   %dmr_copy_66 = load i64, ptr %l, align 8
 =========== Start of a new chain: ===========
   %original_65 = load i64, ptr %l, align 8
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0
   %original_67 = load i32, ptr %sqrt82, align 4
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_67 = load i32, ptr %sqrt82, align 4
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call83 = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %original_65, i32 noundef %original_67)
+Duplicate:   %call83_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.6, i64 noundef %dmr_copy_65, i32 noundef %dmr_copy_67)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call84 = call i32 (ptr, ...) @printf(ptr noundef @.str.7)
+Duplicate:   %call84_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.7)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_40 = load double, ptr %X, align 8
@@ -1281,12 +1345,14 @@ Duplicate:   %cmp86_dmr = fcmp ole double %dmr_copy_40, 3.600000e+02
 =========== Start of a new chain: ===========
   %original_39 = load double, ptr %X, align 8
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_38 = load double, ptr %X, align 8
   %mul90 = fmul double %original_38, %mul
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call89 = call double @atan(double noundef 1.000000e+00) #5
@@ -1294,24 +1360,29 @@ Duplicate:   %cmp86_dmr = fcmp ole double %dmr_copy_40, 3.600000e+02
   %mul90 = fmul double %original_38, %mul
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul = fmul double 4.000000e+00, %call89
   %mul90 = fmul double %original_38, %mul
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul90 = fmul double %original_38, %mul
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %div = fdiv double %mul90, 1.800000e+02
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call91 = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %original_39, double noundef %div)
+Duplicate:   %call91_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.8, double noundef %dmr_copy_39, double noundef %div_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_37 = load double, ptr %X, align 8
@@ -1326,6 +1397,7 @@ Duplicate:   %add93_dmr = fadd double %dmr_copy_37, 1.000000e+00
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call95 = call i32 @puts(ptr noundef @.str.9)
+Duplicate:   %call95_dmr = call i32 @puts(ptr noundef @.str.9)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_36 = load double, ptr %X, align 8
@@ -1362,35 +1434,42 @@ Duplicate:   %cmp100_dmr = fcmp ole double %dmr_copy_36, %dmr_copy_69
 =========== Start of a new chain: ===========
   %original_35 = load double, ptr %X, align 8
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_34 = load double, ptr %X, align 8
   %mul103 = fmul double %original_34, 1.800000e+02
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul103 = fmul double %original_34, 1.800000e+02
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call104 = call double @atan(double noundef 1.000000e+00) #5
   %mul105 = fmul double 4.000000e+00, %call104
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul105 = fmul double 4.000000e+00, %call104
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %div106 = fdiv double %mul103, %mul105
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call107 = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %original_35, double noundef %div106)
+Duplicate:   %call107_dmr = call i32 (ptr, ...) @printf(ptr noundef @.str.10, double noundef %dmr_copy_35, double noundef %div106_dmr)
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call109 = call double @atan(double noundef 1.000000e+00) #5
@@ -1794,6 +1873,7 @@ Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %Q = alloca x86_fp80, align 16
@@ -1807,6 +1887,7 @@ Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %Q = alloca x86_fp80, align 16
@@ -1820,6 +1901,7 @@ Duplicate:   %conv35_dmr = fptrunc x86_fp80 %sub_dmr to double
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %Q = alloca x86_fp80, align 16
@@ -1882,6 +1964,7 @@ Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %R = alloca x86_fp80, align 16
@@ -1890,6 +1973,7 @@ Duplicate:   %dmr_copy_48 = zext i1 %cmp75_dmr to i64
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %R = alloca x86_fp80, align 16
@@ -1918,6 +2002,7 @@ Duplicate:   %conv18_dmr = fptrunc x86_fp80 %dmr_copy_44 to double
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %R2_Q3 = alloca double, align 8
@@ -2313,6 +2398,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_42 = load x86_fp80, ptr %Q, align 16
@@ -2325,6 +2411,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_41 = load x86_fp80, ptr %Q, align 16
@@ -2337,6 +2424,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul20 = fmul x86_fp80 %original_42, %original_41
@@ -2348,6 +2436,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_40 = load x86_fp80, ptr %Q, align 16
@@ -2359,6 +2448,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %mul21 = fmul x86_fp80 %mul20, %original_40
@@ -2369,6 +2459,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %conv22 = fptrunc x86_fp80 %mul21 to double
@@ -2378,6 +2469,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call = call double @sqrt(double noundef %conv22) #5
@@ -2386,6 +2478,7 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %conv23 = fpext double %call to x86_fp80
@@ -2393,21 +2486,25 @@ Duplicate:   %dmr_copy_7 = load ptr, ptr %solutions.addr, align 8
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %div24 = fdiv x86_fp80 %original_51, %conv23
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %conv25 = fptrunc x86_fp80 %div24 to double
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call26 = call double @acos(double noundef %conv25) #5
   store double %call26, ptr %theta, align 8
+Duplicate:   %call26_dmr = call double @acos(double noundef %conv25_dmr) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_39 = load x86_fp80, ptr %Q, align 16
@@ -2866,12 +2963,14 @@ Duplicate:   %dmr_copy_6 = load ptr, ptr %solutions.addr, align 8
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call64 = call double @sqrt(double noundef %original_54) #5
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_49 = load x86_fp80, ptr %R, align 16
@@ -2880,6 +2979,7 @@ Duplicate:   %dmr_copy_6 = load ptr, ptr %solutions.addr, align 8
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %conv65 = fptrunc x86_fp80 %original_49 to double
@@ -2887,21 +2987,25 @@ Duplicate:   %dmr_copy_6 = load ptr, ptr %solutions.addr, align 8
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_50 = call double @llvm.fabs.f64(double %conv65)
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %add = fadd double %call64, %original_50
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %call66 = call double @pow(double noundef %add, double noundef 0x3FD5555555555555) #5
   store double %call66, ptr %arrayidx67, align 8
+Duplicate:   %call66_dmr = call double @pow(double noundef %add_dmr, double noundef 0x3FD5555555555555) #5
 =========== End of a chain ===========
 =========== Start of a new chain: ===========
   %original_16 = load ptr, ptr %x.addr, align 8

@@ -133,9 +133,10 @@ private:
     for (Instruction *Original : Chain) {
       LoadInst *Load = dyn_cast<LoadInst>(Original);
       bool IsSimpleLoad = Load && Load->isSimple();
+      bool IsCall = isa<CallBase>(Original);
 
       if (isa<AllocaInst>(Original) ||
-          (Original->mayReadOrWriteMemory() && !IsSimpleLoad) ||
+          (Original->mayReadOrWriteMemory() && !IsSimpleLoad && !IsCall) ||
           Original->getType()->isVoidTy() || Duplicates.count(Original))
         continue;
 
