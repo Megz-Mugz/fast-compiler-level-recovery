@@ -161,8 +161,8 @@ private:
       }
       
       Instruction *CompareInstruction = dyn_cast<Instruction>(CompareChains);
-      if (!CompareInstruction)
-        return;
+      if (!CompareInstruction) return;
+      
       CompareInstruction->insertBefore(InsertBefore->getIterator());
 
       // CompareChains is true when the duplicated values differ. Split the

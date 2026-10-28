@@ -8,10 +8,6 @@ import sys
 from pathlib import Path
 
 
-LLTFI_URL = "https://github.com/DependableSystemsLab/LLTFI.git"
-LLTFI_REVISION = "a616d5489050fd9261b686114a48c0061f4c07a5"
-
-
 def run(command, **kwargs):
     return subprocess.run(command, check=True, **kwargs)
 
@@ -121,16 +117,6 @@ def generate_ir(repo_root, llvm, pass_name, pipeline):
     return after
 
 
-def lltfi_root(repo_root):
-    configured = os.environ.get("LLTFI_BUILD_ROOT")
-    if configured:
-        return Path(configured).expanduser().resolve()
-    installed = Path.home() / "opt/lltfi-build"
-    if (installed / "bin/instrument").is_file():
-        return installed
-    return repo_root / "build/lltfi"
-
-
 def has_lltfi(root):
     return all(
         (root / path).is_file()
@@ -141,51 +127,13 @@ def has_lltfi(root):
     )
 
 
-def install_lltfi(repo_root, llvm, root):
-    build = repo_root / "build"
-    source = build / "lltfi-source"
-    patch = repo_root / "experiments/lltfi-llvm22-compat.patch"
-    if not (source / ".git").is_dir():
-        if source.exists():
-            shutil.rmtree(str(source))
-        source.mkdir(parents=True)
-        run(["git", "init", str(source)])
-        run(["git", "-C", str(source), "remote", "add", "origin", LLTFI_URL])
-        run(["git", "-C", str(source), "fetch", "--depth", "1", "origin", LLTFI_REVISION])
-        run(["git", "-C", str(source), "checkout", "--detach", "FETCH_HEAD"])
-
-    if int(llvm["version"].split(".", 1)[0]) >= 22:
-        applied = subprocess.run(
-            ["git", "-C", str(source), "apply", "--reverse", "--check", str(patch)],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        ).returncode == 0
-        if not applied:
-            run(["git", "-C", str(source), "apply", str(patch)])
-
-    if root.exists():
-        if root == build / "lltfi":
-            shutil.rmtree(str(root))
-        else:
-            raise RuntimeError("LLTFI_BUILD_ROOT exists but is incomplete: {}".format(root))
-    llvm_source = llvm["prefix"].parent
-    if not (llvm_source / "llvm/include").is_dir():
-        llvm_source = llvm["prefix"]
-
-    print("Building LLTFI (first use only)...")
-    run(
-        [
-            sys.executable, str(source / "setup"),
-            "-LLFI_BUILD_ROOT", str(root),
-            "-LLVM_SRC_ROOT", str(llvm_source),
-            "-LLVM_DST_ROOT", str(llvm["prefix"]),
-            "-LLVM_GXX_BIN_DIR", str(llvm["bin"]),
-        ],
-        cwd=str(source),
-        env=build_environment(repo_root, llvm["bin"]),
-    )
-    if not has_lltfi(root):
-        raise RuntimeError("LLTFI did not build correctly under {}".format(root))
+def lltfi_root(repo_root):
+    configured = os.environ.get("LLTFI_BUILD_ROOT")
+    print(f"configured: {configured}")
+    if configured:
+        print("PATH CONFIGURED!!!")
+        return Path(configured).expanduser().resolve()
+    return Path.home() / "opt/lltfi-build"
 
 
 def run_lltfi(repo_root, llvm, root, ir, runs):
@@ -265,7 +213,10 @@ def main():
     if args.inject_flags is not None:
         lltfi = lltfi_root(root)
         if not has_lltfi(lltfi):
-            install_lltfi(root, llvm, lltfi)
+            raise RuntimeError(
+                "LLTFI is missing or incomplete under {}. Install LLTFI there or set "
+                "LLTFI_BUILD_ROOT to its build directory; see README.md for instructions".format(lltfi)
+            )
         run_lltfi(root, llvm, lltfi, ir, args.inject_flags)
 
 
