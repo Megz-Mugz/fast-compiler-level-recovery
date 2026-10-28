@@ -10,23 +10,27 @@ faults and retain experiment results.
 
 - `passes/` — DMR and TMR LLVM pass implementations
 - `Benchmarks/basicmath/` — Basicmath benchmark sources
-- `run_command.py` — builds the pass plugin, generates transformed IR, and
-  optionally runs an LLTFI campaign
+- `run_command.py` — checks dependencies, builds DMR, and optionally runs LLTFI
 - `experiments/history/` — saved LLTFI campaign inputs and outputs
 - `build/` — generated build files and LLVM IR
-- `execs/` — generated before/after executables for Basicmath
 
 ## Dependencies
 
 - 64-bit Linux
 - Python 3
 - Git, CMake, and a C++ compiler
-- LLVM 20 or newer, with `llvm-config`, `clang`, and `opt` available
+- LLVM 20 or newer, with `llvm-config`, `clang`, and `opt` from the same install
 - PyYAML (needed by LLTFI)
 
 The LLVM installation used to build this project must also be used to build
-LLTFI. `llvm-config`, `clang`, and `opt` should come from that same LLVM
-installation. Set `LLVM_CONFIG` if `llvm-config` is not on `PATH`.
+LLTFI. Set both environment variables to your LLTFI build and its matching LLVM
+installation. The runner requires them and uses `LLVM_CONFIG` to find `clang`,
+`opt`, and the CMake files:
+
+```bash
+export LLTFI_BUILD_ROOT="$HOME/opt/lltfi-build"
+export LLVM_CONFIG=/home/rmengle/llvm-project/build/bin/llvm-config
+```
 
 ## Installation
 
@@ -42,42 +46,27 @@ installation/build directory. For example, from your LLTFI checkout:
 ```
 
 See LLTFI's README and `./setup --help` for its latest dependency and build
-requirements. For the runner to find LLTFI automatically, set
-`-LLFI_BUILD_ROOT` to `~/opt/lltfi-build` when running LLTFI's setup script.
-If you install LLTFI elsewhere, set `LLTFI_BUILD_ROOT` to its build directory:
+requirements. Set `-LLFI_BUILD_ROOT` to `~/opt/lltfi-build` when running
+LLTFI's setup script to match the example above. If LLTFI is elsewhere, set
+`LLTFI_BUILD_ROOT` to its build directory:
 
 ```bash
 export LLTFI_BUILD_ROOT=/path/to/lltfi-build
 ```
 
-The runner does not download or build LLTFI. It looks for a complete LLTFI
-build in `~/opt/lltfi-build` by default, or uses `LLTFI_BUILD_ROOT` when set.
-The build must contain `bin/instrument`, `bin/profile`, `bin/injectfault`, the
-pass plugin, and the runtime library.
+The runner does not download or build LLTFI. `LLTFI_BUILD_ROOT` must point to a
+complete build containing `bin/instrument`, `bin/profile`, `bin/injectfault`,
+the pass plugin, and the runtime library.
 
 ## Running
 
-From the repository root, generate DMR IR and run 25 LLTFI fault-injection
-trials:
+From the repository root, build DMR and run 10 LLTFI fault-injection trials:
 
 ```bash
-python3 run_command.py --dmr --inject-flags 25
+python3 run_command.py --dmr --inject-flags 10
 ```
 
-Omit the number to use the default 25 trials. Generate DMR IR without LLTFI:
-
-```bash
-python3 run_command.py --dmr
-```
-
-Generate TMR IR:
-
-```bash
-python3 run_command.py --tmr
-```
-
-Fault injection is currently supported with DMR only. Generated IR and
-comparison executables are written under `build/` and `execs/`. LLTFI
-campaigns are retained under `experiments/history/` with their input, logs,
-instrumented IR, and trial outputs. Fault indices in `llfi/llfi_stat_output/`
-map to `!llfi_index` entries in `llfi/program-llfi_index.ll`.
+Generated IR is written under `build/`. LLTFI campaigns are retained under
+`experiments/history/` with their input, logs, instrumented IR, and trial
+outputs. Fault indices in `llfi/llfi_stat_output/` map to `!llfi_index`
+entries in `llfi/program-llfi_index.ll`.

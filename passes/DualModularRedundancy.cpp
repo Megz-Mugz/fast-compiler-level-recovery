@@ -118,66 +118,7 @@ private:
     }
   }
 
-  void InstrumentChainComparison(SmallVector<Instruction *, 16> Chain, 
-    Instruction * LastComparableInstruction, 
-    Instruction * LastComparableInstructionDup){
-      if (Chain.empty() || !LastComparableInstruction ||
-          !LastComparableInstructionDup)
-        return;
-        
-      if (InstrumentedComparisons.count(LastComparableInstruction))
-        return;
-
-      Instruction *EndOfChain = Chain.back();
-      Instruction *InsertBefore = EndOfChain;
-
-      // The duplicate is inserted immediately after the original. If the
-      // original is also the chain's last instruction, compare after the copy.
-      if (EndOfChain == LastComparableInstruction)
-        InsertBefore = LastComparableInstructionDup->getNextNode();
-      if (!InsertBefore)
-        return;
-
-      Type *Ty = LastComparableInstruction->getType();
-      if (Ty != LastComparableInstructionDup->getType()) {
-        errs() << "DMR comparison operands have different types\n";
-        return;
-      }
-
-      IRBuilder<> Builder(EndOfChain->getContext());
-      Value *CompareChains = nullptr;
-      if (Ty->isFloatingPointTy()) {
-        CompareChains = Builder.CreateFCmpUNE(LastComparableInstruction,
-                                              LastComparableInstructionDup,
-                                              "chain.diff");
-      } else if (Ty->isIntOrPtrTy()) {
-        CompareChains = Builder.CreateICmpNE(LastComparableInstruction,
-                                             LastComparableInstructionDup,
-                                             "chain.diff");
-      } else {
-        errs() << "DMR comparison does not support this result type: "
-               << *Ty << "\n";
-        return;
-      }
-      
-      Instruction *CompareInstruction = dyn_cast<Instruction>(CompareChains);
-      if (!CompareInstruction) return;
-      
-      CompareInstruction->insertBefore(InsertBefore->getIterator());
-
-      // CompareChains is true when the duplicated values differ. Split the
-      // block here so true reaches llvm.trap and false continues normally.
-      Instruction *TrapBlockTerminator =
-          SplitBlockAndInsertIfThen(CompareChains, InsertBefore,
-                                    /*Unreachable=*/true);
-      IRBuilder<> TrapBuilder(TrapBlockTerminator);
-      Function *TrapFunction = Intrinsic::getOrInsertDeclaration(
-          InsertBefore->getModule(), Intrinsic::trap);
-      TrapBuilder.CreateCall(TrapFunction);
-      
-      InstrumentedComparisons.insert(LastComparableInstruction);
-  }
-
+  // find all the uses of a particular defintion
   void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current) {
     bool HasInstructionUser = false;
     for (Use &Use : Current->uses()) {
@@ -213,6 +154,8 @@ private:
     }
   }
 
+  // create the duplicate instructions based off the originals
+  // alter the names for improved IR readability
   void CreateDuplicates(const SmallVector<Instruction *, 16> &Chain) {
     for (Instruction *Original : Chain) {
       LoadInst *Load = dyn_cast<LoadInst>(Original);
@@ -251,6 +194,8 @@ private:
     }
   }
 
+  // modify duplicate (copied) instructions to use copied operands
+  // this helps create "parallel" chains, that don't intersect until the comparison
   void RepairDuplicateOperands() {
     for (const auto &Entry : Duplicates) {
       Instruction *Copy = Entry.second;
@@ -274,6 +219,77 @@ private:
         }
       }
     }
+  }
+
+  // perform the comparison between the two chains & setup trap block to force crash
+  void InstrumentChainComparison(SmallVector<Instruction *, 16> Chain, 
+    Instruction * LastComparableInstruction, 
+    Instruction * LastComparableInstructionDup){
+      if (Chain.empty() || !LastComparableInstruction ||
+          !LastComparableInstructionDup)
+        return;
+        
+      if (InstrumentedComparisons.count(LastComparableInstruction))
+        return;
+
+      Instruction *EndOfChain = Chain.back();
+      Instruction *InsertBefore = EndOfChain;
+
+      // The duplicate is inserted immediately after the original. If the
+      // original is also the chain's last instruction, compare after the copy.
+      if (EndOfChain == LastComparableInstruction){
+        InsertBefore = LastComparableInstructionDup->getNextNode();
+      }
+      
+        if (!InsertBefore)return;
+
+      Type *Ty = LastComparableInstruction->getType();
+      if (Ty != LastComparableInstructionDup->getType()) {
+        errs() << "DMR comparison operands have different types\n";
+        return;
+      }
+
+      // depending on whether the comparison is a int or float, do a comparison between
+      // the instruction chains
+      IRBuilder<> Builder(EndOfChain->getContext());
+      Value *CompareChains = nullptr;
+      if (Ty->isFloatingPointTy()) {
+        CompareChains = Builder.CreateFCmpUNE(LastComparableInstruction,
+                                              LastComparableInstructionDup,
+                                              "chain.diff");
+      } else if (Ty->isIntOrPtrTy()) {
+        CompareChains = Builder.CreateICmpNE(LastComparableInstruction,
+                                             LastComparableInstructionDup,
+                                             "chain.diff");
+      // should never happen, but just incase
+      } else {
+        errs() << "DMR comparison does not support this result type: "
+               << *Ty << "\n";
+        return;
+      }
+      
+      Instruction *CompareInstruction = dyn_cast<Instruction>(CompareChains);
+      if (!CompareInstruction) return;
+      
+      // insert before the last instruction compatible w/ comparison instructions
+      CompareInstruction->insertBefore(InsertBefore->getIterator());
+
+      // CompareChains is true when the duplicated values differ. Split the
+      // block here so true reaches llvm.trap and false continues normally.
+      Instruction *TrapBlockTerminator =
+          SplitBlockAndInsertIfThen(CompareChains, InsertBefore,
+                                    /*Unreachable=*/true);
+      IRBuilder<> TrapBuilder(TrapBlockTerminator);
+
+      // create a trap function
+      Function *TrapFunction = Intrinsic::getOrInsertDeclaration(
+          InsertBefore->getModule(), Intrinsic::trap);
+      
+      // call the trap function in the dedicated trap basic block
+      TrapBuilder.CreateCall(TrapFunction);
+      
+      // Store in a set to avoid duplicate chain comparisons
+      InstrumentedComparisons.insert(LastComparableInstruction);
   }
   
 };
