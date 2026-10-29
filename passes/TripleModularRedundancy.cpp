@@ -16,7 +16,6 @@ public:
     // if function is just name & signature, but no body, we don't have anything to work on
     if (F.isDeclaration()) return false;
 
-    
   }
 
 private:
