@@ -281,7 +281,7 @@ private:
                                     /*Unreachable=*/true);
       IRBuilder<> TrapBuilder(TrapBlockTerminator);
 
-      // create a trap function
+      // create a trap function (terminates program execution)
       Function *TrapFunction = Intrinsic::getOrInsertDeclaration(
           InsertBefore->getModule(), Intrinsic::trap);
       

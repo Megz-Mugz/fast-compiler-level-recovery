@@ -10,7 +10,7 @@ faults and retain experiment results.
 
 - `passes/` — DMR and TMR LLVM pass implementations
 - `Benchmarks/basicmath/` — Basicmath benchmark sources
-- `run_command.py` — checks dependencies, builds DMR, and optionally runs LLTFI
+- `run_command.py` — checks dependencies, builds DMR or TMR, and optionally runs LLTFI
 - `experiments/history/` — saved LLTFI campaign inputs and outputs
 - `build/` — generated build files and LLVM IR
 
@@ -60,11 +60,22 @@ the pass plugin, and the runtime library.
 
 ## Running
 
-From the repository root, build DMR and run 10 LLTFI fault-injection trials:
+From the repository root, build and run either redundancy workflow without LLTFI:
+
+```bash
+python3 run_command.py --dmr
+python3 run_command.py --tmr
+```
+
+Add `--inject-flags RUNS` to run that many LLTFI fault-injection trials after
+transforming the program. For example:
 
 ```bash
 python3 run_command.py --dmr --inject-flags 10
 ```
+
+The TMR pass is currently a placeholder, so `--tmr` builds and runs its plugin
+pipeline but does not yet change the input IR.
 
 Generated IR is written under `build/`. LLTFI campaigns are retained under
 `experiments/history/` with their input, logs, instrumented IR, and trial

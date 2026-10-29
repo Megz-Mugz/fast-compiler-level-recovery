@@ -1,4 +1,4 @@
-"""Build the DMR pass, transform Basicmath, and optionally run LLTFI."""
+"""Build a redundancy pass, transform Basicmath, and optionally run LLTFI."""
 
 import argparse
 import datetime
@@ -74,7 +74,7 @@ def build_environment(repo_root, llvm, lltfi=None):
     return env
 
 
-def build_pass(repo_root, llvm):
+def build_pass(repo_root, llvm, mode):
     build = repo_root / "build"
     cache = build / "CMakeCache.txt"
     cache_text = cache.read_text() if cache.exists() else ""
@@ -90,10 +90,14 @@ def build_pass(repo_root, llvm):
             "cmake", "-S", str(repo_root), "-B", str(build),
             "-DLLVM_DIR={}".format(llvm["cmake_dir"]),
         ])
-    run(["cmake", "--build", str(build), "--target", "DualModularRedundancy"])
+    target = {
+        "dmr": "DualModularRedundancy",
+        "tmr": "TripleModularRedundancy",
+    }[mode]
+    run(["cmake", "--build", str(build), "--target", target])
 
 
-def transform_basicmath(repo_root, llvm):
+def transform_basicmath(repo_root, llvm, mode):
     build = repo_root / "build"
     source_dir = repo_root / "Benchmarks/basicmath"
     source = "\n".join(
@@ -101,8 +105,12 @@ def transform_basicmath(repo_root, llvm):
         for name in ("basicmath_small.c", "rad2deg.c", "cubic.c", "isqrt.c")
     ) + "\n"
     original_ir = build / "basicmath_small.ll"
-    dmr_ir = build / "basicmath_small_dmr.ll"
+    output_ir = build / "basicmath_small_{}.ll".format(mode)
     env = build_environment(repo_root, llvm)
+    plugin_name, pass_name = {
+        "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
+        "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
+    }[mode]
 
     run([
         llvm["clang"], "-O0", "-Xclang", "-disable-O0-optnone",
@@ -111,11 +119,11 @@ def transform_basicmath(repo_root, llvm):
         "-o", str(original_ir),
     ], input=source, universal_newlines=True, env=env)
     run([
-        llvm["opt"], "-load-pass-plugin={}".format(build / "DualModularRedundancy.so"),
-        "-passes=function(dual-modular-redundancy)", "-S", str(original_ir),
-        "-o", str(dmr_ir),
+        llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
+        "-passes=function({})".format(pass_name), "-S", str(original_ir),
+        "-o", str(output_ir),
     ], env=env)
-    return dmr_ir
+    return output_ir
 
 
 def check_lltfi():
@@ -189,25 +197,31 @@ runOption:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Build DMR for Basicmath and optionally run LLTFI fault injection."
+        description="Build DMR or TMR for Basicmath and optionally run LLTFI fault injection."
     )
-    parser.add_argument("--dmr", action="store_true", required=True,
-                        help="build and run the DMR workflow")
+    mode_group = parser.add_mutually_exclusive_group(required=True)
+    mode_group.add_argument("--dmr", dest="mode", action="store_const", const="dmr",
+                            help="build and run the DMR workflow")
+    mode_group.add_argument("--tmr", dest="mode", action="store_const", const="tmr",
+                            help="build and run the TMR workflow")
     parser.add_argument(
-        "--inject-flags", type=int, required=True, metavar="RUNS",
-        help="run this many LLTFI trials after DMR",
+        "--inject-flags", type=int, metavar="RUNS",
+        help="optionally run this many LLTFI trials after DMR",
     )
     args = parser.parse_args()
-    if args.inject_flags < 1:
+    if args.inject_flags is not None and args.inject_flags < 1:
         parser.error("RUNS must be at least 1")
 
     repo_root = Path(__file__).resolve().parent
     llvm = check_llvm()
-    lltfi = check_lltfi()
-    check_lltfi_llvm(lltfi, llvm)
-    build_pass(repo_root, llvm)
-    ir = transform_basicmath(repo_root, llvm)
-    run_lltfi(repo_root, llvm, lltfi, ir, args.inject_flags)
+    build_pass(repo_root, llvm, args.mode)
+    ir = transform_basicmath(repo_root, llvm, args.mode)
+    if args.inject_flags is not None:
+        lltfi = check_lltfi()
+        check_lltfi_llvm(lltfi, llvm)
+        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_flags)
+    else:
+        print("{} IR saved to {} (LLTFI skipped)".format(args.mode.upper(), ir))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,66 @@
+; Replace the pasted IR from for.cond through block 15 with this fragment.
+; Keep the existing for.end block and its successors unchanged.
+
+for.cond:                                        ; preds = %15, %9
+  %original_64 = load i32, ptr %i, align 4
+  %tmr_copy_1_64 = load i32, ptr %i, align 4
+  %tmr_copy_2_64 = load i32, ptr %i, align 4
+  %original_45 = load i32, ptr %solutions, align 4
+  %tmr_copy_1_45 = load i32, ptr %solutions, align 4
+  %tmr_copy_2_45 = load i32, ptr %solutions, align 4
+  %cmp = icmp slt i32 %original_64, %original_45
+  %cmp_tmr_1 = icmp slt i32 %tmr_copy_1_64, %tmr_copy_1_45
+  %cmp_tmr_2 = icmp slt i32 %tmr_copy_2_64, %tmr_copy_2_45
+  br label %11
+
+11:                                              ; preds = %for.cond
+  ; Two equal i1 results always form a majority.
+  %cmp_01_equal = icmp eq i1 %cmp, %cmp_tmr_1
+  %voted_cmp = select i1 %cmp_01_equal, i1 %cmp, i1 %cmp_tmr_2
+  br i1 %voted_cmp, label %for.body, label %for.end
+
+for.body:                                        ; preds = %11
+  %original_63 = load i32, ptr %i, align 4
+  %tmr_copy_1_63 = load i32, ptr %i, align 4
+  %tmr_copy_2_63 = load i32, ptr %i, align 4
+  %idxprom = sext i32 %original_63 to i64
+  %idxprom_1_tmr = sext i32 %tmr_copy_1_63 to i64
+  %idxprom_2_tmr = sext i32 %tmr_copy_2_63 to i64
+  %arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom
+  %arrayidx_1_tmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom_1_tmr
+  %arrayidx_2_tmr = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %idxprom_2_tmr
+  %original_32 = load double, ptr %arrayidx, align 8
+  %dmr_copy_1_32 = load double, ptr %arrayidx_1_tmr, align 8
+  %dmr_copy_2_32 = load double, ptr %arrayidx_2_tmr, align 8
+  br label %13
+
+13:                                              ; preds = %for.body
+  ; Prefer the value shared by two replicas. If all three differ,
+  ; continue with the original value.
+  %value_01_equal = fcmp oeq double %original_32, %dmr_copy_1_32
+  %value_02_equal = fcmp oeq double %original_32, %dmr_copy_2_32
+  %value_12_equal = fcmp oeq double %dmr_copy_1_32, %dmr_copy_2_32
+  %original_has_majority = or i1 %value_01_equal, %value_02_equal
+  %other_majority_or_original = select i1 %value_12_equal, double %dmr_copy_1_32, double %original_32
+  %validated_value = select i1 %original_has_majority, double %original_32, double %other_majority_or_original
+  %call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.2, double noundef %validated_value)
+  br label %for.inc
+
+for.inc:                                         ; preds = %13
+  %original_62 = load i32, ptr %i, align 4
+  %tmr_copy_1_62 = load i32, ptr %i, align 4
+  %tmr_copy_2_62 = load i32, ptr %i, align 4
+  %inc = add nsw i32 %original_62, 1
+  %inc_tmr_1 = add nsw i32 %tmr_copy_1_62, 1
+  %inc_tmr_2 = add nsw i32 %tmr_copy_2_62, 1
+  br label %15
+
+15:                                              ; preds = %for.inc
+  %inc_01_equal = icmp eq i32 %inc, %inc_tmr_1
+  %inc_02_equal = icmp eq i32 %inc, %inc_tmr_2
+  %inc_12_equal = icmp eq i32 %inc_tmr_1, %inc_tmr_2
+  %inc_original_has_majority = or i1 %inc_01_equal, %inc_02_equal
+  %inc_other_majority_or_original = select i1 %inc_12_equal, i32 %inc_tmr_1, i32 %inc
+  %validated_inc = select i1 %inc_original_has_majority, i32 %inc, i32 %inc_other_majority_or_original
+  store i32 %validated_inc, ptr %i, align 4
+  br label %for.cond, !llvm.loop !6

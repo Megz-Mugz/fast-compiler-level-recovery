@@ -7,14 +7,32 @@ using namespace llvm;
 
 namespace {
 
+const bool DEBUG_MODE = true;
+
+class TMRTransformation {
+public:
+  bool run(Function &F) {
+    
+    // if function is just name & signature, but no body, we don't have anything to work on
+    if (F.isDeclaration()) return false;
+
+    
+  }
+
+private:
+  
+};
+
 // Pipeline placeholder. Implement the TMR transformation here when ready.
 class TripleModularRedundancyPass
     : public PassInfoMixin<TripleModularRedundancyPass> {
 public:
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &) {
-    (void)F;
-    return PreservedAnalyses::all();
+    return Transformation.run(F) ? PreservedAnalyses::none()
+                                 :  PreservedAnalyses::all();
   }
+private:
+  TMRTransformation Transformation;
 };
 
 } // namespace
