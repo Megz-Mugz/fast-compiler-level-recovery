@@ -206,7 +206,7 @@ def main():
                             help="build and run the TMR workflow")
     parser.add_argument(
         "--inject-flags", type=int, metavar="RUNS",
-        help="optionally run this many LLTFI trials after DMR",
+        help="optionally run this many LLTFI trials after the selected pass",
     )
     args = parser.parse_args()
     if args.inject_flags is not None and args.inject_flags < 1:

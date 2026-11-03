@@ -2,7 +2,7 @@
 
 This project builds LLVM passes for compiler-level redundancy and applies them
 to the Basicmath benchmark. The DMR (dual modular redundancy) and TMR (triple
-modular redundancy) passes transform LLVM IR. DMR output can optionally be
+modular redundancy) passes transform LLVM IR. Their output can optionally be
 run through [LLTFI](https://github.com/DependableSystemsLab/LLTFI) to inject
 faults and retain experiment results.
 
@@ -29,7 +29,7 @@ installation. The runner requires them and uses `LLVM_CONFIG` to find `clang`,
 
 ```bash
 export LLTFI_BUILD_ROOT="$HOME/opt/lltfi-build"
-export LLVM_CONFIG=/home/rmengle/llvm-project/build/bin/llvm-config
+export LLVM_CONFIG=/path/to/llvm-install/bin/llvm-config
 ```
 
 ## Installation
@@ -74,8 +74,17 @@ transforming the program. For example:
 python3 run_command.py --dmr --inject-flags 10
 ```
 
-The TMR pass is currently a placeholder, so `--tmr` builds and runs its plugin
-pipeline but does not yet change the input IR.
+TMR replicates supported scalar computations and ordinary loads, then votes
+their values when they reach an unreplicated instruction. It compares floating
+point values by their bit patterns. If all three values differ, it continues
+with the original value, as there is no majority. PHIs, side effects, volatile
+or atomic loads, and unsupported types are not replicated. The pass does not
+protect its voter, shared inputs, control flow, or memory itself; a corrupted
+address can still cause a fault before voting. This is a research prototype,
+not a guarantee of fault recovery.
+
+After building TMR, run `python3 tests/test_tmr.py` to check voting with
+deliberately corrupted replicas and the no-majority fallback.
 
 Generated IR is written under `build/`. LLTFI campaigns are retained under
 `experiments/history/` with their input, logs, instrumented IR, and trial
@@ -105,7 +114,7 @@ python3 verify_ir.py original.ll transformed.ll --func rad2deg
 
 The script uses `build/alive2-verifier/alive-tv` by default. If Alive2 is
 installed elsewhere, set `ALIVE2_TV=/path/to/alive-tv` in your terminal.
-For TMR, generate its IR with `--tmr` when that pass is ready, then pass
+For TMR, generate its IR with `--tmr`, then pass
 `build/basicmath_small_tmr.ll` as the second file.
 
 The wrapper checks that the files define the same functions, since Alive2 can
