@@ -1,0 +1,66 @@
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/basicmath_small_dmr-20261109T165920Z
+SDC count     = 0
+Crash count   = 8
+Benign count  = 2
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 10
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/basicmath_small_tmr-20261109T165947Z
+SDC count     = 0
+Crash count   = 0
+Benign count  = 5
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/heffte_dmr-20261109T170604Z
+Cannot analyze: missing golden output: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/heffte_dmr-20261109T170604Z/llfi/baseline/golden_std_output
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/lulesh_dmr-20261109T170211Z
+SDC count     = 0
+Crash count   = 5
+Benign count  = 0
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/lulesh_tmr-20261109T170411Z
+SDC count     = 0
+Crash count   = 1
+Benign count  = 4
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/qsort_large_dmr-20261109T170026Z
+SDC count     = 1
+Crash count   = 4
+Benign count  = 0
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/qsort_large_tmr-20261109T170107Z
+SDC count     = 2
+Crash count   = 0
+Benign count  = 3
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/stringsearch_small_dmr-20261109T170137Z
+SDC count     = 0
+Crash count   = 5
+Benign count  = 0
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5
+
+Campaign: /projects/lyang28/rmengle/fast-compiler-level-recovery/experiments/history/stringsearch_small_tmr-20261109T170152Z
+SDC count     = 0
+Crash count   = 0
+Benign count  = 5
+Hang count    = 0
+Unknown count = 0
+Total Fi runs = 5

@@ -2,7 +2,7 @@
 
 ## Purpose and current state
 
-This is a research prototype for compiler-level fault tolerance using LLVM IR passes. The immediate work is naive dual modular redundancy (DMR) and triple modular redundancy (TMR) on Basicmath; the longer-term ideas in `TODO.txt` include control-flow-aware TMR, performance and fault-injection evaluation, Alive2 checks, and possibly MLIR. Treat `TODO.txt` as a roadmap, not evidence that a feature works.
+This is a research prototype for compiler-level fault tolerance using LLVM IR passes. The immediate work is naive dual modular redundancy (DMR) and triple modular redundancy (TMR) on Basicmath; the longer-term ideas in `TODO.txt` include control-flow-aware TMR, performance and fault-injection evaluation, and possibly MLIR. Treat `TODO.txt` as a roadmap, not evidence that a feature works.
 
 DMR currently clones eligible value-producing instructions along def-use chains and inserts comparisons that call `llvm.trap` on a mismatch. Read the implementation before assuming which instructions it handles correctly. TMR is work in progress; do not describe it as implemented or assume `--tmr` builds successfully. `README.md` may lag behind edits in the working tree.
 
@@ -11,7 +11,6 @@ DMR currently clones eligible value-producing instructions along def-use chains 
 - `passes/DualModularRedundancy.cpp` and `passes/TripleModularRedundancy.cpp`: LLVM new-pass-manager function plugins. Their pipeline names are `dual-modular-redundancy` and `triple-modular-redundancy`.
 - `CMakeLists.txt`: builds the two pass plugins with LLVM 20+ and C++17.
 - `run_command.py`: checks the LLVM/LLTFI environment, builds one plugin, compiles Basicmath to IR, applies the pass, and optionally runs an LLTFI campaign.
-- `verify_ir.py`: compares chosen original and transformed `.ll` files with Alive2 in both directions and saves a report under `build/alive2-reports/` by default.
 - `Benchmarks/basicmath/`: benchmark C sources. The runner compiles the small workload by including `basicmath_small.c`, `rad2deg.c`, `cubic.c`, and `isqrt.c` into one translation unit.
 - `build/`: generated plugins and IR; `execs/`: local generated executables/output. Both are ignored by Git.
 - `experiments/history/`: timestamped LLTFI campaigns, ignored by Git except its README. Preserve existing campaigns as research evidence. Read `experiments/history/README.md` for mapping an LLTFI `fi_index` to IR.

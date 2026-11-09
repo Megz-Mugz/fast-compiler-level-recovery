@@ -1,6 +1,6 @@
 # LLTFI campaign history
 
-`python3 run_command.py --dmr --inject-flags RUNS` creates one timestamped
+`python3 run_command.py --dmr --basicmath --inject-flags RUNS` creates one timestamped
 campaign directory here. Each campaign retains its input, LLTFI logs, and trial
 outputs.
 

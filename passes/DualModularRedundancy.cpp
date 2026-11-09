@@ -3,6 +3,7 @@
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Function.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -44,7 +45,9 @@ public:
 
         SmallVector<Instruction *, 16> Chain;
         Chain.push_back(Def);
-        FindUses(Chain, Def);
+        DenseSet<Instruction *> Visited;
+        Visited.insert(Def);
+        FindUses(Chain, Def, Visited);
       }
     }
 
@@ -74,9 +77,10 @@ private:
 
   void CompareOriginalAndDuplicate(const SmallVector<SmallVector<Instruction *, 16>, 64>& Chains){
     for (const auto& Chain : Chains){
-      errs() << "=========== Start of a new chain: ===========" << "\n";
-      for (const auto& Instruction : Chain){
-        errs() << *Instruction << "\n";
+      if (DEBUG_MODE) {
+        errs() << "=========== Start of a new chain: ===========\n";
+        for (const auto& Instruction : Chain)
+          errs() << *Instruction << "\n";
       }
 
       // A chain can end in a non-duplicated instruction such as printf.
@@ -97,7 +101,8 @@ private:
       auto LastComparableInstructionDup = Duplicates.find(LastComparableInstruction);
 
       if (LastComparableInstructionDup != Duplicates.end()){
-        errs() << "Duplicate: " << *LastComparableInstructionDup->second << "\n";
+        if (DEBUG_MODE)
+          errs() << "Duplicate: " << *LastComparableInstructionDup->second << "\n";
 
         /* 
           take the chain you were just on
@@ -114,12 +119,14 @@ private:
 
       
 
-      errs() << "=========== End of a chain ===========" << "\n\n";
+      if (DEBUG_MODE)
+        errs() << "=========== End of a chain ===========\n\n";
     }
   }
 
   // find all the uses of a particular defintion
-  void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current) {
+  void FindUses(SmallVector<Instruction *, 16> Chain, Instruction *Current,
+                DenseSet<Instruction *> &Visited) {
     bool HasInstructionUser = false;
     for (Use &Use : Current->uses()) {
       Instruction *User = dyn_cast<Instruction>(Use.getUser());
@@ -135,13 +142,13 @@ private:
           break;
         }
       }
-      if (AlreadyOnPath)
+      if (AlreadyOnPath || !Visited.insert(User).second)
         continue;
 
       HasInstructionUser = true;
       SmallVector<Instruction *, 16> NextChain = Chain;
       NextChain.push_back(User);
-      FindUses(NextChain, User);
+      FindUses(NextChain, User, Visited);
     }
 
     if (!HasInstructionUser) {
@@ -168,7 +175,8 @@ private:
       // Duplicate calls only when LLVM marks the callee as side-effect-free
       // and safe to execute speculatively. This includes llvm.fmuladd, while
       // excluding calls such as printf.
-      if (isa<AllocaInst>(Original) ||
+      if (isa<AllocaInst>(Original) || isa<PHINode>(Original) ||
+          Original->isEHPad() || Original->isTerminator() ||
           (Call && !IsSafeCall) ||
           (Original->mayReadOrWriteMemory() && !IsSimpleLoad && !IsSafeCall) ||
           Original->getType()->isVoidTy() || 
@@ -241,7 +249,13 @@ private:
         InsertBefore = LastComparableInstructionDup->getNextNode();
       }
       
-        if (!InsertBefore)return;
+      if (!InsertBefore || isa<PHINode>(InsertBefore) || InsertBefore->isEHPad())
+        return;
+
+      DominatorTree DT(*InsertBefore->getFunction());
+      if (!DT.dominates(LastComparableInstruction, InsertBefore) ||
+          !DT.dominates(LastComparableInstructionDup, InsertBefore))
+        return;
 
       Type *Ty = LastComparableInstruction->getType();
       if (Ty != LastComparableInstructionDup->getType()) {
@@ -254,17 +268,22 @@ private:
       IRBuilder<> Builder(EndOfChain->getContext());
       Value *CompareChains = nullptr;
       if (Ty->isFloatingPointTy()) {
-        CompareChains = Builder.CreateFCmpUNE(LastComparableInstruction,
-                                              LastComparableInstructionDup,
-                                              "chain.diff");
+        Type *Bits = Builder.getIntNTy(Ty->getPrimitiveSizeInBits());
+        Builder.SetInsertPoint(InsertBefore);
+        Value *OriginalBits = Builder.CreateBitCast(LastComparableInstruction, Bits,
+                                                   "chain.original.bits");
+        Value *DuplicateBits = Builder.CreateBitCast(LastComparableInstructionDup, Bits,
+                                                    "chain.duplicate.bits");
+        CompareChains = Builder.CreateICmpNE(OriginalBits, DuplicateBits, "chain.diff");
       } else if (Ty->isIntOrPtrTy()) {
         CompareChains = Builder.CreateICmpNE(LastComparableInstruction,
                                              LastComparableInstructionDup,
                                              "chain.diff");
       // should never happen, but just incase
       } else {
-        errs() << "DMR comparison does not support this result type: "
-               << *Ty << "\n";
+        if (DEBUG_MODE)
+          errs() << "DMR comparison does not support this result type: "
+                 << *Ty << "\n";
         return;
       }
       
@@ -272,7 +291,8 @@ private:
       if (!CompareInstruction) return;
       
       // insert before the last instruction compatible w/ comparison instructions
-      CompareInstruction->insertBefore(InsertBefore->getIterator());
+      if (!CompareInstruction->getParent())
+        CompareInstruction->insertBefore(InsertBefore->getIterator());
 
       // CompareChains is true when the duplicated values differ. Split the
       // block here so true reaches llvm.trap and false continues normally.

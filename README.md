@@ -1,7 +1,7 @@
 # Fast Compiler Level Recovery
 
 This project builds LLVM passes for compiler-level redundancy and applies them
-to the Basicmath benchmark. The DMR (dual modular redundancy) and TMR (triple
+to Basicmath, Stringsearch, Qsort, LULESH, and heFFTe. The DMR (dual modular redundancy) and TMR (triple
 modular redundancy) passes transform LLVM IR. Their output can optionally be
 run through [LLTFI](https://github.com/DependableSystemsLab/LLTFI) to inject
 faults and retain experiment results.
@@ -10,6 +10,8 @@ faults and retain experiment results.
 
 - `passes/` — DMR and TMR LLVM pass implementations
 - `Benchmarks/basicmath/` — Basicmath benchmark sources
+- `Benchmarks/stringsearch/` and `Benchmarks/qsort-large/` — benchmark sources and Qsort input
+- `Benchmarks/lulesh/` and `Benchmarks/heffte/` — C++ benchmark sources
 - `run_command.py` — checks dependencies, builds DMR or TMR, and optionally runs LLTFI
 - `experiments/history/` — saved LLTFI campaign inputs and outputs
 - `build/` — generated build files and LLVM IR
@@ -20,6 +22,8 @@ faults and retain experiment results.
 - Python 3
 - Git, CMake, and a C++ compiler
 - LLVM 20 or newer, with `llvm-config`, `clang`, and `opt` from the same install
+- For LULESH and heFFTe, `clang++` and `llvm-link` from that LLVM installation
+- For heFFTe, Open MPI with `mpicxx` on `PATH` (or set `MPICXX`)
 - PyYAML (needed by LLTFI)
 
 The LLVM installation used to build this project must also be used to build
@@ -63,16 +67,66 @@ the pass plugin, and the runtime library.
 From the repository root, build and run either redundancy workflow without LLTFI:
 
 ```bash
-python3 run_command.py --dmr
-python3 run_command.py --tmr
+python3 run_command.py --dmr --basicmath
+python3 run_command.py --tmr --basicmath
 ```
 
 Add `--inject-flags RUNS` to run that many LLTFI fault-injection trials after
 transforming the program. For example:
 
 ```bash
-python3 run_command.py --dmr --inject-flags 10
+python3 run_command.py --dmr --basicmath --inject-flags 10
 ```
+
+For the untransformed baseline, use `--baseline` in place of `--dmr` or
+`--tmr`. `run_campaign_matrix.sh` submits 15 separate Slurm jobs on the
+`contrib` partition: all five benchmarks in baseline, DMR, and TMR modes,
+with 1000 trials per campaign. It chains the jobs so they do not write to the
+shared build directory at the same time. Campaigns go under
+`/scratch/rmengle/fast-compiler-level-recovery-experiments`. Load or export
+the matching LLVM and LLTFI environment, then run `./run_campaign_matrix.sh`
+from the repository root.
+
+Select exactly one benchmark. Use `--stringsearch` for the small Stringsearch
+workload or `--qsort-large` for Qsort with `input_large.dat`. For example:
+
+```bash
+python3 run_command.py --dmr --stringsearch
+python3 run_command.py --dmr --qsort-large --inject-flags 10
+```
+
+The runner copies Qsort's input into each campaign and passes it to both
+profiling and fault injection. Original and transformed IR are named
+`stringsearch_small[_{dmr,tmr}].ll` and `qsort_large[_{dmr,tmr}].ll` in
+`build/`.
+
+The runner also builds serial LULESH and the single-rank, stock CPU backend of
+heFFTe. Their default workloads use a 5 × 5 × 5 LULESH mesh for five iterations
+and an 8 × 8 × 8 double-precision FFT for one run:
+
+```bash
+python3 run_command.py --dmr --lulesh
+python3 run_command.py --tmr --heffte
+python3 run_command.py --dmr --heffte --inject-flags 1
+```
+
+The original and transformed modules are `build/lulesh.ll`,
+`build/lulesh_dmr.ll`, `build/lulesh_tmr.ll`, and corresponding
+`build/heffte*.ll` files. heFFTe requires Open MPI's `mpicxx --showme` options
+and an environment in which MPI can initialize local communication. LLTFI
+invokes it directly as one MPI rank; distributed injection is not configured.
+Campaign runtime arguments are saved in `program-arguments.txt`.
+The heFFTe module is substantially larger than the other benchmarks. A
+one-trial DMR smoke run did not finish LLTFI instrumentation within four
+minutes; full heFFTe fault injection has not yet been verified end to end.
+
+DMR compares floating-point replicas by bit pattern, including NaN values.
+It skips PHIs, exception pads and terminators, and skips a comparison if its
+values do not dominate the insertion point. Def-use traversal visits each
+instruction once per starting definition, so merged paths need not all get
+separate comparisons. These restrictions limit coverage.
+After building DMR, run `python3 tests/test_dmr_cpp.py` to check C++ exception
+handling, matching NaNs, and detection of a deliberately corrupted replica.
 
 TMR replicates supported scalar computations and ordinary loads, then votes
 their values when they reach an unreplicated instruction. It compares floating
@@ -86,67 +140,35 @@ not a guarantee of fault recovery.
 After building TMR, run `python3 tests/test_tmr.py` to check voting with
 deliberately corrupted replicas and the no-majority fallback.
 
-Generated IR is written under `build/`. LLTFI campaigns are retained under
+Generated IR is written under `build/`. Slurm jobs use separate
+`build/job-<SLURM_JOB_ID>/` directories so campaigns can run concurrently.
+LLTFI campaigns are retained under
 `experiments/history/` with their input, logs, instrumented IR, and trial
 outputs. Fault indices in `llfi/llfi_stat_output/` map to `!llfi_index`
 entries in `llfi/program-llfi_index.ll`.
 
-## Checking transformations with Alive2
-
-[Alive2](https://github.com/AliveToolkit/alive2) can compare corresponding
-functions in the original and transformed IR. Use `verify_ir.py` to choose
-two `.ll` files and save a full report. From the repository root:
+To characterize all LLTFI campaigns under `experiments/`, run:
 
 ```bash
-python3 run_command.py --dmr
-python3 verify_ir.py build/basicmath_small.ll build/basicmath_small_dmr.ll
+python3 characterize_results.py
+python3 characterize_results.py --output /scratch/rmengle/fast-compiler-level-recovery-experiments/results.csv
 ```
 
-Replace the paths with any original and transformed `.ll` files; put the
-original first. The command checks both directions, prints a short result,
-and writes Alive2's full output to a timestamped file in
-`build/alive2-reports/`. To choose the report path or focus on one function:
-
-```bash
-python3 verify_ir.py original.ll transformed.ll --report my-report.txt
-python3 verify_ir.py original.ll transformed.ll --func rad2deg
-```
-
-The script uses `build/alive2-verifier/alive-tv` by default. If Alive2 is
-installed elsewhere, set `ALIVE2_TV=/path/to/alive-tv` in your terminal.
-For TMR, generate its IR with `--tmr`, then pass
-`build/basicmath_small_tmr.ll` as the second file.
-
-The wrapper checks that the files define the same functions, since Alive2 can
-silently skip unmatched functions. It reports `INCORRECT` for a counterexample,
-`INCONCLUSIVE` for unsupported IR, a timeout, or a failed proof, and `PROVED`
-only when every expected function passes in both directions. Its exit codes
-are 1, 2, and 0 respectively. Alive2 itself may return zero even when it
-reports an incorrect transformation. Loop checks are bounded, and
-interprocedural transformations are not supported. A successful report applies
-to Alive2's model and bounds; it does not establish fault detection or recovery
-under LLTFI injection.
-When the two files are byte-for-byte identical, the wrapper reports
-`IDENTICAL FILES` and skips Alive2: no transformation occurred. For different
-files, Alive2 accepts unchanged functions by syntax and attempts to prove
-changed functions.
-
-For a small reproducible example, the following compares a floating-point
-function with a snapshot generated by the current DMR pass:
-
-```bash
-python3 verify_ir.py experiments/alive2/dmr-float-original.ll \
-  experiments/alive2/dmr-float-transformed.ll
-```
-
-The snapshot demonstrates a reported mismatch; it does not automatically
-update when the pass changes. Generate fresh IR when checking a new pass.
-
-The local `alive-tv` was built with a separate RTTI-enabled LLVM 22.1, Z3, and
-re2c under the ignored `build/` directory. It does not replace `LLVM_CONFIG` or
-`LLTFI_BUILD_ROOT`: retain the matching LLVM and LLTFI installations described
-above for the runner and fault-injection campaigns. The verifier build is local
-and may need rebuilding after `build/` is removed or the repository is moved;
-see the Alive2 README for its build prerequisites and instructions.
-This build uses Alive2 commit `c6c7a7bb55ae60c895a59fb0984ac0fbab19f97d`,
-Z3 4.12.2, and re2c 3.1.
+The script writes a CSV with one row per campaign and columns for SDC, crash,
+benign, hang, unknown, total FI run counts, and status; it flags campaigns
+with unknown outcomes, no trials, or fewer trials than requested. By default it saves
+`results.csv` in the searched directory. By default it searches
+`/scratch/rmengle/fast-compiler-level-recovery-experiments`. The optional path
+can select a campaign or another directory to search. Each
+campaign is compared with its own golden standard output. As in the advisor's
+script, records containing `hang` or `crash` take precedence; otherwise matching
+output is benign and different output is classified as SDC. Missing output or
+unrecognized nonempty error records are reported as unknown. The total counts
+observed trial IDs, not trials missing both output and error files, so it does
+not establish that every requested injection completed. These comparisons
+cover standard output only. The analyzer ignores heFFTe's nondeterministic
+`Time per run` and derived `Performance` lines when comparing outcomes; raw
+stdout remains saved in the LLTFI campaign. LULESH does not print its computed
+wall-clock time in its final output.
+The command returns a nonzero status if a campaign lacks its golden output,
+has no observed trials, or contains unknown outcomes.

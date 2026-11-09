@@ -26,9 +26,11 @@ public:
     unsigned NextCopyID = 0;
 
     // Collect the original instructions before inserting any replicas or votes.
-    for (BasicBlock &BB : F)
-      for (Instruction &I : BB)
+    for (BasicBlock &BB : F) {
+      for (Instruction &I : BB) {
         Originals.push_back(&I);
+      }
+    }
 
     for (Instruction *Original : Originals) {
       if (!CanReplicate(*Original))
@@ -51,6 +53,7 @@ public:
       for (unsigned Replica = 0; Replica < 2; ++Replica) {
         Instruction *Copy = Entry.second[Replica];
         for (unsigned Index = 0; Index < Copy->getNumOperands(); ++Index) {
+
           auto *Operand = dyn_cast<Instruction>(Copy->getOperand(Index));
           auto Found = Copies.find(Operand);
           if (Found != Copies.end())
@@ -65,6 +68,7 @@ public:
     for (Instruction *User : Originals) {
       if (Copies.count(User))
         continue;
+
       for (unsigned Index = 0; Index < User->getNumOperands(); ++Index) {
         auto *Original = dyn_cast<Instruction>(User->getOperand(Index));
         auto Found = Copies.find(Original);

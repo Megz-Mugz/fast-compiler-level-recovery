@@ -1,9 +1,10 @@
-"""Build a redundancy pass, transform Basicmath, and optionally run LLTFI."""
+"""Build a redundancy pass, transform a benchmark, and optionally run LLTFI."""
 
 import argparse
 import datetime
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,12 @@ def run(command, **kwargs):
 
 def output(command):
     return run(command, stdout=subprocess.PIPE, universal_newlines=True).stdout.strip()
+
+
+def build_directory(repo_root):
+    """Keep concurrently scheduled Slurm jobs from overwriting shared IR."""
+    job_id = os.environ.get("SLURM_JOB_ID")
+    return repo_root / "build" / ("job-" + job_id) if job_id else repo_root / "build"
 
 
 def check_llvm():
@@ -56,7 +63,7 @@ def build_environment(repo_root, llvm, lltfi=None):
 
     # The pass plugin may use a newer libstdc++ than the system default. Use
     # the C++ compiler selected by CMake so opt and LLTFI can load it too.
-    cache = repo_root / "build/CMakeCache.txt"
+    cache = build_directory(repo_root) / "CMakeCache.txt"
     if cache.exists():
         for line in cache.read_text().splitlines():
             if line.startswith("CMAKE_CXX_COMPILER:FILEPATH="):
@@ -75,7 +82,7 @@ def build_environment(repo_root, llvm, lltfi=None):
 
 
 def build_pass(repo_root, llvm, mode):
-    build = repo_root / "build"
+    build = build_directory(repo_root)
     cache = build / "CMakeCache.txt"
     cache_text = cache.read_text() if cache.exists() else ""
     configured = (
@@ -97,33 +104,87 @@ def build_pass(repo_root, llvm, mode):
     run(["cmake", "--build", str(build), "--target", target])
 
 
-def transform_basicmath(repo_root, llvm, mode):
-    build = repo_root / "build"
-    source_dir = repo_root / "Benchmarks/basicmath"
-    source = "\n".join(
-        '#include "{}"'.format(source_dir / name)
-        for name in ("basicmath_small.c", "rad2deg.c", "cubic.c", "isqrt.c")
-    ) + "\n"
-    original_ir = build / "basicmath_small.ll"
-    output_ir = build / "basicmath_small_{}.ll".format(mode)
+def transform_benchmark(repo_root, llvm, mode, benchmark):
+    build = build_directory(repo_root)
+    build.mkdir(parents=True, exist_ok=True)
+    source_dir = repo_root / "Benchmarks" / benchmark
+    if benchmark in ("lulesh", "heffte"):
+        original_ir = build / (benchmark + ".ll")
+        output_ir = build / "{}_{}.ll".format(benchmark, mode)
+        cxx = llvm["bindir"] / "clang++"
+        linker = llvm["bindir"] / "llvm-link"
+        if not cxx.is_file() or not linker.is_file():
+            raise RuntimeError("LLVM installation needs clang++ and llvm-link")
+        flags = ["-std=c++11", "-O0", "-Xclang", "-disable-O0-optnone",
+                 "-fno-discard-value-names", "-I", str(source_dir)]
+        if benchmark == "lulesh":
+            flags += ["-DUSE_MPI=0"]
+            files = [source_dir / (name + ".cc") for name in
+                     ("lulesh-comm", "lulesh-init", "lulesh-util", "lulesh-viz", "lulesh")]
+        else:
+            flags += mpi_options("compile")
+            for directory in ("include", "stock-config", "test"):
+                flags += ["-I", str(source_dir / directory)]
+            files = [source_dir / "src" / (name + ".cpp") for name in
+                     ("heffte_c", "heffte_compute_transform", "heffte_magma_helpers",
+                      "heffte_plan_logic", "heffte_reshape3d")]
+            files.append(source_dir / "benchmarks/speed3d_c2c.cpp")
+        objects_dir = build / (benchmark + "-bitcode")
+        objects_dir.mkdir(parents=True, exist_ok=True)
+        objects = []
+        for file in files:
+            obj = objects_dir / (file.stem + ".bc")
+            run([str(cxx), *flags, "-emit-llvm", "-c", str(file), "-o", str(obj)])
+            objects.append(str(obj))
+        run([str(linker), "-S", *objects, "-o", str(original_ir)])
+        source = None
+        source_args = None
+    elif benchmark == "basicmath":
+        source = "\n".join(
+            '#include "{}"'.format(source_dir / name)
+            for name in ("basicmath_small.c", "rad2deg.c", "cubic.c", "isqrt.c")
+        ) + "\n"
+        stem = "basicmath_small"
+        source_args = ["-include", "stdio.h", "-x", "c", "-"]
+    else:
+        stem, filename = {
+            "stringsearch": ("stringsearch_small", "pbmsrch_small.c"),
+            "qsort-large": ("qsort_large", "qsort_large.c"),
+        }[benchmark]
+        source = None
+        source_args = ["-std=gnu89", str(source_dir / filename)]
+    if source_args is not None:
+        original_ir = build / (stem + ".ll")
+        output_ir = build / "{}_{}.ll".format(stem, mode)
     env = build_environment(repo_root, llvm)
+
+    if source_args is not None:
+        run([
+            llvm["clang"], "-O0", "-Xclang", "-disable-O0-optnone",
+            "-fno-discard-value-names", "-Wno-absolute-value", "-S", "-emit-llvm",
+            "-I", str(source_dir), *source_args,
+            "-o", str(original_ir),
+        ], input=source, universal_newlines=True, env=env)
+    if mode == "baseline":
+        return original_ir
     plugin_name, pass_name = {
         "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
         "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
     }[mode]
-
-    run([
-        llvm["clang"], "-O0", "-Xclang", "-disable-O0-optnone",
-        "-fno-discard-value-names", "-Wno-absolute-value", "-S", "-emit-llvm",
-        "-I", str(source_dir), "-include", "stdio.h", "-x", "c", "-",
-        "-o", str(original_ir),
-    ], input=source, universal_newlines=True, env=env)
     run([
         llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
         "-passes=function({})".format(pass_name), "-S", str(original_ir),
         "-o", str(output_ir),
     ], env=env)
     return output_ir
+
+
+def mpi_options(kind):
+    wrapper = os.environ.get("MPICXX", "mpicxx")
+    try:
+        return shlex.split(output([wrapper, "--showme:" + kind]))
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise RuntimeError("heFFTe requires an Open MPI mpicxx wrapper; set MPICXX") from error
 
 
 def check_lltfi():
@@ -158,13 +219,41 @@ def check_lltfi_llvm(lltfi, llvm):
         raise RuntimeError("LLTFI and this project must use the same LLVM version")
 
 
-def run_lltfi(repo_root, llvm, lltfi, ir, runs):
-    campaign = repo_root / "experiments/history/{}-{}".format(
+def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
+    experiment_root = Path(os.environ.get(
+        "EXPERIMENTS_DIR", repo_root / "experiments/history"
+    )).expanduser().resolve()
+    experiment_root.mkdir(parents=True, exist_ok=True)
+    campaign = experiment_root / "{}-{}".format(
         ir.stem, datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     )
     campaign.mkdir(parents=True)
     shutil.copyfile(ir, campaign / "program.ll")
+    program_args = []
+    link_args = ["-lm"]
+    if benchmark == "lulesh":
+        program_args = ["-s", "5", "-i", "5"]
+    elif benchmark == "heffte":
+        program_args = ["stock", "double", "8", "8", "8", "-n1"]
+        link_options = mpi_options("link")
+        mpi_libs = [option[2:] for option in link_options if option.startswith("-L")]
+        for directory in mpi_libs:
+            link_args.extend(["-L", directory])
+        link_args += [option for option in link_options if option.startswith("-l")]
+    if benchmark == "qsort-large":
+        input_file = repo_root / "Benchmarks/qsort-large/input_large.dat"
+        campaign_input = campaign / input_file.name
+        shutil.copyfile(input_file, campaign_input)
+        # LLTFI uses shutil.copy2 to snapshot input arguments. Some shared
+        # filesystems reject copying inherited POSIX ACL xattrs via copy2.
+        # Keep the file's mode while removing the inherited extended ACL on
+        # this newly created campaign copy, not on the benchmark input.
+        if "system.posix_acl_access" in os.listxattr(campaign_input):
+            os.removexattr(campaign_input, "system.posix_acl_access")
+        program_args = [input_file.name]
     (campaign / "source-path.txt").write_text(str(ir) + "\n")
+    (campaign / "program-arguments.txt").write_text(
+        " ".join(shlex.quote(arg) for arg in program_args) + "\n")
     (campaign / "input.yaml").write_text(
         """compileOption:
   instSelMethod:
@@ -183,10 +272,16 @@ runOption:
     )
 
     env = build_environment(repo_root, llvm, lltfi)
+    if benchmark == "heffte":
+        env["LD_LIBRARY_PATH"] = ":".join(mpi_libs + [env["LD_LIBRARY_PATH"]])
+        # This workload runs as one MPI rank. Avoid UCX, which can fail during
+        # MPI_Init on the cluster when LLTFI launches the instrumented process.
+        env["OMPI_MCA_pml"] = "ob1"
+        env["OMPI_MCA_btl"] = "self,tcp"
     commands = (
-        ("instrument", ["instrument", "--readable", "--dir", "llfi", "-lm", "program.ll"]),
-        ("profile", ["profile", "llfi/program-profiling.exe"]),
-        ("injection", ["injectfault", "llfi/program-faultinjection.exe"]),
+        ("instrument", ["instrument", "--readable", "--dir", "llfi", *link_args, "program.ll"]),
+        ("profile", ["profile", "llfi/program-profiling.exe", *program_args]),
+        ("injection", ["injectfault", "llfi/program-faultinjection.exe", *program_args]),
     )
     for name, command in commands:
         with (campaign / (name + ".log")).open("w") as log:
@@ -197,13 +292,21 @@ runOption:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Build DMR or TMR for Basicmath and optionally run LLTFI fault injection."
+        description="Build a benchmark with no redundancy, DMR, or TMR and optionally run LLTFI."
     )
     mode_group = parser.add_mutually_exclusive_group(required=True)
     mode_group.add_argument("--dmr", dest="mode", action="store_const", const="dmr",
                             help="build and run the DMR workflow")
     mode_group.add_argument("--tmr", dest="mode", action="store_const", const="tmr",
                             help="build and run the TMR workflow")
+    mode_group.add_argument("--baseline", dest="mode", action="store_const", const="baseline",
+                            help="run LLTFI on the original, untransformed benchmark")
+    benchmark_group = parser.add_mutually_exclusive_group(required=True)
+    for benchmark in ("basicmath", "lulesh", "heffte", "qsort-large", "stringsearch"):
+        benchmark_group.add_argument(
+            "--" + benchmark, dest="benchmark", action="store_const", const=benchmark,
+            help="select {}".format(benchmark),
+        )
     parser.add_argument(
         "--inject-flags", type=int, metavar="RUNS",
         help="optionally run this many LLTFI trials after the selected pass",
@@ -214,14 +317,16 @@ def main():
 
     repo_root = Path(__file__).resolve().parent
     llvm = check_llvm()
-    build_pass(repo_root, llvm, args.mode)
-    ir = transform_basicmath(repo_root, llvm, args.mode)
+    if args.mode != "baseline":
+        build_pass(repo_root, llvm, args.mode)
+    ir = transform_benchmark(repo_root, llvm, args.mode, args.benchmark)
     if args.inject_flags is not None:
         lltfi = check_lltfi()
         check_lltfi_llvm(lltfi, llvm)
-        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_flags)
+        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_flags, args.benchmark)
     else:
-        print("{} IR saved to {} (LLTFI skipped)".format(args.mode.upper(), ir))
+        label = "untransformed" if args.mode == "baseline" else args.mode.upper()
+        print("{} IR saved to {} (LLTFI skipped)".format(label, ir))
 
 
 if __name__ == "__main__":
