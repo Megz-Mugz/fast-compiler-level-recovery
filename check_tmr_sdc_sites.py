@@ -3,16 +3,24 @@
 
 import argparse
 from collections import Counter
+import os
 from pathlib import Path
 import re
 import sys
+from textwrap import fill
 
 import matplotlib
 matplotlib.use("Agg")  # Create the table image without a graphical display.
 import matplotlib.pyplot as plt
 
+from characterize_results import IGNORED_CAMPAIGN_DIRECTORIES
+
 TIMING = re.compile(rb"^\s*(Time per run|Performance):")
 TRIAL = re.compile(r"^(?:std_outputfile|errorfile)-run-(\d+-\d+)$")
+CAMPAIGN = re.compile(
+    r"(?P<benchmark>.+)_(?P<method>tmr_with_crash|tmr)_"
+    r"(?P<level>O[023])_(?P<order>before|after)-(?P<timestamp>\d{8}T\d{6}Z)"
+)
 
 
 def output(path):
@@ -73,41 +81,48 @@ def progress(done, total, message):
     # Progress is based on observed trials, not the number of SDCs found.
     width = 30
     filled = done * width // total
-    sys.stderr.write("\r[{}{}] {}/{} ({:3.0f}%) {}".format(
+    print("[{}{}] {}/{} ({:3.0f}%) {}".format(
         "#" * filled, "-" * (width - filled), done, total,
-        100 * done / total, message).ljust(110))
-    sys.stderr.flush()
+        100 * done / total, message), flush=True)
 
 
-def save_table(counts, categories, path, unknown):
-    # Short names make the table readable; add timestamps if names repeat.
-    names = [name.split("_tmr-", 1)[0] for name in counts]
-    labels = {"basicmath_small": "Basicmath", "heffte": "HeFFTe",
-              "lulesh": "LULESH", "qsort_large": "Quicksort",
-              "stringsearch_small": "Stringsearch"}
-    headers = [labels.get(name, name.replace("_", " ")) for name in names]
-    headers = [label + "\n" + campaign.split("_tmr-", 1)[1]
-               if names.count(name) > 1 else label
-               for name, label, campaign in zip(names, headers, counts)]
+def save_table(counts, campaigns, categories, path, unknown):
+    benchmarks = {"basicmath_small": "Basicmath", "heffte": "heFFTe",
+                  "lulesh": "LULESH", "qsort_large": "Quicksort",
+                  "stringsearch_small": "Stringsearch"}
+    methods = {"tmr": "TMR", "tmr_with_crash": "TMR with crash"}
+    labels = [
+        "{} · {} · {} {}".format(
+            benchmarks.get(benchmark, benchmark.replace("_", " ")),
+            methods[method], level, order,
+        )
+        for benchmark, method, level, order, _ in (match.groups() for match in campaigns.values())
+    ]
+    repeats = Counter(labels)
+    labels = [
+        "{} · {}".format(label, campaign["timestamp"]) if repeats[label] > 1 else label
+        for label, campaign in zip(labels, campaigns.values())
+    ]
 
-    rows = []
-    for category in categories:
-        values = [count[category] for count in counts.values()]
-        rows.append([category] + values + [sum(values)])
-    totals = [sum(count.values()) for count in counts.values()]
-    rows.append(["Total"] + totals + [sum(totals)])
+    rows = [
+        [label] + [count[category] for category in categories] + [sum(count.values())]
+        for label, count in zip(labels, counts.values())
+    ]
+    totals = sum(counts.values(), Counter())
+    rows.append(["Total"] + [totals[category] for category in categories] + [sum(totals.values())])
 
-    # Use a white background, black borders, and bold headers for a clean image.
-    fig, ax = plt.subplots(figsize=(max(10, 4 + len(headers) * 1.4),
-                                     max(3, 2.1 + len(rows) * 0.48)))
+    label_width = max(4.2, max(map(len, labels)) * 0.095)
+    widths = [label_width] + [1.35] * len(categories) + [0.65]
+    fig, ax = plt.subplots(figsize=(sum(widths) + 0.3, 1.65 + len(rows) * 0.27))
     ax.axis("off")
     ax.set_title("TMR SDCs by injection site", fontsize=16, fontweight="bold", pad=18)
-    table = ax.table(cellText=rows, colLabels=["Injection site"] + headers + ["Total"],
-                     colWidths=[0.3] + [0.7 / (len(headers) + 1)] * (len(headers) + 1),
-                     cellLoc="center", loc="center")
+    table = ax.table(cellText=rows, colLabels=["Campaign"] + [fill(c, 16) for c in categories] + ["Total"],
+                     colWidths=[width / sum(widths) for width in widths],
+                     cellLoc="center", bbox=(0, 0, 1, 1))
     table.auto_set_font_size(False)
     table.set_fontsize(10)
-    table.scale(1, 2.2)
+    for column in range(len(widths)):
+        table[0, column].set_height(2.1 * table[1, column].get_height())
     for (row, column), cell in table.get_celld().items():
         cell.set_edgecolor("black")
         cell.set_linewidth(0.7)
@@ -119,7 +134,7 @@ def save_table(counts, categories, path, unknown):
     if unknown:
         fig.text(0.5, 0.02, "Unknown outcomes excluded: {}".format(sum(unknown.values())),
                  ha="center", fontsize=9)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04 if unknown else 0, 1, 1))
     fig.savefig(str(path), dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -127,19 +142,28 @@ def save_table(counts, categories, path, unknown):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign_root", type=Path,
-                        help="directory containing TMR campaign directories")
+                        help="directory containing TMR campaigns (skips {})".format(
+                            ", ".join(sorted(IGNORED_CAMPAIGN_DIRECTORIES))))
     parser.add_argument("--table", type=Path, default=Path("sdc_sites_table.png"),
                         help="output image path (default: sdc_sites_table.png)")
     args = parser.parse_args()
 
     # Discover campaigns instead of relying on predetermined counts or names.
-    campaigns = sorted(p for p in args.campaign_root.iterdir()
-                       if p.is_dir() and re.search(r"_tmr-", p.name))
+    root = Path(os.path.abspath(args.campaign_root))
+    print("Looking for TMR campaigns in {}".format(root), flush=True)
+    campaigns = {}
+    if IGNORED_CAMPAIGN_DIRECTORIES.isdisjoint(root.parts):
+        for path in sorted(root.iterdir()):
+            match = CAMPAIGN.fullmatch(path.name)
+            if (match and (match["method"] == "tmr_with_crash" or match["order"] == "before")
+                    and path.is_dir()):
+                campaigns[path.name] = match
     if not campaigns:
-        raise ValueError("No TMR campaigns found in " + str(args.campaign_root))
+        raise ValueError("No regular TMR before or TMR with crash campaigns found in " + str(root))
     data = []
-    for campaign in campaigns:
-        sys.stderr.write("Scanning campaign: {}\n".format(campaign.name))
+    for name in campaigns:
+        campaign = root / name
+        print("Scanning campaign: {}".format(campaign.name), flush=True)
         llfi = campaign / "llfi"
         outputs = trial_files(llfi / "std_output")
         errors = trial_files(llfi / "error_output")
@@ -150,7 +174,7 @@ def main():
     total = sum(len(trials) for _, _, _, trials in data)
     done = 0
     records = []
-    counts = {campaign.name: Counter() for campaign in campaigns}
+    counts = {name: Counter() for name in campaigns}
     unknown = Counter()
 
     for campaign, outputs, errors, trials in data:
@@ -180,11 +204,11 @@ def main():
             done += 1
             if done % 20 == 0 or done == total:
                 progress(done, total, campaign.name)
-    sys.stderr.write("\n")
 
     # Print counts and the actual trial records, including evidence from the IR.
     categories = sorted({category for count in counts.values() for category in count})
-    save_table(counts, categories, args.table, unknown)
+    print("Writing table image to {}".format(args.table), flush=True)
+    save_table(counts, campaigns, categories, args.table, unknown)
     print("Table image saved to {}".format(args.table))
     print("SDC counts by injection site and campaign:")
     print("Injection site | " + " | ".join(counts) + " | Total")

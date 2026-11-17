@@ -10,46 +10,45 @@
 
 set -euo pipefail
 
-EXPERIMENT_ROOT=/scratch/rmengle/fast-compiler-level-recovery-experiments
-SCRIPT="$(realpath "$0")"
+: "${LLVM_CONFIG:?Export LLVM_CONFIG before submitting jobs}"
+: "${LLTFI_BUILD_ROOT:?Export LLTFI_BUILD_ROOT before submitting jobs}"
 
-# Submitted jobs call this script again with --run and their mode/benchmark.
 if [[ "${1:-}" == "--run" ]]; then
-    : "${MODE:?Missing campaign mode}"
-    : "${BENCHMARK:?Missing benchmark}"
-    : "${LLVM_CONFIG:?Export LLVM_CONFIG before submitting jobs}"
-    : "${LLTFI_BUILD_ROOT:?Export LLTFI_BUILD_ROOT before submitting jobs}"
+    mode="${2:?Missing campaign mode}"
+    benchmark="${3:?Missing benchmark}"
+    opt_level="${4:?Missing optimization level}"
+    opt_order="${5:?Missing optimization order}"
+    mode_args=()
+    case "$mode" in
+        baseline) ;;
+        dmr|tmr|tmr-with-crash) mode_args=("--${mode}") ;;
+        *) echo "Unknown campaign mode: $mode" >&2; exit 2 ;;
+    esac
 
     export OMP_NUM_THREADS=1
     export OMP_THREAD_LIMIT=1
     export MKL_NUM_THREADS=1
     export OPENBLAS_NUM_THREADS=1
-    export EXPERIMENTS_DIR="$EXPERIMENT_ROOT"
+    export EXPERIMENTS_DIR="${EXPERIMENTS_DIR:-/scratch/rmengle/fast-compiler-level-recovery-experiments}"
     cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
-    echo "Starting ${MODE} campaign for ${BENCHMARK}"
-    python3 run_command.py "--${MODE}" "--${BENCHMARK}" --inject-flags 1000
-    echo "Finished ${MODE} campaign for ${BENCHMARK}"
+    echo "Starting ${mode} campaign for ${benchmark} at ${opt_level} (${opt_order})"
+    python3 run_command.py "${mode_args[@]}" "--${benchmark}" \
+        --opt-level "$opt_level" --opt-order "$opt_order" --inject-faults 1000
+    echo "Finished ${mode} campaign for ${benchmark} at ${opt_level} (${opt_order})"
     exit 0
 fi
 
-PREVIOUS_JOB=""
-for MODE in baseline dmr tmr; do
-    for BENCHMARK in basicmath lulesh heffte qsort-large stringsearch; do
-        JOB_NAME="fi-${MODE}-${BENCHMARK}"
-        if [[ -n "$PREVIOUS_JOB" ]]; then
-            JOB_ID=$(sbatch --parsable \
-                --dependency="afterany:${PREVIOUS_JOB}" \
-                --job-name="$JOB_NAME" \
-                --export="ALL,MODE=${MODE},BENCHMARK=${BENCHMARK}" \
-                "$SCRIPT" --run)
-        else
-            JOB_ID=$(sbatch --parsable \
-                --job-name="$JOB_NAME" \
-                --export="ALL,MODE=${MODE},BENCHMARK=${BENCHMARK}" \
-                "$SCRIPT" --run)
-        fi
-        JOB_ID="${JOB_ID%%;*}"
-        echo "Submitted ${JOB_NAME} as job ${JOB_ID}"
-        PREVIOUS_JOB="$JOB_ID"
+script="$(realpath "$0")"
+for mode in baseline dmr tmr tmr-with-crash; do
+    for benchmark in basicmath lulesh heffte qsort-large stringsearch; do
+        for opt_level in O0 O2 O3; do
+            for opt_order in before after; do
+                job_name="fi-${mode}-${benchmark}-${opt_level}-${opt_order}"
+                job_id=$(sbatch --parsable --export=ALL --job-name="$job_name" \
+                    "$script" --run "$mode" "$benchmark" "$opt_level" "$opt_order")
+                job_id="${job_id%%;*}"
+                echo "Submitted ${job_name} as job ${job_id}"
+            done
+        done
     done
 done

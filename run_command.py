@@ -256,7 +256,14 @@ def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
         ir.stem, datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     )
     campaign.mkdir(parents=True)
-    shutil.copyfile(ir, campaign / "program.ll")
+    # Optimization can add lifetime markers even when Clang's frontend omits
+    # them. LLTFI may rewrite their alloca operands into invalid values.
+    # LLVM prints each of these void intrinsic calls on one line.
+    campaign_ir = re.sub(
+        r"^[ \t]+(?:(?:musttail|notail|tail) )?call void @llvm\.lifetime\.(?:start|end)\.[^\n]*\n",
+        "", ir.read_text(), flags=re.MULTILINE,
+    )
+    (campaign / "program.ll").write_text(campaign_ir)
     program_args = []
     link_args = ["-lm"]
     if benchmark == "lulesh":
@@ -322,7 +329,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Build a benchmark with no redundancy, DMR, or TMR and optionally run LLTFI."
     )
-    mode_group = parser.add_mutually_exclusive_group(required=True)
+    parser.set_defaults(mode="baseline")
+    mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument("--dmr", dest="mode", action="store_const", const="dmr",
                             help="build and run the DMR workflow")
     mode_group.add_argument("--tmr", dest="mode", action="store_const", const="tmr",
@@ -331,7 +339,7 @@ def main():
                             const="tmr_with_crash",
                             help="build and run TMR with a trap on no majority")
     mode_group.add_argument("--baseline", dest="mode", action="store_const", const="baseline",
-                            help="run LLTFI on the original, untransformed benchmark")
+                            help="use no redundancy pass (default)")
     benchmark_group = parser.add_mutually_exclusive_group(required=True)
     for benchmark in ("basicmath", "lulesh", "heffte", "qsort-large", "stringsearch"):
         benchmark_group.add_argument(

@@ -5,3 +5,5 @@
 /experiments/history/*
 !/experiments/history/README.md
 TODO.txt
+*.err
+*.out

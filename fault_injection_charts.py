@@ -2,58 +2,61 @@
 
 import csv
 import math
+import re
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")  # Save images without requiring a graphical display.
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 from matplotlib.ticker import MultipleLocator, PercentFormatter
-import numpy as np
 
-output_dir = Path(__file__).resolve().parent
-methods = ["Normal", "DMR", "TMR"]
-colors = {"Normal": "#DCE6ED", "DMR": "#E8C79E", "TMR": "#8BC4C6"}
-benchmark_labels = {
+ROOT = Path(__file__).resolve().parent
+METHODS = {
+    "baseline": ("Normal", "#DCE6ED", None),
+    "dmr": ("DMR", "#E8C79E", None),
+    "tmr": ("TMR", "#8BC4C6", None),
+    "tmr_with_crash": ("TMR with crash", "#8BC4C6", "///"),
+}
+OPT_LEVELS = ("O0", "O2", "O3")
+OPT_ORDERS = ("before", "after")
+BENCHMARK_LABELS = {
     "basicmath_small": "Basicmath",
     "heffte": "heFFTe",
     "lulesh": "LULESH",
     "qsort_large": "Quicksort",
     "stringsearch_small": "Stringsearch",
 }
+CAMPAIGN_NAME = re.compile(
+    r"(?P<benchmark>.+)_(?P<method>baseline|dmr|tmr|tmr_with_crash)"
+    r"_(?P<level>O[023])_(?P<order>before|after)-\d{8}T\d{6}Z"
+)
 
-# Read each campaign's benchmark and method from its directory name.
-results = {}
-with (output_dir / "results.csv").open(newline="") as csv_file:
-    for row in csv.DictReader(csv_file):
-        campaign = Path(row["Campaign"]).name.rsplit("-", 1)[0]
-        method = "Normal"
-        for suffix, name in [("_dmr", "DMR"), ("_tmr", "TMR")]:
-            if campaign.endswith(suffix):
-                campaign = campaign[:-len(suffix)]
-                method = name
-                break
-        if row["Status"] != "OK":
-            raise ValueError("Campaign is not OK: " + row["Campaign"])
-        total = int(row["Total FI runs"])
-        if total <= 0:
-            raise ValueError("Total runs must be positive: " + row["Campaign"])
-        if method in results.setdefault(campaign, {}):
-            raise ValueError("Duplicate campaign: {} {}".format(campaign, method))
-        results[campaign][method] = {
-            "masked": int(row["Benign count"]),
-            "sdc": int(row["SDC count"]),
-            "total": total,
-        }
-        if any(not 0 <= results[campaign][method][outcome] <= total
-               for outcome in ("masked", "sdc")):
-            raise ValueError("Outcome count outside total runs: " + row["Campaign"])
 
-benchmarks = list(results)
-for benchmark in benchmarks:
-    if set(results[benchmark]) != set(methods):
-        raise ValueError("Missing methods for benchmark: " + benchmark)
-if not benchmarks:
-    raise ValueError("No campaigns found in results.csv")
+def read_results(csv_path):
+    results = {}
+    with csv_path.open(newline="") as csv_file:
+        for row in csv.DictReader(csv_file):
+            campaign = row["Campaign"]
+            match = CAMPAIGN_NAME.fullmatch(Path(campaign).name)
+            if match is None:
+                raise ValueError("Unrecognized campaign name: " + campaign)
+            benchmark, method, level, order = match.groups()
+            key = order, benchmark, level, method
+            if key in results:
+                raise ValueError("Duplicate campaign configuration: " + campaign)
+            status = row["Status"]
+            incomplete = status.startswith("Incomplete (")
+            if status != "OK" and not incomplete:
+                raise ValueError("Campaign has unusable results: " + campaign + " (" + status + ")")
+            total = int(row["Total FI runs"])
+            counts = {"masked": int(row["Benign count"]), "sdc": int(row["SDC count"])}
+            if total <= 0 or any(not 0 <= count <= total for count in counts.values()):
+                raise ValueError("Invalid trial counts: " + campaign)
+            results[key] = counts, total, incomplete
+    if not results:
+        raise ValueError("No campaigns found in " + str(csv_path))
+    return results
 
 
 def wilson_interval(count, total):
@@ -68,61 +71,88 @@ def wilson_interval(count, total):
     return lower, upper
 
 
-def save_chart(outcome, title, ylabel, filename):
-    # Place the three bars side by side for each benchmark.
-    x = np.arange(len(benchmarks))
-    width = 0.25
-    fig, ax = plt.subplots(figsize=(12, 6.5))
-    highest_bound = 0
-    for offset, method in enumerate(methods):
-        percentages = []
-        lower_errors = []
-        upper_errors = []
-        for benchmark in benchmarks:
-            data = results[benchmark][method]
-            percentage = data[outcome] / data["total"] * 100
-            lower, upper = wilson_interval(data[outcome], data["total"])
-            highest_bound = max(highest_bound, upper)
-            percentages.append(percentage)
-            lower_errors.append(max(0, percentage - lower))
-            upper_errors.append(max(0, upper - percentage))
-        positions = x + (offset - 1) * width
-        ax.bar(positions, percentages, width,
-               label=method, color=colors[method], edgecolor="black", linewidth=0.9,
-               yerr=[lower_errors, upper_errors], capsize=3,
-               error_kw={"elinewidth": 1, "capthick": 1, "ecolor": "black"})
-        for position, percentage, error in zip(positions, percentages, upper_errors):
-            ax.annotate("{:.1f}".format(percentage), (position, percentage + error),
-                        xytext=(0, 4), textcoords="offset points",
-                        ha="center", va="bottom", fontsize=8, color="black")
+def save_chart(results, benchmarks, order, outcome, title, ylabel, ylim, path):
+    columns = min(3, len(benchmarks))
+    rows = math.ceil(len(benchmarks) / columns)
+    fig, axes = plt.subplots(
+        rows, columns, figsize=(6 * columns, 3.65 * rows + 1.1),
+        sharey=True, squeeze=False,
+    )
+    width = 0.19
+    has_incomplete = False
+    has_missing = False
 
-    ax.set_title(title, fontsize=15, fontweight="bold", pad=48)
-    ax.set_ylabel(ylabel, fontsize=12, labelpad=10)
-    ax.set_xlabel("Benchmark", fontsize=12, labelpad=10)
-    ax.set_xticks(x)
-    ax.set_xticklabels([benchmark_labels.get(name, name.replace("_", " "))
-                        for name in benchmarks])
-    # Give SDC a tighter scale, while keeping every confidence interval visible.
-    ax.set_ylim(0, max(55, highest_bound * 1.15) if outcome == "sdc" else 110)
-    ax.yaxis.set_major_locator(MultipleLocator(10 if outcome == "sdc" else 20))
-    ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
-    ax.tick_params(axis="both", labelsize=10, colors="black")
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color="#dddddd", linewidth=0.8)
-    for spine in ax.spines.values():
-        spine.set_color("black")
-        spine.set_linewidth(1)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3,
-              frameon=False, fontsize=10)
-    fig.text(0.5, 0.01, "Error bars: 95% Wilson confidence intervals",
-             ha="center", fontsize=9, color="#444444")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(str(output_dir / filename), dpi=150)
+    for ax, benchmark in zip(axes.flat, benchmarks):
+        for level_index, level in enumerate(OPT_LEVELS):
+            for method_index, (method, (_, color, hatch)) in enumerate(METHODS.items()):
+                x = level_index + (method_index - (len(METHODS) - 1) / 2) * width
+                data = results.get((order, benchmark, level, method))
+                if data is None:
+                    has_missing = True
+                    ax.annotate("N/A", (x, 0), xytext=(0, 4), textcoords="offset points",
+                                ha="center", va="bottom", fontsize=8, color="#555555")
+                    continue
+                counts, total, incomplete = data
+                count = counts[outcome]
+                percentage = count / total * 100
+                lower, upper = wilson_interval(count, total)
+                ax.bar(x, percentage, width, color=color, hatch=hatch,
+                       edgecolor="black", linewidth=0.9,
+                       yerr=[[max(0, percentage - lower)], [max(0, upper - percentage)]],
+                       capsize=3, error_kw={"elinewidth": 1, "capthick": 1, "ecolor": "black"})
+                has_incomplete |= incomplete
+                label = f"{percentage:.1f}" + ("*" if incomplete else "")
+                ax.annotate(label, (x, upper), xytext=(0, 4), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=8, color="black")
+
+        ax.set_title(BENCHMARK_LABELS.get(benchmark, benchmark.replace("_", " ")),
+                     fontsize=12, fontweight="bold")
+        ax.set_xticks(range(len(OPT_LEVELS)))
+        ax.set_xticklabels(OPT_LEVELS)
+        ax.set_xlim(-0.5, len(OPT_LEVELS) - 0.5)
+        ax.set_ylim(0, ylim)
+        ax.yaxis.set_major_locator(MultipleLocator(10 if outcome == "sdc" else 20))
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
+        ax.tick_params(axis="both", labelsize=10, colors="black")
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#dddddd", linewidth=0.8)
+
+    for ax in list(axes.flat)[len(benchmarks):]:
+        ax.set_visible(False)
+
+    fig.suptitle(f"{title} · Optimization {order} redundancy",
+                 fontsize=16, fontweight="bold", y=0.98)
+    fig.text(0.012, 0.48, ylabel, rotation="vertical", ha="center", va="center", fontsize=12)
+    handles = [Patch(facecolor=color, edgecolor="black", hatch=hatch, label=label)
+               for label, color, hatch in METHODS.values()]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.94),
+               ncol=len(METHODS), frameon=False, fontsize=10)
+    notes = ["Error bars: 95% Wilson confidence intervals"]
+    if has_incomplete:
+        notes.append("* Incomplete campaign (observed trials)")
+    if has_missing:
+        notes.append("N/A: No campaign in CSV")
+    fig.text(0.5, 0.022, "   ·   ".join(notes), ha="center", fontsize=9, color="#444444")
+    fig.tight_layout(rect=(0.025, 0.06, 1, 0.87), h_pad=1.7)
+    fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
-# Benign outcomes are counted as masked faults.
-save_chart("masked", "Masked faults by benchmark", "Masked faults (%)",
-           "masked_faults.png")
-save_chart("sdc", "Silent data corruption by benchmark", "Observed SDC rate (%)",
-           "sdc_probability.png")
+def main():
+    results = read_results(ROOT / "results.csv")
+    benchmarks = sorted({benchmark for _, benchmark, _, _ in results})
+    output_dir = ROOT / "charts"
+    output_dir.mkdir(exist_ok=True)
+
+    # Use the same scale for before and after for each outcome.
+    sdc_upper = max(wilson_interval(counts["sdc"], total)[1]
+                    for counts, total, _ in results.values())
+    for order in OPT_ORDERS:
+        save_chart(results, benchmarks, order, "masked", "Masked faults", "Masked faults (%)",
+                   110, output_dir / f"masked_faults_{order}.png")
+        save_chart(results, benchmarks, order, "sdc", "Silent data corruption", "Observed SDC rate (%)",
+                   max(55, sdc_upper * 1.15), output_dir / f"sdc_probability_{order}.png")
+
+
+if __name__ == "__main__":
+    main()

@@ -6,6 +6,7 @@ import csv
 import os
 import re
 import sys
+from pathlib import Path
 from typing import Dict, List, Optional, Pattern, Tuple, Union
 
 Trial = Tuple[int, int]
@@ -14,6 +15,7 @@ CsvValue = Union[str, int]
 
 TRIAL: Pattern[str] = re.compile(r"^(?:std_outputfile|errorfile)-run-(\d+)-(\d+)$")
 TIMING_LINE: Pattern[bytes] = re.compile(rb"^\s*(Time per run|Performance):")
+IGNORED_CAMPAIGN_DIRECTORIES = {"exp-1", "SOFT TRASH"}
 
 
 def trial_files(directory: str, prefix: str) -> Dict[Trial, str]:
@@ -59,7 +61,7 @@ def characterize(llfi: str) -> Counts:
     hang_count = 0
     unknown_count = 0
 
-    print("Comparing {} observed trials...".format(len(trials)), file=sys.stderr)
+    print("Comparing {} observed trials...".format(len(trials)), flush=True)
     golden_output = output_without_timing(file_gld_out)
 
     for trial in trials:
@@ -118,15 +120,17 @@ def main() -> int:
         parser.error("not a directory: " + root)
 
     campaigns: List[str] = []
-    if os.path.basename(root) == "llfi":
-        campaigns.append(root)
-    for path, dirs, files in os.walk(root):
-        if "llfi" in dirs:
-            campaigns.append(os.path.join(path, "llfi"))
+    if IGNORED_CAMPAIGN_DIRECTORIES.isdisjoint(Path(root).parts):
+        if os.path.basename(root) == "llfi":
+            campaigns.append(root)
+        for path, dirs, _ in os.walk(root):
+            dirs[:] = [name for name in dirs if name not in IGNORED_CAMPAIGN_DIRECTORIES]
+            if "llfi" in dirs:
+                campaigns.append(os.path.join(path, "llfi"))
 
     campaigns = sorted(set(campaigns))
     if not campaigns:
-        print("No LLTFI campaign directories found under " + root, file=sys.stderr)
+        print("No LLTFI campaign directories found under " + root, flush=True)
         return 1
 
     rows: List[List[CsvValue]] = [[
@@ -136,12 +140,12 @@ def main() -> int:
     failed = False
     for llfi in campaigns:
         campaign = os.path.dirname(llfi)
-        print("Analyzing campaign " + campaign + "...", file=sys.stderr)
+        print("Analyzing campaign " + campaign + "...", flush=True)
         try:
             counts = characterize(llfi)
         except (OSError, ValueError) as error:
             rows.append([campaign, "", "", "", "", "", "", str(error)])
-            print("Cannot analyze: " + str(error), file=sys.stderr)
+            print("Cannot analyze: " + str(error), flush=True)
             failed = True
         else:
             if counts[4]:
@@ -163,9 +167,9 @@ def main() -> int:
         with open(output_path, "w") as result_file:
             csv.writer(result_file).writerows(rows)
     except OSError as error:
-        print("Cannot write CSV report: " + str(error), file=sys.stderr)
+        print("Cannot write CSV report: " + str(error), flush=True)
         return 1
-    print("CSV results saved to " + output_path, file=sys.stderr)
+    print("CSV results saved to " + output_path, flush=True)
 
     return int(failed)
 

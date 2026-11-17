@@ -83,11 +83,12 @@ with `--opt-level {O0,O2,O3}` and `--opt-order {before,after}`. `before` compile
 with that Clang optimization level, then applies DMR or TMR. `after` emits O0
 IR with `optnone` disabled, applies DMR or TMR, then runs LLVM's matching
 `default<O2>` or `default<O3>` pipeline. O0 adds no optimization pipeline.
-For O2/O3 before the redundancy pass, the runner suppresses LLVM lifetime
-markers in Clang output because LLTFI's instrumentation pass cannot verify
-those markers after injecting faults; they do not change program behavior.
-Each invocation selects one redundancy mode; repeat the command for each mode,
-level, and order you want to compare. For example:
+For O2/O3 before the redundancy pass, the runner suppresses frontend-generated
+LLVM lifetime markers. The runner also removes any remaining lifetime marker
+calls from the campaign's `program.ll` because LLTFI can rewrite their operands
+into invalid IR. The build's transformed IR retains the optimization output.
+Each invocation uses one mode. Repeat the command for each mode, level, and
+order you want to compare. For example:
 
 ```bash
 # Optimize the source first, then add redundancy and run FI.
@@ -106,14 +107,17 @@ checks, so compare the transformed IR and FI outcomes for each ordering. The
 generated IR filename records the mode, optimization level, and order, for
 example `build/basicmath_small_dmr_O2_after.ll`.
 
-For the untransformed baseline, use `--baseline` in place of `--dmr` or
-`--tmr`. `run_campaign_matrix.sh` submits 15 separate Slurm jobs on the
-`contrib` partition: all five benchmarks in baseline, DMR, and TMR modes,
-with 1000 trials per campaign. It chains the jobs so they do not write to the
-shared build directory at the same time. Campaigns go under
-`/scratch/rmengle/fast-compiler-level-recovery-experiments`. Load or export
-the matching LLVM and LLTFI environment, then run `./run_campaign_matrix.sh`
-from the repository root.
+Omit the redundancy flag or use `--baseline` to run without a redundancy pass.
+Baseline `before` uses Clang at the requested level. Baseline `after` starts
+with O0 IR and applies the requested LLVM optimization pipeline.
+
+`run_campaign_matrix.sh` submits 120 Slurm jobs on the `contrib` partition,
+covering all five benchmarks, baseline, DMR, TMR, and TMR with crash, at O0, O2,
+and O3 in both optimization orders. Each job runs 1000 LLTFI trials and can
+start as soon as Slurm allocates resources for it. Campaigns go under
+`/scratch/rmengle/fast-compiler-level-recovery-experiments` by default. Set
+`EXPERIMENTS_DIR` to use another directory. Export the matching LLVM and LLTFI
+environment, then run `./run_campaign_matrix.sh` from the repository root.
 
 Select exactly one benchmark. Use `--stringsearch` for the small Stringsearch
 workload or `--qsort-large` for Qsort with `input_large.dat`. For example:
@@ -182,7 +186,7 @@ LLTFI campaigns are retained under
 outputs. Fault indices in `llfi/llfi_stat_output/` map to `!llfi_index`
 entries in `llfi/program-llfi_index.ll`.
 
-To characterize all LLTFI campaigns under `experiments/`, run:
+To characterize LLTFI campaigns, run:
 
 ```bash
 python3 characterize_results.py
@@ -194,7 +198,8 @@ benign, hang, unknown, total FI run counts, and status; it flags campaigns
 with unknown outcomes, no trials, or fewer trials than requested. By default it saves
 `results.csv` in the searched directory. By default it searches
 `/scratch/rmengle/fast-compiler-level-recovery-experiments`. The optional path
-can select a campaign or another directory to search. Each
+can select a campaign or another directory to search. The search skips
+directories named `exp-1` or `SOFT TRASH` and their contents. Each
 campaign is compared with its own golden standard output. As in the advisor's
 script, records containing `hang` or `crash` take precedence; otherwise matching
 output is benign and different output is classified as SDC. Missing output or
@@ -207,3 +212,33 @@ stdout remains saved in the LLTFI campaign. LULESH does not print its computed
 wall-clock time in its final output.
 The command returns a nonzero status if a campaign lacks its golden output,
 has no observed trials, or contains unknown outcomes.
+
+Plot the repository's campaign matrix `results.csv` with Matplotlib:
+
+```bash
+python3 fault_injection_charts.py
+```
+
+The script writes masked-fault and silent-data-corruption charts to `charts/`,
+with separate before and after figures. Each benchmark shows O0, O2, and O3
+groups with 95% Wilson confidence intervals. Asterisks identify incomplete
+campaigns plotted using their observed trial counts. Missing campaigns are
+labeled N/A.
+
+To run TMR SDC-site analysis on Slurm and write the table to
+`charts/tmr_sdc_sites.png`:
+
+```bash
+sbatch check_tmr_sdc_sites.sh
+```
+
+The wrapper uses `EXPERIMENTS_DIR` or the default scratch experiment
+directory. Pass a directory as the first argument to override it. On compute
+nodes where Python lacks Matplotlib, `TMR_SDC_PYTHONPATH` can point to a
+shared directory with the Python packages.
+
+The analysis includes regular TMR with optimization before redundancy and TMR
+with crash with optimization before or after redundancy. The table shows
+injection-site counts for each campaign, labeled by benchmark, method,
+optimization level, and order. Progress goes to `%x-%j.out` and errors go to
+`%x-%j.err`.
