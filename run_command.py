@@ -105,19 +105,27 @@ def build_pass(repo_root, llvm, mode):
     run(["cmake", "--build", str(build), "--target", target])
 
 
-def transform_benchmark(repo_root, llvm, mode, benchmark):
+def transform_benchmark(repo_root, llvm, mode, benchmark, opt_level, opt_order):
     build = build_directory(repo_root)
     build.mkdir(parents=True, exist_ok=True)
     source_dir = repo_root / "Benchmarks" / benchmark
+    compile_level = opt_level if opt_order == "before" else "O0"
+    compile_flags = ["-" + compile_level]
+    if compile_level == "O0":
+        compile_flags += ["-Xclang", "-disable-O0-optnone"]
+    elif opt_order == "before":
+        # LLTFI's instrumentation pass rewrites pointer operands in lifetime
+        # intrinsics and then fails LLVM verification. These markers do not
+        # affect program behavior, so omit them from optimized pre-pass IR.
+        compile_flags += ["-Xclang", "-disable-lifetime-markers"]
+
     if benchmark in ("lulesh", "heffte"):
         original_ir = build / (benchmark + ".ll")
-        output_ir = build / "{}_{}.ll".format(benchmark, mode)
         cxx = llvm["bindir"] / "clang++"
         linker = llvm["bindir"] / "llvm-link"
         if not cxx.is_file() or not linker.is_file():
             raise RuntimeError("LLVM installation needs clang++ and llvm-link")
-        flags = ["-std=c++11", "-O0", "-Xclang", "-disable-O0-optnone",
-                 "-fno-discard-value-names", "-I", str(source_dir)]
+        flags = ["-std=c++11", "-fno-discard-value-names", "-I", str(source_dir)]
         if benchmark == "lulesh":
             flags += ["-DUSE_MPI=0"]
             files = [source_dir / (name + ".cc") for name in
@@ -130,6 +138,8 @@ def transform_benchmark(repo_root, llvm, mode, benchmark):
                      ("heffte_c", "heffte_compute_transform", "heffte_magma_helpers",
                       "heffte_plan_logic", "heffte_reshape3d")]
             files.append(source_dir / "benchmarks/speed3d_c2c.cpp")
+        # Put the requested level after wrapper flags so it takes precedence.
+        flags += compile_flags
         objects_dir = build / (benchmark + "-bitcode")
         objects_dir.mkdir(parents=True, exist_ok=True)
         objects = []
@@ -140,6 +150,7 @@ def transform_benchmark(repo_root, llvm, mode, benchmark):
         run([str(linker), "-S", *objects, "-o", str(original_ir)])
         source = None
         source_args = None
+    
     elif benchmark == "basicmath":
         source = "\n".join(
             '#include "{}"'.format(source_dir / name)
@@ -147,6 +158,7 @@ def transform_benchmark(repo_root, llvm, mode, benchmark):
         ) + "\n"
         stem = "basicmath_small"
         source_args = ["-include", "stdio.h", "-x", "c", "-"]
+    
     else:
         stem, filename = {
             "stringsearch": ("stringsearch_small", "pbmsrch_small.c"),
@@ -156,28 +168,42 @@ def transform_benchmark(repo_root, llvm, mode, benchmark):
         source_args = ["-std=gnu89", str(source_dir / filename)]
     if source_args is not None:
         original_ir = build / (stem + ".ll")
-        output_ir = build / "{}_{}.ll".format(stem, mode)
+    output_ir = build / "{}_{}_{}_{}.ll".format(
+        stem if source_args is not None else benchmark, mode, opt_level, opt_order
+    )
     env = build_environment(repo_root, llvm)
 
     if source_args is not None:
         run([
-            llvm["clang"], "-O0", "-Xclang", "-disable-O0-optnone",
+            llvm["clang"], *compile_flags,
             "-fno-discard-value-names", "-Wno-absolute-value", "-S", "-emit-llvm",
             "-I", str(source_dir), *source_args,
             "-o", str(original_ir),
         ], input=source, universal_newlines=True, env=env)
-    if mode == "baseline":
-        return original_ir
-    plugin_name, pass_name = {
-        "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
-        "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
-        "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
-    }[mode]
-    run([
-        llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
-        "-passes=function({})".format(pass_name), "-S", str(original_ir),
-        "-o", str(output_ir),
-    ], env=env)
+
+    transformed_ir = original_ir
+    if mode != "baseline":
+        plugin_name, pass_name = {
+            "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
+            "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
+            "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
+        }[mode]
+        transformed_ir = build / "{}_{}_pass.ll".format(
+            stem if source_args is not None else benchmark, mode
+        )
+        run([
+            llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
+            "-passes=function({})".format(pass_name), "-S", str(original_ir),
+            "-o", str(transformed_ir),
+        ], env=env)
+
+    if opt_order == "after" and opt_level != "O0":
+        run([
+            llvm["opt"], "-passes=default<{}>".format(opt_level), "-S",
+            str(transformed_ir), "-o", str(output_ir),
+        ], env=env)
+    else:
+        shutil.copyfile(transformed_ir, output_ir)
     return output_ir
 
 
@@ -261,7 +287,7 @@ def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
   instSelMethod:
     - insttype:
         include: [all]
-        exclude: [ret]
+        exclude: [ret, phi, call]
   regSelMethod: regloc
   regloc: dstreg
   tracingPropagation: False
@@ -314,7 +340,15 @@ def main():
         )
     parser.add_argument(
         "--inject-faults", type=int, metavar="RUNS",
-        help="optionally run this many LLTFI trials after the selected pass",
+        help="optionally run this many LLTFI trials after the selected transformation pipeline",
+    )
+    parser.add_argument(
+        "--opt-level", choices=("O0", "O2", "O3"), default="O0",
+        help="optimization level to apply (default: O0)",
+    )
+    parser.add_argument(
+        "--opt-order", choices=("before", "after"), default="before",
+        help="apply the optimization level before or after the redundancy pass (default: before)",
     )
     args = parser.parse_args()
     if args.inject_faults is not None and args.inject_faults < 1:
@@ -324,7 +358,9 @@ def main():
     llvm = check_llvm()
     if args.mode != "baseline":
         build_pass(repo_root, llvm, args.mode)
-    ir = transform_benchmark(repo_root, llvm, args.mode, args.benchmark)
+    ir = transform_benchmark(
+        repo_root, llvm, args.mode, args.benchmark, args.opt_level, args.opt_order
+    )
     if args.inject_faults is not None:
         lltfi = check_lltfi()
         check_lltfi_llvm(lltfi, llvm)

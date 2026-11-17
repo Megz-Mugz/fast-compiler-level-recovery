@@ -71,12 +71,40 @@ python3 run_command.py --dmr --basicmath
 python3 run_command.py --tmr --basicmath
 ```
 
-Add `--inject-flags RUNS` to run that many LLTFI fault-injection trials after
+Add `--inject-faults RUNS` to run that many LLTFI fault-injection trials after
 transforming the program. For example:
 
 ```bash
-python3 run_command.py --dmr --basicmath --inject-flags 10
+python3 run_command.py --dmr --basicmath --inject-faults 10
 ```
+
+Choose an optimization level and its order relative to the redundancy pass
+with `--opt-level {O0,O2,O3}` and `--opt-order {before,after}`. `before` compiles
+with that Clang optimization level, then applies DMR or TMR. `after` emits O0
+IR with `optnone` disabled, applies DMR or TMR, then runs LLVM's matching
+`default<O2>` or `default<O3>` pipeline. O0 adds no optimization pipeline.
+For O2/O3 before the redundancy pass, the runner suppresses LLVM lifetime
+markers in Clang output because LLTFI's instrumentation pass cannot verify
+those markers after injecting faults; they do not change program behavior.
+Each invocation selects one redundancy mode; repeat the command for each mode,
+level, and order you want to compare. For example:
+
+```bash
+# Optimize the source first, then add redundancy and run FI.
+python3 run_command.py --dmr --basicmath --opt-level O2 --opt-order before --inject-faults 10
+python3 run_command.py --tmr --basicmath --opt-level O3 --opt-order before --inject-faults 10
+python3 run_command.py --tmr-with-crash --basicmath --opt-level O2 --opt-order before --inject-faults 10
+
+# Add redundancy first, optimize the resulting IR, then run FI.
+python3 run_command.py --dmr --basicmath --opt-level O2 --opt-order after --inject-faults 10
+python3 run_command.py --tmr --basicmath --opt-level O3 --opt-order after --inject-faults 10
+python3 run_command.py --tmr-with-crash --basicmath --opt-level O2 --opt-order after --inject-faults 10
+```
+
+Post-pass optimization can simplify or remove redundant instructions and
+checks, so compare the transformed IR and FI outcomes for each ordering. The
+generated IR filename records the mode, optimization level, and order, for
+example `build/basicmath_small_dmr_O2_after.ll`.
 
 For the untransformed baseline, use `--baseline` in place of `--dmr` or
 `--tmr`. `run_campaign_matrix.sh` submits 15 separate Slurm jobs on the
@@ -92,13 +120,13 @@ workload or `--qsort-large` for Qsort with `input_large.dat`. For example:
 
 ```bash
 python3 run_command.py --dmr --stringsearch
-python3 run_command.py --dmr --qsort-large --inject-flags 10
+python3 run_command.py --dmr --qsort-large --inject-faults 10
 ```
 
 The runner copies Qsort's input into each campaign and passes it to both
 profiling and fault injection. Original and transformed IR are named
-`stringsearch_small[_{dmr,tmr}].ll` and `qsort_large[_{dmr,tmr}].ll` in
-`build/`.
+`stringsearch_small_*.ll` and `qsort_large_*.ll` in `build/`; the suffix
+records the selected mode, optimization level, and order.
 
 The runner also builds serial LULESH and the single-rank, stock CPU backend of
 heFFTe. Their default workloads use a 5 × 5 × 5 LULESH mesh for five iterations
@@ -107,12 +135,11 @@ and an 8 × 8 × 8 double-precision FFT for one run:
 ```bash
 python3 run_command.py --dmr --lulesh
 python3 run_command.py --tmr --heffte
-python3 run_command.py --dmr --heffte --inject-flags 1
+python3 run_command.py --dmr --heffte --inject-faults 1
 ```
 
-The original and transformed modules are `build/lulesh.ll`,
-`build/lulesh_dmr.ll`, `build/lulesh_tmr.ll`, and corresponding
-`build/heffte*.ll` files. heFFTe requires Open MPI's `mpicxx --showme` options
+The generated modules are named with the benchmark, mode, optimization level,
+and order in `build/`. heFFTe requires Open MPI's `mpicxx --showme` options
 and an environment in which MPI can initialize local communication. LLTFI
 invokes it directly as one MPI rank; distributed injection is not configured.
 Campaign runtime arguments are saved in `program-arguments.txt`.
@@ -143,7 +170,7 @@ deliberately corrupted replicas and the no-majority fallback.
 The separate `TMRForceCrash` plugin traps when its comparisons indicate that
 no pair agrees. Run `python3 run_command.py --tmr-with-crash --basicmath` to
 build it and transform Basicmath; the output is
-`build/basicmath_small_tmr_with_crash.ll`. Add `--inject-flags N` to run an
+`build/basicmath_small_tmr_with_crash_O0_before.ll`. Add `--inject-faults N` to run an
 LLTFI campaign with N trials. The runner's `--tmr` still selects the original
 TMR plugin. Run `python3 tests/test_tmr_force_crash.py` to check majority voting,
 the trap, and a PHI incoming value.
