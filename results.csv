@@ -1,0 +1,16 @@
+Campaign,SDC count,Crash count,Benign count,Hang count,Unknown count,Total FI runs,Status
+/scratch/rmengle/fast-compiler-level-recovery-experiments/basicmath_small-20261109T172719Z,438,118,444,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/basicmath_small_dmr-20261109T175618Z,4,904,92,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/basicmath_small_tmr-20261109T175307Z,24,55,921,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/heffte-20261109T211618Z,294,523,183,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/heffte_dmr-20261109T211630Z,34,886,80,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/heffte_tmr-20261109T211628Z,35,148,816,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/lulesh-20261109T172946Z,13,673,314,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/lulesh_dmr-20261109T180125Z,0,915,85,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/lulesh_tmr-20261109T175619Z,2,258,740,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/qsort_large-20261109T174111Z,227,352,420,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/qsort_large_dmr-20261109T174211Z,27,769,204,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/qsort_large_tmr-20261109T174141Z,36,138,826,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small-20261109T175408Z,20,240,740,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small_dmr-20261109T174827Z,0,965,35,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small_tmr-20261109T174928Z,2,25,973,0,0,1000,OK

@@ -100,6 +100,7 @@ def build_pass(repo_root, llvm, mode):
     target = {
         "dmr": "DualModularRedundancy",
         "tmr": "TripleModularRedundancy",
+        "tmr_with_crash": "TMRForceCrash",
     }[mode]
     run(["cmake", "--build", str(build), "--target", target])
 
@@ -170,6 +171,7 @@ def transform_benchmark(repo_root, llvm, mode, benchmark):
     plugin_name, pass_name = {
         "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
         "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
+        "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
     }[mode]
     run([
         llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
@@ -299,6 +301,9 @@ def main():
                             help="build and run the DMR workflow")
     mode_group.add_argument("--tmr", dest="mode", action="store_const", const="tmr",
                             help="build and run the TMR workflow")
+    mode_group.add_argument("--tmr-with-crash", dest="mode", action="store_const",
+                            const="tmr_with_crash",
+                            help="build and run TMR with a trap on no majority")
     mode_group.add_argument("--baseline", dest="mode", action="store_const", const="baseline",
                             help="run LLTFI on the original, untransformed benchmark")
     benchmark_group = parser.add_mutually_exclusive_group(required=True)
@@ -308,11 +313,11 @@ def main():
             help="select {}".format(benchmark),
         )
     parser.add_argument(
-        "--inject-flags", type=int, metavar="RUNS",
+        "--inject-faults", type=int, metavar="RUNS",
         help="optionally run this many LLTFI trials after the selected pass",
     )
     args = parser.parse_args()
-    if args.inject_flags is not None and args.inject_flags < 1:
+    if args.inject_faults is not None and args.inject_faults < 1:
         parser.error("RUNS must be at least 1")
 
     repo_root = Path(__file__).resolve().parent
@@ -320,10 +325,10 @@ def main():
     if args.mode != "baseline":
         build_pass(repo_root, llvm, args.mode)
     ir = transform_benchmark(repo_root, llvm, args.mode, args.benchmark)
-    if args.inject_flags is not None:
+    if args.inject_faults is not None:
         lltfi = check_lltfi()
         check_lltfi_llvm(lltfi, llvm)
-        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_flags, args.benchmark)
+        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_faults, args.benchmark)
     else:
         label = "untransformed" if args.mode == "baseline" else args.mode.upper()
         print("{} IR saved to {} (LLTFI skipped)".format(label, ir))

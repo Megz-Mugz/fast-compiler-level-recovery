@@ -140,6 +140,14 @@ not a guarantee of fault recovery.
 After building TMR, run `python3 tests/test_tmr.py` to check voting with
 deliberately corrupted replicas and the no-majority fallback.
 
+The separate `TMRForceCrash` plugin traps when its comparisons indicate that
+no pair agrees. Run `python3 run_command.py --tmr-with-crash --basicmath` to
+build it and transform Basicmath; the output is
+`build/basicmath_small_tmr_with_crash.ll`. Add `--inject-flags N` to run an
+LLTFI campaign with N trials. The runner's `--tmr` still selects the original
+TMR plugin. Run `python3 tests/test_tmr_force_crash.py` to check majority voting,
+the trap, and a PHI incoming value.
+
 Generated IR is written under `build/`. Slurm jobs use separate
 `build/job-<SLURM_JOB_ID>/` directories so campaigns can run concurrently.
 LLTFI campaigns are retained under

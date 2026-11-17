@@ -28,5 +28,10 @@ add_llvm_pass_plugin(TripleModularRedundancy
     passes/TripleModularRedundancy.cpp
 )
 
+add_llvm_pass_plugin(TMRForceCrash
+    passes/TMRForceCrash.cpp
+)
+
 target_compile_features(DualModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TripleModularRedundancy PRIVATE cxx_std_17)
+target_compile_features(TMRForceCrash PRIVATE cxx_std_17)
