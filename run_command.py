@@ -266,8 +266,12 @@ def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
     (campaign / "program.ll").write_text(campaign_ir)
     program_args = []
     link_args = ["-lm"]
+    
+    # for lulesh
     if benchmark == "lulesh":
         program_args = ["-s", "5", "-i", "5"]
+        
+    # for heffte
     elif benchmark == "heffte":
         program_args = ["stock", "double", "8", "8", "8", "-n1"]
         link_options = mpi_options("link")
@@ -275,6 +279,8 @@ def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
         for directory in mpi_libs:
             link_args.extend(["-L", directory])
         link_args += [option for option in link_options if option.startswith("-l")]
+    
+    # for qsort large
     if benchmark == "qsort-large":
         input_file = repo_root / "Benchmarks/qsort-large/input_large.dat"
         campaign_input = campaign / input_file.name
