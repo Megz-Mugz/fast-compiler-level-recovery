@@ -9,8 +9,10 @@
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/InstrTypes.h" // Defines CmpInst, ICmpInst, FCmpInst
-#include "llvm/Support/FormatVariadic.h"
+#include "llvm/Support/FormatVariadic.h" 
 #include "llvm/Support/raw_ostream.h"
+#include "PropagationMetaData.h"
+#include "llvm/ADT/STLExtras.h"
 
 
 #include <array>  // Fixed-size storage for the two replicas.
@@ -38,7 +40,7 @@ public:
 
     // Collect the original instructions before inserting any replicas or votes.
     for (BasicBlock &BB : F) {
-      errs() << "------ Now processing: " << BB.getName() << " ------\n";
+      errs() << "\n\n------ Now processing: " << BB.getName() << " ------\n";
       // Prune chains here,   
       bool SuccessorHasControlFlow = DetermineIfSuccessorBlockHasControlFlow(&BB);
 
@@ -48,14 +50,10 @@ public:
       for (Instruction &I : BB) {
         if (!SuccessorHasControlFlow)
             // TODO also perform TRIDENT style error prop tuples here
+            FillInstructionMetaData(&I);
             Originals.push_back(&I);
       }
     }
-
-    // Annotate originals with error propagation
-    // for (Instruction *I : Originals) {
-    //   errs() << I->getName() << "\n";
-    // }
 
     // First create both replicas for each eligible original instruction.
     for (Instruction *Original : Originals) {
@@ -127,10 +125,14 @@ public:
   }
 
 private:
+  
   // Map each original instruction to its first and second replica.
   DenseMap<Instruction *, std::array<Instruction *, 2>> Copies;
+  
   // Snapshot of the original instructions, excluding newly generated IR.
   SmallVector<Instruction *, 128> Originals;
+
+  DenseMap<const Instruction *, PropagationMetaData> InstructionMetaData;
 
   // Decide which instructions this implementation is willing to clone.
   bool CanReplicate(Instruction &I) {
@@ -217,6 +219,16 @@ private:
     return false;
   }
 
+  void FillInstructionMetaData(Instruction* CurrentInstruction){
+    errs() << "Checking if " << *CurrentInstruction << " uses a prev instruction: " << "\n";
+    
+    Instruction *PreviousInstruction = CurrentInstruction->getPrevNode();
+
+    if (PreviousInstruction && 
+      is_contained(PreviousInstruction->users(), CurrentInstruction)) {
+          errs() << PreviousInstruction->getName() << "\n";
+    }
+  }
 
 };
 

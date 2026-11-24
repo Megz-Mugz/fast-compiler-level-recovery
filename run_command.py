@@ -243,20 +243,20 @@ def run_lltfi(repo_root, bindir, lltfi, ir, runs, benchmark):
         " ".join(shlex.quote(arg) for arg in program_args) + "\n")
     (campaign / "input.yaml").write_text(
         """compileOption:
-  instSelMethod:
-    - insttype:
-        include: [all]
-        exclude: [ret, phi, call, alloca]
-  regSelMethod: regloc
-  regloc: dstreg
-  tracingPropagation: False
-runOption:
-  - run:
-      numOfRuns: {runs}
-      fi_type: bitflip
-      fi_random_seed: 3417
-""".format(runs=runs)
-    )
+        instSelMethod:
+            - insttype:
+                include: [all]
+                exclude: [ret, phi, call, alloca]
+        regSelMethod: regloc
+        regloc: dstreg
+        tracingPropagation: False
+        runOption:
+        - run:
+            numOfRuns: {runs}
+            fi_type: bitflip
+            fi_random_seed: 3417
+        """.format(runs=runs)
+            )
 
     env = build_environment(repo_root, bindir, lltfi)
     if benchmark == "heffte":
