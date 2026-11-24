@@ -32,6 +32,11 @@ add_llvm_pass_plugin(TMRForceCrash
     passes/TMRForceCrash.cpp
 )
 
+add_llvm_pass_plugin(SelectiveTMR
+    passes/SelectiveTMR.cpp
+)
+
+target_compile_features(SelectiveTMR PRIVATE cxx_std_17)
 target_compile_features(DualModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TripleModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TMRForceCrash PRIVATE cxx_std_17)

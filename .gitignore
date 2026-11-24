@@ -7,3 +7,6 @@
 TODO.txt
 *.err
 *.out
+.agents/
+.aws/
+.codex/

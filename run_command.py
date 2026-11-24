@@ -11,6 +11,14 @@ import sys
 from pathlib import Path
 
 
+PASS_PLUGINS = {
+    "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
+    "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
+    "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
+    "selective_tmr": ("SelectiveTMR", "selective-tmr"),
+}
+
+
 def run(command, **kwargs):
     return subprocess.run(command, check=True, **kwargs)
 
@@ -25,41 +33,17 @@ def build_directory(repo_root):
     return repo_root / "build" / ("job-" + job_id) if job_id else repo_root / "build"
 
 
-def check_llvm():
-    config = os.environ.get("LLVM_CONFIG")
-    if not config:
-        raise RuntimeError("LLVM_CONFIG is required; set it to LLVM 20+'s llvm-config")
-
-    config = str(Path(config).expanduser().resolve())
-    if not os.path.isfile(config) or not os.access(config, os.X_OK):
-        raise RuntimeError("LLVM_CONFIG must point to an executable llvm-config: {}".format(config))
-    version = output([config, "--version"])
-    try:
-        major = int(version.split(".", 1)[0])
-    except ValueError as error:
-        raise RuntimeError("Could not determine LLVM version: {}".format(version)) from error
-    if major < 20:
-        raise RuntimeError("LLVM 20 or newer is required; found {}".format(version))
-
-    bindir = Path(output([config, "--bindir"]))
-    for tool in ("clang", "opt"):
-        if not (bindir / tool).is_file():
-            raise RuntimeError("LLVM_CONFIG points to an LLVM install without {}: {}".format(tool, bindir))
-    return {
-        "bindir": bindir,
-        "cmake_dir": output([config, "--cmakedir"]),
-        "version": version,
-        "clang": str(bindir / "clang"),
-        "opt": str(bindir / "opt"),
-    }
+def llvm_directory(option):
+    config = Path(os.environ["LLVM_CONFIG"]).expanduser().resolve()
+    return Path(output([str(config), option]))
 
 
-def build_environment(repo_root, llvm, lltfi=None):
+def build_environment(repo_root, bindir, lltfi=None):
     env = os.environ.copy()
     libraries = []
     if lltfi:
         libraries.append(str(lltfi / "runtime_lib"))
-    libraries.append(str(llvm["bindir"].parent / "lib"))
+    libraries.append(str(bindir.parent / "lib"))
 
     # The pass plugin may use a newer libstdc++ than the system default. Use
     # the C++ compiler selected by CMake so opt and LLTFI can load it too.
@@ -81,36 +65,20 @@ def build_environment(repo_root, llvm, lltfi=None):
     return env
 
 
-def build_pass(repo_root, llvm, mode):
+def build_pass(repo_root, mode):
     build = build_directory(repo_root)
-    cache = build / "CMakeCache.txt"
-    cache_text = cache.read_text() if cache.exists() else ""
-    configured = (
-        "CMAKE_HOME_DIRECTORY:INTERNAL={}\n".format(repo_root) in cache_text
-        and any(
-            line.startswith("LLVM_DIR:") and line.split("=", 1)[1] == llvm["cmake_dir"]
-            for line in cache_text.splitlines()
-        )
-    )
-    if not configured:
-        run([
-            "cmake", "-S", str(repo_root), "-B", str(build),
-            "-DLLVM_DIR={}".format(llvm["cmake_dir"]),
-        ])
-    target = {
-        "dmr": "DualModularRedundancy",
-        "tmr": "TripleModularRedundancy",
-        "tmr_with_crash": "TMRForceCrash",
-    }[mode]
+    run(["cmake", "-S", str(repo_root), "-B", str(build),
+         "-DLLVM_DIR={}".format(llvm_directory("--cmakedir"))])
+    target, _ = PASS_PLUGINS[mode]
     run(["cmake", "--build", str(build), "--target", target])
 
 
-def transform_benchmark(repo_root, llvm, mode, benchmark, opt_level, opt_order):
+def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order):
     build = build_directory(repo_root)
     build.mkdir(parents=True, exist_ok=True)
     source_dir = repo_root / "Benchmarks" / benchmark
     compile_level = opt_level if opt_order == "before" else "O0"
-    compile_flags = ["-" + compile_level]
+    compile_flags = ["-" + compile_level, "-gline-tables-only", "-gdwarf-4"]
     if compile_level == "O0":
         compile_flags += ["-Xclang", "-disable-O0-optnone"]
     elif opt_order == "before":
@@ -121,10 +89,8 @@ def transform_benchmark(repo_root, llvm, mode, benchmark, opt_level, opt_order):
 
     if benchmark in ("lulesh", "heffte"):
         original_ir = build / (benchmark + ".ll")
-        cxx = llvm["bindir"] / "clang++"
-        linker = llvm["bindir"] / "llvm-link"
-        if not cxx.is_file() or not linker.is_file():
-            raise RuntimeError("LLVM installation needs clang++ and llvm-link")
+        cxx = bindir / "clang++"
+        linker = bindir / "llvm-link"
         flags = ["-std=c++11", "-fno-discard-value-names", "-I", str(source_dir)]
         if benchmark == "lulesh":
             flags += ["-DUSE_MPI=0"]
@@ -171,11 +137,11 @@ def transform_benchmark(repo_root, llvm, mode, benchmark, opt_level, opt_order):
     output_ir = build / "{}_{}_{}_{}.ll".format(
         stem if source_args is not None else benchmark, mode, opt_level, opt_order
     )
-    env = build_environment(repo_root, llvm)
+    env = build_environment(repo_root, bindir)
 
     if source_args is not None:
         run([
-            llvm["clang"], *compile_flags,
+            bindir / "clang", *compile_flags,
             "-fno-discard-value-names", "-Wno-absolute-value", "-S", "-emit-llvm",
             "-I", str(source_dir), *source_args,
             "-o", str(original_ir),
@@ -183,23 +149,19 @@ def transform_benchmark(repo_root, llvm, mode, benchmark, opt_level, opt_order):
 
     transformed_ir = original_ir
     if mode != "baseline":
-        plugin_name, pass_name = {
-            "dmr": ("DualModularRedundancy", "dual-modular-redundancy"),
-            "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
-            "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
-        }[mode]
+        plugin_name, pass_name = PASS_PLUGINS[mode]
         transformed_ir = build / "{}_{}_pass.ll".format(
             stem if source_args is not None else benchmark, mode
         )
         run([
-            llvm["opt"], "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
+            bindir / "opt", "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
             "-passes=function({})".format(pass_name), "-S", str(original_ir),
             "-o", str(transformed_ir),
         ], env=env)
 
     if opt_order == "after" and opt_level != "O0":
         run([
-            llvm["opt"], "-passes=default<{}>".format(opt_level), "-S",
+            bindir / "opt", "-passes=default<{}>".format(opt_level), "-S",
             str(transformed_ir), "-o", str(output_ir),
         ], env=env)
     else:
@@ -215,39 +177,23 @@ def mpi_options(kind):
         raise RuntimeError("heFFTe requires an Open MPI mpicxx wrapper; set MPICXX") from error
 
 
-def check_lltfi():
-    configured_root = os.environ.get("LLTFI_BUILD_ROOT")
-    if not configured_root:
-        raise RuntimeError("LLTFI_BUILD_ROOT is required; set it to your LLTFI build directory")
-    root = Path(configured_root).expanduser().resolve()
-    if not root.is_dir():
-        raise RuntimeError("LLTFI_BUILD_ROOT is not a directory: {}".format(root))
-    required = (
-        "bin/instrument", "bin/profile", "bin/injectfault",
-        "llvm_passes/llfi-passes.so", "runtime_lib/libllfi-rt.so",
-    )
-    missing = [path for path in required if not (root / path).is_file()]
-    if missing:
-        raise RuntimeError(
-            "LLTFI is incomplete under {} (missing {}). Set LLTFI_BUILD_ROOT to its build directory."
-            .format(root, ", ".join(missing))
-        )
-    return root
+def build_executable(repo_root, bindir, ir, benchmark):
+    directory = repo_root / "execs" / ir.parent.relative_to(repo_root / "build")
+    directory.mkdir(parents=True, exist_ok=True)
+    executable = directory / ir.stem
+    listing = executable.with_suffix(".s")
+    env = build_environment(repo_root, bindir)
+    driver = bindir / ("clang++" if benchmark in ("lulesh", "heffte") else "clang")
+    link_flags = mpi_options("link") if benchmark == "heffte" else []
+
+    # The selected IR optimization pipeline has already run.
+    run([driver, "-O0", ir, *link_flags, "-lm", "-o", executable], env=env)
+    with listing.open("w") as stream:
+        run(["objdump", "-S", executable], stdout=stream)
+    print(f"Executable: {executable}\nDisassembly: {listing}")
 
 
-def check_lltfi_llvm(lltfi, llvm):
-    config = lltfi / "config/llvm_paths.py"
-    if not config.is_file():
-        return
-    match = re.search(r'^LLVM_DST_ROOT = "(.+)"$', config.read_text(), re.MULTILINE)
-    if not match:
-        return
-    lltfi_config = Path(match.group(1)) / "bin/llvm-config"
-    if lltfi_config.is_file() and output([str(lltfi_config), "--version"]) != llvm["version"]:
-        raise RuntimeError("LLTFI and this project must use the same LLVM version")
-
-
-def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
+def run_lltfi(repo_root, bindir, lltfi, ir, runs, benchmark):
     experiment_root = Path(os.environ.get(
         "EXPERIMENTS_DIR", repo_root / "experiments/history"
     )).expanduser().resolve()
@@ -300,7 +246,7 @@ def run_lltfi(repo_root, llvm, lltfi, ir, runs, benchmark):
   instSelMethod:
     - insttype:
         include: [all]
-        exclude: [ret, phi, call]
+        exclude: [ret, phi, call, alloca]
   regSelMethod: regloc
   regloc: dstreg
   tracingPropagation: False
@@ -312,7 +258,7 @@ runOption:
 """.format(runs=runs)
     )
 
-    env = build_environment(repo_root, llvm, lltfi)
+    env = build_environment(repo_root, bindir, lltfi)
     if benchmark == "heffte":
         env["LD_LIBRARY_PATH"] = ":".join(mpi_libs + [env["LD_LIBRARY_PATH"]])
         # This workload runs as one MPI rank. Avoid UCX, which can fail during
@@ -344,6 +290,10 @@ def main():
     mode_group.add_argument("--tmr-with-crash", dest="mode", action="store_const",
                             const="tmr_with_crash",
                             help="build and run TMR with a trap on no majority")
+    mode_group.add_argument("--selective-tmr", dest="mode", action="store_const",
+                            const="selective_tmr",
+                            help="Selective TMR with heuristics")
+
     mode_group.add_argument("--baseline", dest="mode", action="store_const", const="baseline",
                             help="use no redundancy pass (default)")
     benchmark_group = parser.add_mutually_exclusive_group(required=True)
@@ -357,7 +307,7 @@ def main():
         help="optionally run this many LLTFI trials after the selected transformation pipeline",
     )
     parser.add_argument(
-        "--opt-level", choices=("O0", "O2", "O3"), default="O0",
+        "--opt-level", choices=("O0", "O1", "O2", "O3"), default="O0",
         help="optimization level to apply (default: O0)",
     )
     parser.add_argument(
@@ -369,16 +319,16 @@ def main():
         parser.error("RUNS must be at least 1")
 
     repo_root = Path(__file__).resolve().parent
-    llvm = check_llvm()
+    bindir = llvm_directory("--bindir")
     if args.mode != "baseline":
-        build_pass(repo_root, llvm, args.mode)
+        build_pass(repo_root, args.mode)
     ir = transform_benchmark(
-        repo_root, llvm, args.mode, args.benchmark, args.opt_level, args.opt_order
+        repo_root, bindir, args.mode, args.benchmark, args.opt_level, args.opt_order
     )
+    build_executable(repo_root, bindir, ir, args.benchmark)
     if args.inject_faults is not None:
-        lltfi = check_lltfi()
-        check_lltfi_llvm(lltfi, llvm)
-        run_lltfi(repo_root, llvm, lltfi, ir, args.inject_faults, args.benchmark)
+        lltfi = Path(os.environ["LLTFI_BUILD_ROOT"]).expanduser().resolve()
+        run_lltfi(repo_root, bindir, lltfi, ir, args.inject_faults, args.benchmark)
     else:
         label = "untransformed" if args.mode == "baseline" else args.mode.upper()
         print("{} IR saved to {} (LLTFI skipped)".format(label, ir))
@@ -387,5 +337,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+    except (KeyError, OSError, RuntimeError, subprocess.CalledProcessError) as error:
         sys.exit(str(error))

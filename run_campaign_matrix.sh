@@ -21,7 +21,7 @@ if [[ "${1:-}" == "--run" ]]; then
     mode_args=()
     case "$mode" in
         baseline) ;;
-        dmr|tmr|tmr-with-crash) mode_args=("--${mode}") ;;
+        dmr|tmr|tmr-with-crash|selective-tmr) mode_args=("--${mode}") ;;
         *) echo "Unknown campaign mode: $mode" >&2; exit 2 ;;
     esac
 
@@ -29,7 +29,7 @@ if [[ "${1:-}" == "--run" ]]; then
     export OMP_THREAD_LIMIT=1
     export MKL_NUM_THREADS=1
     export OPENBLAS_NUM_THREADS=1
-    export EXPERIMENTS_DIR="${EXPERIMENTS_DIR:-/scratch/rmengle/fast-compiler-level-recovery-experiments}"
+    export EXPERIMENTS_DIR="${EXPERIMENTS_DIR:-/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp}"
     cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
     echo "Starting ${mode} campaign for ${benchmark} at ${opt_level} (${opt_order})"
     python3 run_command.py "${mode_args[@]}" "--${benchmark}" \
@@ -39,7 +39,7 @@ if [[ "${1:-}" == "--run" ]]; then
 fi
 
 script="$(realpath "$0")"
-for mode in baseline dmr tmr tmr-with-crash; do
+for mode in selective-tmr; do
     for benchmark in basicmath lulesh heffte qsort-large stringsearch; do
         for opt_level in O0 O2 O3; do
             for opt_order in before after; do

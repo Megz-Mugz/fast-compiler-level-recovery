@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Check force-crash voting with deliberately changed replica values."""
 
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,11 +9,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from run_command import build_environment, check_llvm
+from run_command import build_environment, llvm_directory
 
-bindir = Path(subprocess.check_output(
-    [os.environ["LLVM_CONFIG"], "--bindir"], universal_newlines=True).strip())
-env = build_environment(ROOT, check_llvm())
+bindir = llvm_directory("--bindir")
+env = build_environment(ROOT, bindir)
 plugin = ROOT / "build/TMRForceCrash.so"
 ir = """\
 define i32 @main() {
@@ -38,7 +36,10 @@ with tempfile.TemporaryDirectory() as temp:
     assert "call void @llvm.trap()" in base
     # The majority condition must branch to the trap on false, without the
     # old inverted comparisons and AND sequence.
-    assert re.search(r"%tmr\.any\.majority\w* = or i1 %tmr\.original\.majority\w*, %tmr\.eq12\w*", base)
+    copies_equal = re.search(r"(%[\w.]+) = icmp eq i32 %result_tmr_1, %result_tmr_2\b", base)
+    assert copies_equal, base
+    assert re.search(r"%tmr\.any\.majority\w* = or i1 %tmr\.original\.majority\w*, "
+                     + re.escape(copies_equal.group(1)) + r"\b", base)
     branch = re.search(r"br i1 %tmr\.any\.majority\w*, label %([\w.]+), label %([\w.]+)", base)
     assert branch, base
     trap_block = re.search(r"^" + re.escape(branch.group(2)) + r":.*?(?=^\w[\w.]*:|\Z)",

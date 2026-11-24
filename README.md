@@ -12,7 +12,7 @@ faults and retain experiment results.
 - `Benchmarks/basicmath/` — Basicmath benchmark sources
 - `Benchmarks/stringsearch/` and `Benchmarks/qsort-large/` — benchmark sources and Qsort input
 - `Benchmarks/lulesh/` and `Benchmarks/heffte/` — C++ benchmark sources
-- `run_command.py` — checks dependencies, builds DMR or TMR, and optionally runs LLTFI
+- `run_command.py` — builds and applies redundancy passes, and optionally runs LLTFI
 - `experiments/history/` — saved LLTFI campaign inputs and outputs
 - `build/` — generated build files and LLVM IR
 
@@ -20,16 +20,15 @@ faults and retain experiment results.
 
 - 64-bit Linux
 - Python 3
-- Git, CMake, and a C++ compiler
+- Git, CMake, a C++ compiler, and GNU `objdump` (binutils)
 - LLVM 20 or newer, with `llvm-config`, `clang`, and `opt` from the same install
 - For LULESH and heFFTe, `clang++` and `llvm-link` from that LLVM installation
 - For heFFTe, Open MPI with `mpicxx` on `PATH` (or set `MPICXX`)
 - PyYAML (needed by LLTFI)
 
-The LLVM installation used to build this project must also be used to build
-LLTFI. Set both environment variables to your LLTFI build and its matching LLVM
-installation. The runner requires them and uses `LLVM_CONFIG` to find `clang`,
-`opt`, and the CMake files:
+Set `LLVM_CONFIG` so the runner can locate the LLVM tools and CMake files.
+For fault injection, also set `LLTFI_BUILD_ROOT` to a complete LLTFI build
+that uses the same LLVM installation.
 
 ```bash
 export LLTFI_BUILD_ROOT="$HOME/opt/lltfi-build"
@@ -64,11 +63,23 @@ the pass plugin, and the runtime library.
 
 ## Running
 
-From the repository root, build and run either redundancy workflow without LLTFI:
+From the repository root, build either redundancy variant of Basicmath:
 
 ```bash
 python3 run_command.py --dmr --basicmath
 python3 run_command.py --tmr --basicmath
+python3 run_command.py --selective-tmr --basicmath
+```
+
+Each build links the final LLVM IR into a native executable and runs `objdump -S`
+on it. The resulting `.s` listing shows instruction addresses, machine-code
+bytes, and disassembly interleaved with source lines where available. Both
+files use the final IR’s stem under `execs/` (or
+`execs/job-<SLURM_JOB_ID>/` in a Slurm job). For the default DMR build, inspect
+`execs/basicmath_small_dmr_O0_before.s` or run the executable directly:
+
+```bash
+./execs/basicmath_small_dmr_O0_before
 ```
 
 Add `--inject-faults RUNS` to run that many LLTFI fault-injection trials after
@@ -79,11 +90,11 @@ python3 run_command.py --dmr --basicmath --inject-faults 10
 ```
 
 Choose an optimization level and its order relative to the redundancy pass
-with `--opt-level {O0,O2,O3}` and `--opt-order {before,after}`. `before` compiles
+with `--opt-level {O0,O1,O2,O3}` and `--opt-order {before,after}`. `before` compiles
 with that Clang optimization level, then applies DMR or TMR. `after` emits O0
 IR with `optnone` disabled, applies DMR or TMR, then runs LLVM's matching
-`default<O2>` or `default<O3>` pipeline. O0 adds no optimization pipeline.
-For O2/O3 before the redundancy pass, the runner suppresses frontend-generated
+`default<O1>`, `default<O2>`, or `default<O3>` pipeline. O0 adds no optimization pipeline.
+For O1/O2/O3 before the redundancy pass, the runner suppresses frontend-generated
 LLVM lifetime markers. The runner also removes any remaining lifetime marker
 calls from the campaign's `program.ll` because LLTFI can rewrite their operands
 into invalid IR. The build's transformed IR retains the optimization output.
@@ -108,6 +119,11 @@ generated IR filename records the mode, optimization level, and order, for
 example `build/basicmath_small_dmr_O2_after.ll`.
 
 Omit the redundancy flag or use `--baseline` to run without a redundancy pass.
+Run `./build_all_benchmarks.sh` to build all five benchmarks in all four modes at O0 through O3.
+Each executable and its disassembly are saved under `execs/<benchmark>/`.
+Run `./baselines.sh` to rebuild just the 20 baseline executables and their
+disassemblies in those same directories. These controls match the redundancy
+builds: O0 through O3 applies to the IR, and final machine-code generation uses O0.
 Baseline `before` uses Clang at the requested level. Baseline `after` starts
 with O0 IR and applies the requested LLVM optimization pipeline.
 

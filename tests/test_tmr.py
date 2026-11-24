@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 """Exercise TMR votes after deliberately corrupting replicated IR values."""
 
-import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = os.environ["LLVM_CONFIG"]
-BINDIR = Path(subprocess.check_output([CONFIG, "--bindir"], universal_newlines=True).strip())
 PLUGIN = ROOT / "build/TripleModularRedundancy.so"
 sys.path.insert(0, str(ROOT))
-from run_command import build_environment, check_llvm
+from run_command import build_environment, llvm_directory
 
-ENV = build_environment(ROOT, check_llvm())
+BINDIR = llvm_directory("--bindir")
+ENV = build_environment(ROOT, BINDIR)
 IR = """\
 define i32 @main() {
 entry:
