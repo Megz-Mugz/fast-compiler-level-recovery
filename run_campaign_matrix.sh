@@ -42,7 +42,7 @@ script="$(realpath "$0")"
 for mode in selective-tmr; do
     for benchmark in basicmath lulesh heffte qsort-large stringsearch; do
         for opt_level in O0 O2 O3; do
-            for opt_order in before after; do
+            for opt_order in before; do
                 job_name="fi-${mode}-${benchmark}-${opt_level}-${opt_order}"
                 job_id=$(sbatch --parsable --export=ALL --job-name="$job_name" \
                     "$script" --run "$mode" "$benchmark" "$opt_level" "$opt_order")

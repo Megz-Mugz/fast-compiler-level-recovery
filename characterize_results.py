@@ -109,7 +109,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "path", nargs="?",
-        default="/scratch/rmengle/fast-compiler-level-recovery-experiments",
+        default="/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp",
         help="campaign or directory to search (default: scratch experiment directory)",
     )
     parser.add_argument("--output", help="CSV path (default: results.csv in the searched directory)")

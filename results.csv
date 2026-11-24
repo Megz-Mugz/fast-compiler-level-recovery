@@ -118,3 +118,33 @@ Campaign,SDC count,Crash count,Benign count,Hang count,Unknown count,Total FI ru
 /scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small_tmr_with_crash_O2_before-20261117T200101Z,2,185,813,0,0,1000,OK
 /scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small_tmr_with_crash_O3_after-20261117T200101Z,154,399,444,3,0,1000,OK
 /scratch/rmengle/fast-compiler-level-recovery-experiments/stringsearch_small_tmr_with_crash_O3_before-20261117T200101Z,3,178,819,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O0_after-20261124T175251Z,77,48,873,2,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O0_before-20261124T175250Z,83,48,868,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O2_after-20261124T175251Z,119,11,74,0,0,204,Incomplete (204/1000)
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O2_before-20261124T175251Z,95,13,248,0,0,356,Incomplete (356/1000)
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O3_after-20261124T175251Z,54,9,51,0,0,114,Incomplete (114/1000)
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/basicmath_small_selective_tmr_O3_before-20261124T175251Z,278,26,572,0,0,876,Incomplete (876/1000)
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O0_after-20261124T175313Z,41,118,841,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O0_before-20261124T175313Z,38,119,843,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O2_after-20261124T175312Z,527,250,222,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O2_before-20261124T175316Z,367,291,341,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O3_after-20261124T175313Z,507,280,213,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/heffte_selective_tmr_O3_before-20261124T175317Z,399,279,322,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O0_after-20261124T175253Z,2,261,737,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O0_before-20261124T175252Z,2,262,736,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O2_after-20261124T175254Z,25,422,553,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O2_before-20261124T175253Z,17,256,727,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O3_after-20261124T175254Z,12,436,552,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/lulesh_selective_tmr_O3_before-20261124T175253Z,10,237,753,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O0_after-20261124T175250Z,131,200,668,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O0_before-20261124T175250Z,144,186,670,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O2_after-20261124T175250Z,321,161,518,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O2_before-20261124T175250Z,38,139,823,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O3_after-20261124T175250Z,325,162,513,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/qsort_large_selective_tmr_O3_before-20261124T175250Z,39,133,828,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O0_after-20261124T175250Z,5,39,956,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O0_before-20261124T175250Z,5,43,952,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O2_after-20261124T175251Z,43,705,252,0,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O2_before-20261124T175251Z,35,643,321,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O3_after-20261124T175251Z,157,394,448,1,0,1000,OK
+/scratch/rmengle/fast-compiler-level-recovery-experiments/new-exp/stringsearch_small_selective_tmr_O3_before-20261124T175250Z,35,644,320,1,0,1000,OK

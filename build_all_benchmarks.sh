@@ -2,7 +2,8 @@
 set -eu
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-modes=(baseline dmr tmr tmr-with-crash)
+# modes=(baseline dmr tmr tmr-with-crash selective-tmr)
+modes=(selective-tmr)
 if (( $# )); then
     if [[ $# != 1 || $1 != --baseline-only ]]; then
         echo "Usage: $0 [--baseline-only]" >&2
