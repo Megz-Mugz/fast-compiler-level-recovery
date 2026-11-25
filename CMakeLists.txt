@@ -34,6 +34,12 @@ add_llvm_pass_plugin(TMRForceCrash
 
 add_llvm_pass_plugin(SelectiveTMR
     passes/SelectiveTMR.cpp
+    includes/PropagationMetaData.cpp
+)
+
+add_llvm_pass_plugin(SelectiveTMRWorkflow
+    passes/SelectiveTMRWorkflow.cpp
+    includes/PropagationMetaData.cpp
 )
 
 target_compile_features(SelectiveTMR PRIVATE cxx_std_17)
@@ -41,3 +47,6 @@ target_compile_features(DualModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TripleModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TMRForceCrash PRIVATE cxx_std_17)
 target_include_directories(SelectiveTMR PRIVATE includes)
+
+target_compile_features(SelectiveTMRWorkflow PRIVATE cxx_std_17)
+target_include_directories(SelectiveTMRWorkflow PRIVATE includes)

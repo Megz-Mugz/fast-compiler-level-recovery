@@ -219,16 +219,6 @@ private:
     return false;
   }
 
-  void FillInstructionMetaData(Instruction* CurrentInstruction){
-    errs() << "Checking if " << *CurrentInstruction << " uses a prev instruction: " << "\n";
-    
-    Instruction *PreviousInstruction = CurrentInstruction->getPrevNode();
-
-    if (PreviousInstruction && 
-      is_contained(PreviousInstruction->users(), CurrentInstruction)) {
-          errs() << PreviousInstruction->getName() << "\n";
-    }
-  }
 
 };
 

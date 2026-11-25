@@ -1,3 +1,12 @@
+#pragma once
+
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/IR/Instruction.h"
+
+using namespace llvm;
+
+extern DenseMap<const llvm::Instruction *, PropagationMetaData> InstructionMetaData;
+
 struct PropagationMetaData {
     double ErrorPropagation = 0.0;
     double MaskedError = 0.0;
@@ -7,6 +16,9 @@ struct PropagationMetaData {
     // Performance estimates, in cycles
     double NumberOfCycles = 0.0;
     double CummulativeCycles = 0.0;
+};
 
-    // num. of times BB executes * (last instruction retired - first instruction dispatched)
-  };
+
+
+// Log when the current instruction uses the immediately preceding instruction.
+void FillInstructionMetaData(llvm::Instruction *CurrentInstruction);

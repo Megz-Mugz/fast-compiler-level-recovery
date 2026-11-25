@@ -69,6 +69,7 @@ From the repository root, build either redundancy variant of Basicmath:
 python3 run_command.py --dmr --basicmath
 python3 run_command.py --tmr --basicmath
 python3 run_command.py --selective-tmr --basicmath
+python3 run_command.py --selective-tmr-workflow --basicmath
 ```
 
 Each build links the final LLVM IR into a native executable and runs `objdump -S`
