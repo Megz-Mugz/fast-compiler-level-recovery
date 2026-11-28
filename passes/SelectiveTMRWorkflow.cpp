@@ -1,4 +1,4 @@
-#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/IRBuilder.h"
@@ -29,17 +29,37 @@ public:
       return false;
 
     Copies.clear();
-    Originals.clear();
-    unsigned NextCopyID = 0;
+    SmallVector<Instruction *, 128> OriginalInstructions;
 
     for (BasicBlock &BB : F) {
-      for (Instruction &I : BB) {
-        FillInstructionMetaData(&I);
-        Originals.push_back(&I);
+      for (Instruction &Inst : BB) {
+        OriginalInstructions.push_back(&Inst);
+
       }
     }
 
-    for (Instruction *Original : Originals) {
+    TrackInstructionRedundancy(OriginalInstructions);
+
+
+    // Only annotate meta data for instructions that are copyable
+    FillInstructionMetaData(Copies);
+
+    CleanRedundantInstructions(Copies);
+
+    MajorityVote(OriginalInstructions);
+
+    return !Copies.empty();
+  }
+
+private:
+  MapVector<Instruction *, std::array<Instruction *, 2>> Copies;
+
+  /*
+    Determines which instructions to make copies for and makes triplicates them. 
+  */
+  void TrackInstructionRedundancy(ArrayRef<Instruction *> OriginalInstructions) {
+    unsigned NextCopyID = 0;
+    for (Instruction *Original : OriginalInstructions) {
       if (!CanReplicate(*Original))
         continue;
 
@@ -54,7 +74,19 @@ public:
       Copy2->insertAfter(Copy1);
       Copies[Original] = {Copy1, Copy2};
     }
+  }
 
+  /*
+    Ensures triplicated instructions use proper operands. 
+
+    For example:
+
+    %tmr.bits reads from %original_0
+    %tmr.bits1 reads from %original_0_tmr_1
+    %tmr.bits2 reads from %original_0_tmr_2
+  */
+  void CleanRedundantInstructions(
+      const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies) {
     for (auto &Entry : Copies) {
       for (unsigned Replica = 0; Replica < 2; ++Replica) {
         Instruction *Copy = Entry.second[Replica];
@@ -67,35 +99,38 @@ public:
         }
       }
     }
+  }
 
-    for (Instruction *User : Originals) {
+  /*
+    Implements the majority vote logic. 
+  */
+  void MajorityVote(ArrayRef<Instruction *> OriginalInstructions) {
+    for (Instruction *User : OriginalInstructions) {
       if (Copies.count(User))
         continue;
 
       for (unsigned Index = 0; Index < User->getNumOperands(); ++Index) {
         auto *Original = dyn_cast<Instruction>(User->getOperand(Index));
         auto Found = Copies.find(Original);
+
         if (Found == Copies.end())
           continue;
 
         Instruction *InsertBefore = User;
         if (auto *Phi = dyn_cast<PHINode>(User))
           InsertBefore = Phi->getIncomingBlock(Index)->getTerminator();
+
         IRBuilder<> Builder(InsertBefore);
         User->setOperand(Index, Vote(Builder, Original, Found->second));
       }
     }
-
-    return !Copies.empty();
   }
 
-private:
-
-  DenseMap<Instruction *, std::array<Instruction *, 2>> Copies;
-
-  SmallVector<Instruction *, 128> Originals;
-
-  // Check whether the pass supports replicating this instruction.
+  /*
+    Determins if an instruction can be replicated. In general we ignore Phi nodes, 
+    terminating instructions, and alloca instructions. For loads, we only replicate
+    "simple" loads. 
+  */
   bool CanReplicate(Instruction &I) {
     Type *Ty = I.getType();
     if (!Ty->isIntOrPtrTy() && !Ty->isFloatingPointTy())
@@ -120,7 +155,10 @@ private:
            isa<GetElementPtrInst>(I) || isa<UnaryOperator>(I);
   }
 
-  // Select the bitwise majority, falling back to the original if all three differ.
+  /*
+    Helper function; contains logic to implement instructions necessary for 
+    majority voting. 
+  */
   Value *Vote(IRBuilder<> &Builder, Instruction *Original,
               const std::array<Instruction *, 2> &Replicas) {
     Value *Values[] = {Original, Replicas[0], Replicas[1]};
