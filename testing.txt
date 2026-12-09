@@ -1,0 +1,246 @@
+
+
+------ Now processing: entry ------
+
+
+------ Now processing: for.cond ------
+
+
+------ Now processing: for.body ------
+
+
+------ Now processing: for.inc ------
+
+
+------ Now processing: for.end ------
+
+
+------ Now processing: for.cond6 ------
+
+
+------ Now processing: for.body8 ------
+
+
+------ Now processing: for.inc12 ------
+
+
+------ Now processing: for.end14 ------
+
+
+------ Now processing: for.cond18 ------
+
+
+------ Now processing: for.body20 ------
+
+
+------ Now processing: for.inc24 ------
+
+
+------ Now processing: for.end26 ------
+
+
+------ Now processing: for.cond30 ------
+
+
+------ Now processing: for.body32 ------
+
+
+------ Now processing: for.inc36 ------
+
+
+------ Now processing: for.end38 ------
+
+
+------ Now processing: for.cond40 ------
+
+
+------ Now processing: for.body42 ------
+
+
+------ Now processing: for.cond43 ------
+
+
+------ Now processing: for.body45 ------
+
+
+------ Now processing: for.cond46 ------
+
+
+------ Now processing: for.body48 ------
+
+
+------ Now processing: for.cond49 ------
+
+
+------ Now processing: for.body51 ------
+
+
+------ Now processing: for.cond54 ------
+
+
+------ Now processing: for.body56 ------
+
+
+------ Now processing: for.inc60 ------
+
+
+------ Now processing: for.end62 ------
+
+
+------ Now processing: for.inc64 ------
+
+
+------ Now processing: for.end65 ------
+
+
+------ Now processing: for.inc66 ------
+
+
+------ Now processing: for.end67 ------
+
+
+------ Now processing: for.inc68 ------
+
+
+------ Now processing: for.end70 ------
+
+
+------ Now processing: for.inc71 ------
+
+
+------ Now processing: for.end73 ------
+
+
+------ Now processing: for.cond75 ------
+
+
+------ Now processing: for.body77 ------
+
+
+------ Now processing: for.inc79 ------
+
+
+------ Now processing: for.end81 ------
+
+
+------ Now processing: for.cond85 ------
+
+
+------ Now processing: for.body88 ------
+
+
+------ Now processing: for.inc92 ------
+
+
+------ Now processing: for.end94 ------
+
+
+------ Now processing: for.cond96 ------
+
+
+------ Now processing: for.body102 ------
+
+
+------ Now processing: for.inc108 ------
+
+
+------ Now processing: for.end113 ------
+you are in icmp
+returned this here
+you are in icmp
+returned this here
+you are in icmp
+returned this here
+you are in icmp
+returned this here
+you are in fcmp
+returned this here
+you are in fcmp
+returned this here
+you are in fcmp
+returned this here
+you are in fcmp
+returned this here
+you are in icmp
+returned this here
+you are in icmp
+returned this here
+you are in fcmp
+returned this here
+you are in fcmp
+returned this here
+============================
+
+
+------ Now processing: entry ------
+
+
+------ Now processing: if.then ------
+
+
+------ Now processing: if.else ------
+
+
+------ Now processing: if.end ------
+you are in fcmp
+returned this here
+you are in fcmp
+returned this here
+============================
+
+
+------ Now processing: entry ------
+
+
+------ Now processing: for.cond ------
+
+
+------ Now processing: for.body ------
+
+
+------ Now processing: if.then ------
+
+
+------ Now processing: if.end ------
+
+
+------ Now processing: for.inc ------
+
+
+------ Now processing: for.end ------
+you are in icmp
+returned this here
+
+INSIDE SHL
+Operand 0:   %original_1 = load i64, ptr %r, align 8, !dbg !95
+Operand 1: i64 2
+
+
+returned this here
+you are in and
+returned this here
+INSIDE LSHL
+  %and = and i64 %original_2, 3221225472, !dbg !98i64 30returned this here
+INSIDE SHL
+Operand 0:   %original_3 = load i64, ptr %x.addr, align 8, !dbg !101
+Operand 1: i64 2
+returned this here
+INSIDE SHL
+Operand 0:   %original_4 = load i64, ptr %a, align 8, !dbg !102
+Operand 1: i64 1
+returned this here
+INSIDE SHL
+Operand 0:   %original_5 = load i64, ptr %a, align 8, !dbg !103
+Operand 1: i64 1
+returned this here
+you are in icmp
+returned this here
+============================
+
+
+------ Now processing: entry ------
+============================
+
+
+------ Now processing: entry ------
+============================

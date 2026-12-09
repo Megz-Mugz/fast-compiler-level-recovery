@@ -32,6 +32,7 @@ public:
     SmallVector<Instruction *, 128> OriginalInstructions;
 
     for (BasicBlock &BB : F) {
+      errs() << "\n\n------ Now processing: " << BB.getName() << " ------\n";
       for (Instruction &Inst : BB) {
         OriginalInstructions.push_back(&Inst);
 

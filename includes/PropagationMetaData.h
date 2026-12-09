@@ -9,7 +9,13 @@
 
 using namespace llvm;
 
-struct InstructionPropagationMetaData {
+using ErrorPropagationPercentage = double;
+using MaskedErrorPercentage = double;
+using NonBenignPercentage = double;
+
+using ErrorPropagationData = std::tuple<ErrorPropagationPercentage, MaskedErrorPercentage, NonBenignPercentage>;
+
+struct PropagationMetaData {
     // Error Propagation 
     double ErrorPropagation = 0.0;
     double MaskedError = 0.0;
@@ -27,12 +33,14 @@ struct InstructionPropagationMetaData {
 struct ChainMetaData {
     double CummulativePropagation = 0.0;
     double NumberOfCycles = 0.0;
-    SmallVector<DenseMap<const Instruction *, InstructionPropagationMetaData>> Instructions;
+    SmallVector<DenseMap<const Instruction *, PropagationMetaData>> Instructions;
 };
 
-extern DenseMap<const Instruction *, InstructionPropagationMetaData> InstructionMetaData;
+extern DenseMap<const Instruction *, PropagationMetaData> InstructionMetaData;
 
 extern SmallVector<ChainMetaData *, 128> Chains;
 
 // Log when the current instruction uses the immediately preceding instruction.
 void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies);
+
+std::tuple<ErrorPropagationPercentage, MaskedErrorPercentage, NonBenignPercentage> FillErrorPropagationData(const Instruction* Inst);
