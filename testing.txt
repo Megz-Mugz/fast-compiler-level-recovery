@@ -1,246 +1,442 @@
-
-
------- Now processing: entry ------
-
-
------- Now processing: for.cond ------
-
-
------- Now processing: for.body ------
-
-
------- Now processing: for.inc ------
-
-
------- Now processing: for.end ------
-
-
------- Now processing: for.cond6 ------
-
-
------- Now processing: for.body8 ------
-
-
------- Now processing: for.inc12 ------
-
-
------- Now processing: for.end14 ------
-
-
------- Now processing: for.cond18 ------
-
-
------- Now processing: for.body20 ------
-
-
------- Now processing: for.inc24 ------
-
-
------- Now processing: for.end26 ------
-
-
------- Now processing: for.cond30 ------
-
-
------- Now processing: for.body32 ------
-
-
------- Now processing: for.inc36 ------
-
-
------- Now processing: for.end38 ------
-
-
------- Now processing: for.cond40 ------
-
-
------- Now processing: for.body42 ------
-
-
------- Now processing: for.cond43 ------
-
-
------- Now processing: for.body45 ------
-
-
------- Now processing: for.cond46 ------
-
-
------- Now processing: for.body48 ------
-
-
------- Now processing: for.cond49 ------
-
-
------- Now processing: for.body51 ------
-
-
------- Now processing: for.cond54 ------
-
-
------- Now processing: for.body56 ------
-
-
------- Now processing: for.inc60 ------
-
-
------- Now processing: for.end62 ------
-
-
------- Now processing: for.inc64 ------
-
-
------- Now processing: for.end65 ------
-
-
------- Now processing: for.inc66 ------
-
-
------- Now processing: for.end67 ------
-
-
------- Now processing: for.inc68 ------
-
-
------- Now processing: for.end70 ------
-
-
------- Now processing: for.inc71 ------
-
-
------- Now processing: for.end73 ------
-
-
------- Now processing: for.cond75 ------
-
-
------- Now processing: for.body77 ------
-
-
------- Now processing: for.inc79 ------
-
-
------- Now processing: for.end81 ------
-
-
------- Now processing: for.cond85 ------
-
-
------- Now processing: for.body88 ------
-
-
------- Now processing: for.inc92 ------
-
-
------- Now processing: for.end94 ------
-
-
------- Now processing: for.cond96 ------
-
-
------- Now processing: for.body102 ------
-
-
------- Now processing: for.inc108 ------
-
-
------- Now processing: for.end113 ------
-you are in icmp
-returned this here
-you are in icmp
-returned this here
-you are in icmp
-returned this here
-you are in icmp
-returned this here
-you are in fcmp
-returned this here
-you are in fcmp
-returned this here
-you are in fcmp
-returned this here
-you are in fcmp
-returned this here
-you are in icmp
-returned this here
-you are in icmp
-returned this here
-you are in fcmp
-returned this here
-you are in fcmp
-returned this here
-============================
-
-
------- Now processing: entry ------
-
-
------- Now processing: if.then ------
-
-
------- Now processing: if.else ------
-
-
------- Now processing: if.end ------
-you are in fcmp
-returned this here
-you are in fcmp
-returned this here
-============================
-
-
------- Now processing: entry ------
-
-
------- Now processing: for.cond ------
-
-
------- Now processing: for.body ------
-
-
------- Now processing: if.then ------
-
-
------- Now processing: if.end ------
-
-
------- Now processing: for.inc ------
-
-
------- Now processing: for.end ------
-you are in icmp
-returned this here
-
-INSIDE SHL
-Operand 0:   %original_1 = load i64, ptr %r, align 8, !dbg !95
-Operand 1: i64 2
-
-
-returned this here
-you are in and
-returned this here
-INSIDE LSHL
-  %and = and i64 %original_2, 3221225472, !dbg !98i64 30returned this here
-INSIDE SHL
-Operand 0:   %original_3 = load i64, ptr %x.addr, align 8, !dbg !101
-Operand 1: i64 2
-returned this here
-INSIDE SHL
-Operand 0:   %original_4 = load i64, ptr %a, align 8, !dbg !102
-Operand 1: i64 1
-returned this here
-INSIDE SHL
-Operand 0:   %original_5 = load i64, ptr %a, align 8, !dbg !103
-Operand 1: i64 1
-returned this here
-you are in icmp
-returned this here
-============================
-
-
------- Now processing: entry ------
-============================
-
-
------- Now processing: entry ------
-============================
+========= main =========
+Chain 0:
+    %main_original_0 = load double, ptr %a1, align 8, !dbg !126
+Chain 1:
+    %main_original_1 = load double, ptr %b1, align 8, !dbg !127
+Chain 2:
+    %main_original_2 = load double, ptr %c1, align 8, !dbg !128
+Chain 3:
+    %main_original_3 = load double, ptr %d1, align 8, !dbg !129
+Chain 4:
+    %main_arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !130
+Chain 5:
+    %main_original_4 = load i32, ptr %i, align 4, !dbg !136
+    %main_cmp = icmp slt i32 %main_original_4, %main_original_5, !dbg !139
+Chain 6:
+    %main_original_5 = load i32, ptr %solutions, align 4, !dbg !138
+Chain 7:
+    %main_original_6 = load i32, ptr %i, align 4, !dbg !141
+    %main_idxprom = sext i32 %main_original_6 to i64, !dbg !142
+    %main_arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom, !dbg !142
+    %main_original_7 = load double, ptr %main_arrayidx, align 8, !dbg !142
+Chain 8:
+    %main_original_8 = load i32, ptr %i, align 4, !dbg !144
+    %main_inc = add nsw i32 %main_original_8, 1, !dbg !144
+Chain 9:
+    %main_original_9 = load double, ptr %a2, align 8, !dbg !150
+Chain 10:
+    %main_original_10 = load double, ptr %b2, align 8, !dbg !151
+Chain 11:
+    %main_original_11 = load double, ptr %c2, align 8, !dbg !152
+Chain 12:
+    %main_original_12 = load double, ptr %d2, align 8, !dbg !153
+Chain 13:
+    %main_arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !154
+Chain 14:
+    %main_original_13 = load i32, ptr %i, align 4, !dbg !160
+    %main_cmp7 = icmp slt i32 %main_original_13, %main_original_14, !dbg !163
+Chain 15:
+    %main_original_14 = load i32, ptr %solutions, align 4, !dbg !162
+Chain 16:
+    %main_original_15 = load i32, ptr %i, align 4, !dbg !165
+    %main_idxprom9 = sext i32 %main_original_15 to i64, !dbg !166
+    %main_arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom9, !dbg !166
+    %main_original_16 = load double, ptr %main_arrayidx10, align 8, !dbg !166
+Chain 17:
+    %main_original_17 = load i32, ptr %i, align 4, !dbg !168
+    %main_inc13 = add nsw i32 %main_original_17, 1, !dbg !168
+Chain 18:
+    %main_original_18 = load double, ptr %a3, align 8, !dbg !173
+Chain 19:
+    %main_original_19 = load double, ptr %b3, align 8, !dbg !174
+Chain 20:
+    %main_original_20 = load double, ptr %c3, align 8, !dbg !175
+Chain 21:
+    %main_original_21 = load double, ptr %d3, align 8, !dbg !176
+Chain 22:
+    %main_arraydecay16 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !177
+Chain 23:
+    %main_original_22 = load i32, ptr %i, align 4, !dbg !183
+    %main_cmp19 = icmp slt i32 %main_original_22, %main_original_23, !dbg !186
+Chain 24:
+    %main_original_23 = load i32, ptr %solutions, align 4, !dbg !185
+Chain 25:
+    %main_original_24 = load i32, ptr %i, align 4, !dbg !188
+    %main_idxprom21 = sext i32 %main_original_24 to i64, !dbg !189
+    %main_arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom21, !dbg !189
+    %main_original_25 = load double, ptr %main_arrayidx22, align 8, !dbg !189
+Chain 26:
+    %main_original_26 = load i32, ptr %i, align 4, !dbg !191
+    %main_inc25 = add nsw i32 %main_original_26, 1, !dbg !191
+Chain 27:
+    %main_original_27 = load double, ptr %a4, align 8, !dbg !196
+Chain 28:
+    %main_original_28 = load double, ptr %b4, align 8, !dbg !197
+Chain 29:
+    %main_original_29 = load double, ptr %c4, align 8, !dbg !198
+Chain 30:
+    %main_original_30 = load double, ptr %d4, align 8, !dbg !199
+Chain 31:
+    %main_arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !200
+Chain 32:
+    %main_original_31 = load i32, ptr %i, align 4, !dbg !206
+    %main_cmp31 = icmp slt i32 %main_original_31, %main_original_32, !dbg !209
+Chain 33:
+    %main_original_32 = load i32, ptr %solutions, align 4, !dbg !208
+Chain 34:
+    %main_original_33 = load i32, ptr %i, align 4, !dbg !211
+    %main_idxprom33 = sext i32 %main_original_33 to i64, !dbg !212
+    %main_arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom33, !dbg !212
+    %main_original_34 = load double, ptr %main_arrayidx34, align 8, !dbg !212
+Chain 35:
+    %main_original_35 = load i32, ptr %i, align 4, !dbg !214
+    %main_inc37 = add nsw i32 %main_original_35, 1, !dbg !214
+Chain 36:
+    %main_original_36 = load double, ptr %a1, align 8, !dbg !222
+    %main_cmp41 = fcmp olt double %main_original_36, 1.000000e+01, !dbg !224
+Chain 37:
+    %main_original_37 = load double, ptr %b1, align 8, !dbg !230
+    %main_cmp44 = fcmp ogt double %main_original_37, 0.000000e+00, !dbg !232
+Chain 38:
+    %main_original_38 = load double, ptr %c1, align 8, !dbg !238
+    %main_cmp47 = fcmp olt double %main_original_38, 1.500000e+01, !dbg !240
+Chain 39:
+    %main_original_39 = load double, ptr %d1, align 8, !dbg !246
+    %main_cmp50 = fcmp ogt double %main_original_39, -1.100000e+01, !dbg !248
+Chain 40:
+    %main_original_40 = load double, ptr %a1, align 8, !dbg !250
+Chain 41:
+    %main_original_41 = load double, ptr %b1, align 8, !dbg !252
+Chain 42:
+    %main_original_42 = load double, ptr %c1, align 8, !dbg !253
+Chain 43:
+    %main_original_43 = load double, ptr %d1, align 8, !dbg !254
+Chain 44:
+    %main_arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !255
+Chain 45:
+    %main_original_44 = load i32, ptr %i, align 4, !dbg !261
+    %main_cmp55 = icmp slt i32 %main_original_44, %main_original_45, !dbg !264
+Chain 46:
+    %main_original_45 = load i32, ptr %solutions, align 4, !dbg !263
+Chain 47:
+    %main_original_46 = load i32, ptr %i, align 4, !dbg !266
+    %main_idxprom57 = sext i32 %main_original_46 to i64, !dbg !267
+    %main_arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom57, !dbg !267
+    %main_original_47 = load double, ptr %main_arrayidx58, align 8, !dbg !267
+Chain 48:
+    %main_original_48 = load i32, ptr %i, align 4, !dbg !269
+    %main_inc61 = add nsw i32 %main_original_48, 1, !dbg !269
+Chain 49:
+    %main_original_49 = load double, ptr %d1, align 8, !dbg !275
+    %main_dec = fadd double %main_original_49, -1.000000e+00, !dbg !275
+Chain 50:
+    %main_original_50 = load double, ptr %c1, align 8, !dbg !280
+    %main_add = fadd double %main_original_50, 5.000000e-01, !dbg !280
+Chain 51:
+    %main_original_51 = load double, ptr %b1, align 8, !dbg !285
+    %main_dec69 = fadd double %main_original_51, -1.000000e+00, !dbg !285
+Chain 52:
+    %main_original_52 = load double, ptr %a1, align 8, !dbg !290
+    %main_inc72 = fadd double %main_original_52, 1.000000e+00, !dbg !290
+Chain 53:
+    %main_original_53 = load i32, ptr %i, align 4, !dbg !298
+    %main_cmp76 = icmp slt i32 %main_original_53, 1001, !dbg !300
+Chain 54:
+    %main_original_54 = load i32, ptr %i, align 4, !dbg !302
+    %main_conv = sext i32 %main_original_54 to i64, !dbg !302
+Chain 55:
+    %main_original_55 = load i32, ptr %i, align 4, !dbg !305
+Chain 56:
+    %main_sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0, !dbg !306
+    %main_original_56 = load i32, ptr %main_sqrt, align 4, !dbg !306
+Chain 57:
+    %main_original_57 = load i32, ptr %i, align 4, !dbg !309
+    %main_inc80 = add nsw i32 %main_original_57, 1, !dbg !309
+Chain 58:
+    %main_original_58 = load i64, ptr %l, align 8, !dbg !313
+Chain 59:
+    %main_original_59 = load i64, ptr %l, align 8, !dbg !315
+Chain 60:
+    %main_sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0, !dbg !316
+    %main_original_60 = load i32, ptr %main_sqrt82, align 4, !dbg !316
+Chain 61:
+    %main_original_61 = load double, ptr %X, align 8, !dbg !322
+    %main_cmp86 = fcmp ole double %main_original_61, 3.600000e+02, !dbg !324
+Chain 62:
+    %main_original_62 = load double, ptr %X, align 8, !dbg !326
+Chain 63:
+    %main_original_63 = load double, ptr %X, align 8, !dbg !327
+    %main_mul90 = fmul double %main_original_63, %main_mul, !dbg !327
+    %main_div = fdiv double %main_mul90, 1.800000e+02, !dbg !327
+Chain 64:
+    %main_mul = fmul double 4.000000e+00, %call89, !dbg !327
+Chain 65:
+    %main_original_64 = load double, ptr %X, align 8, !dbg !329
+    %main_add93 = fadd double %main_original_64, 1.000000e+00, !dbg !329
+Chain 66:
+    %main_original_65 = load double, ptr %X, align 8, !dbg !337
+    %main_cmp100 = fcmp ole double %main_original_65, %main_original_66, !dbg !341
+Chain 67:
+    %main_mul98 = fmul double 4.000000e+00, %call97, !dbg !339
+    %main_original_66 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %main_mul98, double 0x3EB0C6F7A0B5ED8D), !dbg !340
+Chain 68:
+    %main_original_67 = load double, ptr %X, align 8, !dbg !343
+Chain 69:
+    %main_original_68 = load double, ptr %X, align 8, !dbg !344
+    %main_mul103 = fmul double %main_original_68, 1.800000e+02, !dbg !344
+    %main_div106 = fdiv double %main_mul103, %main_mul105, !dbg !344
+Chain 70:
+    %main_mul105 = fmul double 4.000000e+00, %call104, !dbg !344
+Chain 71:
+    %main_mul110 = fmul double 4.000000e+00, %call109, !dbg !346
+    %main_div111 = fdiv double %main_mul110, 1.800000e+02, !dbg !347
+    %main_add112 = fadd double %main_original_69, %main_div111, !dbg !348
+Chain 72:
+    %main_original_69 = load double, ptr %X, align 8, !dbg !348
+========= SolveCubic =========
+Chain 0:
+    %SolveCubic_original_0 = load double, ptr %b.addr, align 8, !dbg !86
+    %SolveCubic_div = fdiv double %SolveCubic_original_0, %SolveCubic_original_1, !dbg !88
+    %SolveCubic_conv = fpext double %SolveCubic_div to x86_fp80, !dbg !86
+Chain 1:
+    %SolveCubic_original_1 = load double, ptr %a.addr, align 8, !dbg !87
+Chain 2:
+    %SolveCubic_original_2 = load double, ptr %c.addr, align 8, !dbg !91
+    %SolveCubic_div1 = fdiv double %SolveCubic_original_2, %SolveCubic_original_3, !dbg !93
+    %SolveCubic_conv2 = fpext double %SolveCubic_div1 to x86_fp80, !dbg !91
+Chain 3:
+    %SolveCubic_original_3 = load double, ptr %a.addr, align 8, !dbg !92
+Chain 4:
+    %SolveCubic_original_4 = load double, ptr %d.addr, align 8, !dbg !96
+    %SolveCubic_div3 = fdiv double %SolveCubic_original_4, %SolveCubic_original_5, !dbg !98
+    %SolveCubic_conv4 = fpext double %SolveCubic_div3 to x86_fp80, !dbg !96
+Chain 5:
+    %SolveCubic_original_5 = load double, ptr %a.addr, align 8, !dbg !97
+Chain 6:
+    %SolveCubic_original_6 = load x86_fp80, ptr %a1, align 16, !dbg !101
+    %SolveCubic_original_9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_original_6, x86_fp80 %SolveCubic_original_7, x86_fp80 %SolveCubic_neg), !dbg !105
+    %SolveCubic_div6 = fdiv x86_fp80 %SolveCubic_original_9, 0xK40029000000000000000, !dbg !106
+Chain 7:
+    %SolveCubic_original_7 = load x86_fp80, ptr %a1, align 16, !dbg !102
+Chain 8:
+    %SolveCubic_original_8 = load x86_fp80, ptr %a2, align 16, !dbg !103
+    %SolveCubic_mul5 = fmul x86_fp80 0xK4000C000000000000000, %SolveCubic_original_8, !dbg !104
+    %SolveCubic_neg = fneg x86_fp80 %SolveCubic_mul5, !dbg !105
+Chain 9:
+    %SolveCubic_original_10 = load x86_fp80, ptr %a1, align 16, !dbg !109
+    %SolveCubic_mul = fmul x86_fp80 0xK40008000000000000000, %SolveCubic_original_10, !dbg !110
+    %SolveCubic_mul7 = fmul x86_fp80 %SolveCubic_mul, %SolveCubic_original_11, !dbg !112
+    %SolveCubic_original_15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_mul7, x86_fp80 %SolveCubic_original_12, x86_fp80 %SolveCubic_neg11), !dbg !118
+    %SolveCubic_original_17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %SolveCubic_original_16, x86_fp80 %SolveCubic_original_15), !dbg !120
+    %SolveCubic_div13 = fdiv x86_fp80 %SolveCubic_original_17, 0xK4004D800000000000000, !dbg !121
+Chain 10:
+    %SolveCubic_original_11 = load x86_fp80, ptr %a1, align 16, !dbg !111
+Chain 11:
+    %SolveCubic_original_12 = load x86_fp80, ptr %a1, align 16, !dbg !113
+Chain 12:
+    %SolveCubic_original_13 = load x86_fp80, ptr %a1, align 16, !dbg !114
+    %SolveCubic_mul9 = fmul x86_fp80 0xK40029000000000000000, %SolveCubic_original_13, !dbg !115
+    %SolveCubic_mul10 = fmul x86_fp80 %SolveCubic_mul9, %SolveCubic_original_14, !dbg !117
+    %SolveCubic_neg11 = fneg x86_fp80 %SolveCubic_mul10, !dbg !118
+Chain 13:
+    %SolveCubic_original_14 = load x86_fp80, ptr %a2, align 16, !dbg !116
+Chain 14:
+    %SolveCubic_original_16 = load x86_fp80, ptr %a3, align 16, !dbg !119
+Chain 15:
+    %SolveCubic_original_18 = load x86_fp80, ptr %R, align 16, !dbg !124
+    %SolveCubic_original_23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_original_18, x86_fp80 %SolveCubic_original_19, x86_fp80 %SolveCubic_neg17), !dbg !131
+    %SolveCubic_conv18 = fptrunc x86_fp80 %SolveCubic_original_23 to double, !dbg !124
+Chain 16:
+    %SolveCubic_original_19 = load x86_fp80, ptr %R, align 16, !dbg !125
+Chain 17:
+    %SolveCubic_original_20 = load x86_fp80, ptr %Q, align 16, !dbg !126
+    %SolveCubic_mul15 = fmul x86_fp80 %SolveCubic_original_20, %SolveCubic_original_21, !dbg !128
+    %SolveCubic_mul16 = fmul x86_fp80 %SolveCubic_mul15, %SolveCubic_original_22, !dbg !130
+    %SolveCubic_neg17 = fneg x86_fp80 %SolveCubic_mul16, !dbg !131
+Chain 18:
+    %SolveCubic_original_21 = load x86_fp80, ptr %Q, align 16, !dbg !127
+Chain 19:
+    %SolveCubic_original_22 = load x86_fp80, ptr %Q, align 16, !dbg !129
+Chain 20:
+    %SolveCubic_original_24 = load double, ptr %R2_Q3, align 8, !dbg !134
+    %SolveCubic_cmp = fcmp ole double %SolveCubic_original_24, 0.000000e+00, !dbg !136
+Chain 21:
+    %SolveCubic_original_25 = load ptr, ptr %solutions.addr, align 8, !dbg !137
+Chain 22:
+    %SolveCubic_original_26 = load x86_fp80, ptr %R, align 16, !dbg !140
+    %SolveCubic_div24 = fdiv x86_fp80 %SolveCubic_original_26, %SolveCubic_conv23, !dbg !147
+    %SolveCubic_conv25 = fptrunc x86_fp80 %SolveCubic_div24 to double, !dbg !140
+Chain 23:
+    %SolveCubic_original_27 = load x86_fp80, ptr %Q, align 16, !dbg !141
+    %SolveCubic_mul20 = fmul x86_fp80 %SolveCubic_original_27, %SolveCubic_original_28, !dbg !143
+    %SolveCubic_mul21 = fmul x86_fp80 %SolveCubic_mul20, %SolveCubic_original_29, !dbg !145
+    %SolveCubic_conv22 = fptrunc x86_fp80 %SolveCubic_mul21 to double, !dbg !141
+Chain 24:
+    %SolveCubic_original_28 = load x86_fp80, ptr %Q, align 16, !dbg !142
+Chain 25:
+    %SolveCubic_original_29 = load x86_fp80, ptr %Q, align 16, !dbg !144
+Chain 26:
+    %SolveCubic_conv23 = fpext double %call to x86_fp80, !dbg !146
+Chain 27:
+    %SolveCubic_original_30 = load x86_fp80, ptr %Q, align 16, !dbg !150
+    %SolveCubic_conv27 = fptrunc x86_fp80 %SolveCubic_original_30 to double, !dbg !150
+Chain 28:
+    %SolveCubic_mul29 = fmul double -2.000000e+00, %call28, !dbg !152
+    %SolveCubic_mul32 = fmul double %SolveCubic_mul29, %call31, !dbg !156
+    %SolveCubic_conv33 = fpext double %SolveCubic_mul32 to x86_fp80, !dbg !157
+    %SolveCubic_sub = fsub x86_fp80 %SolveCubic_conv33, %SolveCubic_div34, !dbg !160
+    %SolveCubic_conv35 = fptrunc x86_fp80 %SolveCubic_sub to double, !dbg !157
+Chain 29:
+    %SolveCubic_original_31 = load double, ptr %theta, align 8, !dbg !153
+    %SolveCubic_div30 = fdiv double %SolveCubic_original_31, 3.000000e+00, !dbg !154
+Chain 30:
+    %SolveCubic_original_32 = load x86_fp80, ptr %a1, align 16, !dbg !158
+    %SolveCubic_div34 = fdiv x86_fp80 %SolveCubic_original_32, 0xK4000C000000000000000, !dbg !159
+Chain 31:
+    %SolveCubic_original_33 = load ptr, ptr %x.addr, align 8, !dbg !161
+    %SolveCubic_arrayidx = getelementptr inbounds double, ptr %SolveCubic_original_33, i64 0, !dbg !161
+Chain 32:
+    %SolveCubic_original_34 = load x86_fp80, ptr %Q, align 16, !dbg !163
+    %SolveCubic_conv36 = fptrunc x86_fp80 %SolveCubic_original_34 to double, !dbg !163
+Chain 33:
+    %SolveCubic_mul38 = fmul double -2.000000e+00, %call37, !dbg !165
+    %SolveCubic_mul44 = fmul double %SolveCubic_mul38, %call43, !dbg !171
+    %SolveCubic_conv45 = fpext double %SolveCubic_mul44 to x86_fp80, !dbg !172
+    %SolveCubic_sub47 = fsub x86_fp80 %SolveCubic_conv45, %SolveCubic_div46, !dbg !175
+    %SolveCubic_conv48 = fptrunc x86_fp80 %SolveCubic_sub47 to double, !dbg !172
+Chain 34:
+    %SolveCubic_original_35 = load double, ptr %theta, align 8, !dbg !166
+    %SolveCubic_original_36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %SolveCubic_mul40, double %SolveCubic_original_35), !dbg !168
+    %SolveCubic_div42 = fdiv double %SolveCubic_original_36, 3.000000e+00, !dbg !169
+Chain 35:
+    %SolveCubic_mul40 = fmul double 4.000000e+00, %call39, !dbg !167
+Chain 36:
+    %SolveCubic_original_37 = load x86_fp80, ptr %a1, align 16, !dbg !173
+    %SolveCubic_div46 = fdiv x86_fp80 %SolveCubic_original_37, 0xK4000C000000000000000, !dbg !174
+Chain 37:
+    %SolveCubic_original_38 = load ptr, ptr %x.addr, align 8, !dbg !176
+    %SolveCubic_arrayidx49 = getelementptr inbounds double, ptr %SolveCubic_original_38, i64 1, !dbg !176
+Chain 38:
+    %SolveCubic_original_39 = load x86_fp80, ptr %Q, align 16, !dbg !178
+    %SolveCubic_conv50 = fptrunc x86_fp80 %SolveCubic_original_39 to double, !dbg !178
+Chain 39:
+    %SolveCubic_mul52 = fmul double -2.000000e+00, %call51, !dbg !180
+    %SolveCubic_mul58 = fmul double %SolveCubic_mul52, %call57, !dbg !186
+    %SolveCubic_conv59 = fpext double %SolveCubic_mul58 to x86_fp80, !dbg !187
+    %SolveCubic_sub61 = fsub x86_fp80 %SolveCubic_conv59, %SolveCubic_div60, !dbg !190
+    %SolveCubic_conv62 = fptrunc x86_fp80 %SolveCubic_sub61 to double, !dbg !187
+Chain 40:
+    %SolveCubic_original_40 = load double, ptr %theta, align 8, !dbg !181
+    %SolveCubic_original_41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %SolveCubic_mul54, double %SolveCubic_original_40), !dbg !183
+    %SolveCubic_div56 = fdiv double %SolveCubic_original_41, 3.000000e+00, !dbg !184
+Chain 41:
+    %SolveCubic_mul54 = fmul double 4.000000e+00, %call53, !dbg !182
+Chain 42:
+    %SolveCubic_original_42 = load x86_fp80, ptr %a1, align 16, !dbg !188
+    %SolveCubic_div60 = fdiv x86_fp80 %SolveCubic_original_42, 0xK4000C000000000000000, !dbg !189
+Chain 43:
+    %SolveCubic_original_43 = load ptr, ptr %x.addr, align 8, !dbg !191
+    %SolveCubic_arrayidx63 = getelementptr inbounds double, ptr %SolveCubic_original_43, i64 2, !dbg !191
+Chain 44:
+    %SolveCubic_original_44 = load ptr, ptr %solutions.addr, align 8, !dbg !194
+Chain 45:
+    %SolveCubic_original_45 = load double, ptr %R2_Q3, align 8, !dbg !197
+Chain 46:
+    %SolveCubic_original_46 = load x86_fp80, ptr %R, align 16, !dbg !199
+    %SolveCubic_conv65 = fptrunc x86_fp80 %SolveCubic_original_46 to double, !dbg !199
+    %SolveCubic_original_47 = call double @llvm.fabs.f64(double %SolveCubic_conv65), !dbg !200
+    %SolveCubic_add = fadd double %call64, %SolveCubic_original_47, !dbg !201
+Chain 47:
+    %SolveCubic_original_48 = load ptr, ptr %x.addr, align 8, !dbg !203
+    %SolveCubic_arrayidx67 = getelementptr inbounds double, ptr %SolveCubic_original_48, i64 0, !dbg !203
+Chain 48:
+    %SolveCubic_original_49 = load x86_fp80, ptr %Q, align 16, !dbg !205
+    %SolveCubic_div70 = fdiv x86_fp80 %SolveCubic_original_49, %SolveCubic_conv69, !dbg !207
+    %SolveCubic_add73 = fadd x86_fp80 %SolveCubic_conv72, %SolveCubic_div70, !dbg !209
+    %SolveCubic_conv74 = fptrunc x86_fp80 %SolveCubic_add73 to double, !dbg !209
+Chain 49:
+    %SolveCubic_original_50 = load ptr, ptr %x.addr, align 8, !dbg !206
+    %SolveCubic_arrayidx68 = getelementptr inbounds double, ptr %SolveCubic_original_50, i64 0, !dbg !206
+    %SolveCubic_original_51 = load double, ptr %SolveCubic_arrayidx68, align 8, !dbg !206
+    %SolveCubic_conv69 = fpext double %SolveCubic_original_51 to x86_fp80, !dbg !206
+Chain 50:
+    %SolveCubic_original_52 = load ptr, ptr %x.addr, align 8, !dbg !208
+    %SolveCubic_arrayidx71 = getelementptr inbounds double, ptr %SolveCubic_original_52, i64 0, !dbg !208
+    %SolveCubic_original_53 = load double, ptr %SolveCubic_arrayidx71, align 8, !dbg !209
+    %SolveCubic_conv72 = fpext double %SolveCubic_original_53 to x86_fp80, !dbg !209
+Chain 51:
+    %SolveCubic_original_54 = load x86_fp80, ptr %R, align 16, !dbg !210
+    %SolveCubic_cmp75 = fcmp olt x86_fp80 %SolveCubic_original_54, 0xK00000000000000000000, !dbg !211
+    %SolveCubic_original_55 = zext i1 %SolveCubic_cmp75 to i64, !dbg !212
+Chain 52:
+    %SolveCubic_cond = select i1 %SolveCubic_cmp75, i32 1, i32 -1, !dbg !212
+    %SolveCubic_conv77 = sitofp i32 %SolveCubic_cond to double, !dbg !212
+    %SolveCubic_mul79 = fmul double %SolveCubic_original_57, %SolveCubic_conv77, !dbg !214
+Chain 53:
+    %SolveCubic_original_56 = load ptr, ptr %x.addr, align 8, !dbg !213
+    %SolveCubic_arrayidx78 = getelementptr inbounds double, ptr %SolveCubic_original_56, i64 0, !dbg !213
+    %SolveCubic_original_57 = load double, ptr %SolveCubic_arrayidx78, align 8, !dbg !214
+Chain 54:
+    %SolveCubic_original_58 = load x86_fp80, ptr %a1, align 16, !dbg !215
+    %SolveCubic_div80 = fdiv x86_fp80 %SolveCubic_original_58, 0xK4000C000000000000000, !dbg !216
+    %SolveCubic_sub83 = fsub x86_fp80 %SolveCubic_conv82, %SolveCubic_div80, !dbg !218
+    %SolveCubic_conv84 = fptrunc x86_fp80 %SolveCubic_sub83 to double, !dbg !218
+Chain 55:
+    %SolveCubic_original_59 = load ptr, ptr %x.addr, align 8, !dbg !217
+    %SolveCubic_arrayidx81 = getelementptr inbounds double, ptr %SolveCubic_original_59, i64 0, !dbg !217
+    %SolveCubic_original_60 = load double, ptr %SolveCubic_arrayidx81, align 8, !dbg !218
+    %SolveCubic_conv82 = fpext double %SolveCubic_original_60 to x86_fp80, !dbg !218
+========= usqrt =========
+Chain 0:
+    %usqrt_original_0 = load i32, ptr %i, align 4, !dbg !91
+    %usqrt_cmp = icmp slt i32 %usqrt_original_0, 32, !dbg !93
+Chain 1:
+    %usqrt_original_1 = load i64, ptr %r, align 8, !dbg !95
+    %usqrt_shl = shl i64 %usqrt_original_1, 2, !dbg !97
+    %usqrt_add = add i64 %usqrt_shl, %usqrt_shr, !dbg !99
+Chain 2:
+    %usqrt_original_2 = load i64, ptr %x.addr, align 8, !dbg !98
+    %usqrt_and = and i64 %usqrt_original_2, 3221225472, !dbg !98
+    %usqrt_shr = lshr i64 %usqrt_and, 30, !dbg !98
+Chain 3:
+    %usqrt_original_3 = load i64, ptr %x.addr, align 8, !dbg !101
+    %usqrt_shl1 = shl i64 %usqrt_original_3, 2, !dbg !101
+Chain 4:
+    %usqrt_original_4 = load i64, ptr %a, align 8, !dbg !102
+    %usqrt_shl2 = shl i64 %usqrt_original_4, 1, !dbg !102
+Chain 5:
+    %usqrt_original_5 = load i64, ptr %a, align 8, !dbg !103
+    %usqrt_shl3 = shl i64 %usqrt_original_5, 1, !dbg !104
+    %usqrt_add4 = add i64 %usqrt_shl3, 1, !dbg !105
+Chain 6:
+    %usqrt_original_6 = load i64, ptr %r, align 8, !dbg !107
+    %usqrt_cmp5 = icmp uge i64 %usqrt_original_6, %usqrt_original_7, !dbg !110
+Chain 7:
+    %usqrt_original_7 = load i64, ptr %e, align 8, !dbg !109
+Chain 8:
+    %usqrt_original_8 = load i64, ptr %e, align 8, !dbg !111
+    %usqrt_sub = sub i64 %usqrt_original_9, %usqrt_original_8, !dbg !113
+Chain 9:
+    %usqrt_original_9 = load i64, ptr %r, align 8, !dbg !113
+Chain 10:
+    %usqrt_original_10 = load i64, ptr %a, align 8, !dbg !114
+    %usqrt_inc = add i64 %usqrt_original_10, 1, !dbg !114
+Chain 11:
+    %usqrt_original_11 = load i32, ptr %i, align 4, !dbg !117
+    %usqrt_inc6 = add nsw i32 %usqrt_original_11, 1, !dbg !117
+Chain 12:
+    %usqrt_original_12 = load ptr, ptr %q.addr, align 8, !dbg !122
+========= rad2deg =========
+Chain 0:
+    %rad2deg_original_0 = load double, ptr %rad.addr, align 8, !dbg !70
+    %rad2deg_mul = fmul double 1.800000e+02, %rad2deg_original_0, !dbg !71
+    %rad2deg_div = fdiv double %rad2deg_mul, %rad2deg_mul1, !dbg !73
+Chain 1:
+    %rad2deg_mul1 = fmul double 4.000000e+00, %call, !dbg !72
+========= deg2rad =========
+Chain 0:
+    %deg2rad_mul = fmul double 4.000000e+00, %call, !dbg !70
+    %deg2rad_mul1 = fmul double %deg2rad_mul, %deg2rad_original_0, !dbg !72
+    %deg2rad_div = fdiv double %deg2rad_mul1, 1.800000e+02, !dbg !73
+Chain 1:
+    %deg2rad_original_0 = load double, ptr %deg.addr, align 8, !dbg !71

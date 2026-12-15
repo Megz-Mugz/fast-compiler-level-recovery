@@ -1,5 +1,6 @@
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/StringRef.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
@@ -29,21 +30,37 @@ public:
       return false;
 
     Copies.clear();
+    // Chains are printed per function below, so discard the previous
+    // function's entries before collecting this function's metadata.
+    AllChains.clear();
     SmallVector<Instruction *, 128> OriginalInstructions;
 
     for (BasicBlock &BB : F) {
-      errs() << "\n\n------ Now processing: " << BB.getName() << " ------\n";
+      // errs() << "\n\n------ Now processing: " << BB.getName() << " ------\n";
       for (Instruction &Inst : BB) {
         OriginalInstructions.push_back(&Inst);
 
       }
     }
 
-    TrackInstructionRedundancy(OriginalInstructions);
+    TrackInstructionRedundancy(OriginalInstructions, F.getName());
 
 
     // Only annotate meta data for instructions that are copyable
+    errs() << "========= " << F.getName() << " =========" << "\n";
     FillInstructionMetaData(Copies);
+
+    // print all chains here, 
+    for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
+        errs() << "Chain " << ChainIndex << ":\n";
+
+        for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
+            errs() << "  ";
+            Inst->print(errs());
+            errs() << "\n";
+        }
+    }
+
 
     CleanRedundantInstructions(Copies);
 
@@ -58,7 +75,8 @@ private:
   /*
     Determines which instructions to make copies for and makes triplicates them. 
   */
-  void TrackInstructionRedundancy(ArrayRef<Instruction *> OriginalInstructions) {
+  void TrackInstructionRedundancy(ArrayRef<Instruction *> OriginalInstructions,
+                                  StringRef FunctionName) {
     unsigned NextCopyID = 0;
     for (Instruction *Original : OriginalInstructions) {
       if (!CanReplicate(*Original))
@@ -66,6 +84,10 @@ private:
 
       if (!Original->hasName())
         Original->setName("original_" + std::to_string(NextCopyID++));
+
+      // LLVM only requires SSA names to be unique within a function. Prefix
+      // them with the function name so chain dumps are unambiguous module-wide.
+      Original->setName(FunctionName.str() + "_" + Original->getName().str());
 
       Instruction *Copy1 = Original->clone();
       Instruction *Copy2 = Original->clone();

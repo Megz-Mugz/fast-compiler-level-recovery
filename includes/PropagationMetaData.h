@@ -13,34 +13,41 @@ using ErrorPropagationPercentage = double;
 using MaskedErrorPercentage = double;
 using NonBenignPercentage = double;
 
-using ErrorPropagationData = std::tuple<ErrorPropagationPercentage, MaskedErrorPercentage, NonBenignPercentage>;
+using ErrorPropagationData = std::tuple<ErrorPropagationPercentage, 
+                                MaskedErrorPercentage, 
+                                NonBenignPercentage>;
+
+constexpr ErrorPropagationPercentage FullPropagation = 1;
+constexpr MaskedErrorPercentage NoMasking = 0;
+
+constexpr size_t OperandToShift = 0;
+constexpr size_t ShiftByOperand = 1;
 
 struct PropagationMetaData {
     // Error Propagation 
     double ErrorPropagation = 0.0;
     double MaskedError = 0.0;
     double NonBenignError = 0.0;
-    double CummulativePropagation = 0.0;
 
     // Performance estimates, in cycles
     double NumberOfCycles = 0.0;
-    double CummulativeCycles = 0.0;
 
-    // Purely for book keeping
-    std::string Name = "";
-};
-
-struct ChainMetaData {
+    // Cummulative Propagation
     double CummulativePropagation = 0.0;
-    double NumberOfCycles = 0.0;
-    SmallVector<DenseMap<const Instruction *, PropagationMetaData>> Instructions;
+    double CummulativeCycles = 0.0;
 };
 
-extern DenseMap<const Instruction *, PropagationMetaData> InstructionMetaData;
+// Maps all Instructions within a chain (in order) 
+// to their annotated propagation meta data.
+using IndividualChains =
+    MapVector<const Instruction *, PropagationMetaData>;
 
-extern SmallVector<ChainMetaData *, 128> Chains;
+// Storage of all chains in order they appear. 
+extern SmallVector<IndividualChains> AllChains;
 
 // Log when the current instruction uses the immediately preceding instruction.
 void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies);
 
-std::tuple<ErrorPropagationPercentage, MaskedErrorPercentage, NonBenignPercentage> FillErrorPropagationData(const Instruction* Inst);
+ErrorPropagationData FillErrorPropagationData(const Instruction* Inst);
+
+void AddToChain(const Instruction* Inst, PropagationMetaData MetaData);

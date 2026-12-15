@@ -3,58 +3,42 @@
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include <tuple>
 using namespace llvm;
 
-extern DenseMap<const Instruction *, PropagationMetaData> InstructionMetaData;
 
-/*
-    TODO later on, you will need to figure out how to do teh maping between LLVM ir instructions & llvm mca
+SmallVector<IndividualChains> AllChains;
 
-    Error propagation rules (TRIDENT Style):
-
-    only pay special attention if the instructoin is teh following:
-
-    lshr, shl, truc, and, or, icmp, xor, mul
-
-    add more rules later
-
-*/
 void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies) {
 
     for (const auto& [Inst,  _] : Copies){
-        /*
-            Now we need to figure out the cummulative propagation data, let's focus on fault propagation first
-            (CummulativePropagation) 
-
-            determine if this instruction has any users that we've already seen in InstructionMetaData
-                - can use "is_contained"
-            if it does have users we've already seen, add it to it's chain's "Instructions" vector
-            then, do the necessary math to update CummulativePropagation
-
-            if it does not, that indicates this instruction is the start of a new chain
-                - Create a new chain struct "ChainMetaData"
-                - add this current instruction with it's "InstructionPropagationMetaData" to the vector 
-        */
-
+        
         // 1. As every instruction comes in, make an entry for the "InstructionPropagationMetaData" struct
-        PropagationMetaData MetaData();
+        PropagationMetaData MetaData;
 
         // 2. For the current instruction, figure out: ErrorPropagation, MaskedError, and NonBenignError 
-        auto [ErrorPropagation, MaskedError, NonBenignError] = FillErrorPropagationData(Inst);
+        auto [ErrorPropagation, MaskedError, NonBenignError] =
+            FillErrorPropagationData(Inst);
+
+        MetaData.ErrorPropagation = ErrorPropagation;
+        MetaData.MaskedError = MaskedError;
+        MetaData.NonBenignError = NonBenignError;
         
+        // 3. Get each instruction's latency 
+        // auto NumberOfCycles = CalculateInstructionLatency(Inst);
+
+        // errs() << Inst->getName() << " " << Inst->getOpcodeName() << " " << MetaData.ErrorPropagation << "\n";
+        // Inst->print(errs());
+        // errs() << "\n\n";
+
+        // 4. Put the instruction into the proper chain & update MetaData's CummulativePropagation & 
+        // CummulativeCycles fields
+        AddToChain(Inst, MetaData);
 
         // errs() << *Inst << "\n";
-
-        /*
-            at the end, go through all "Chains" and if their "CummulativePropagation" or "NumberOfCycles" is 0, 
-            update it w/ "CummulativePropagation" and "CummulativeCycles" from the last instruction in 
-            "Instructions" belonging to ChainMetaData
-        */
     }
 
-
-    errs() << "============================\n";
 }
 
 /*
@@ -70,52 +54,103 @@ ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
 
     switch(Inst->getOpcode()){
         
-        case Instruction::Shl:
-            errs() << "INSIDE SHL\n";
-            for (size_t i{}; i < Inst->getNumOperands(); ++i){
-                const auto Operand = Inst->getOperand(i);
-                errs() << "Operand " << i << ": " << *Operand << "\n";
-            }
-            break;
+        case Instruction::Shl: 
+        {
+            Value *ShiftedValue = Inst->getOperand(OperandToShift);
 
+            auto *IntTy = dyn_cast<IntegerType>(ShiftedValue->getType());
+            
+            auto *ShiftAmount =
+                dyn_cast<ConstantInt>(Inst->getOperand(ShiftByOperand));
+
+            // if (IntTy && ShiftAmount) {
+            //     errs() << "Shifting an i" << IntTy->getBitWidth()
+            //         << " value by " << ShiftAmount->getZExtValue()
+            //         << " bits\n";
+            // }
+            auto UnshiftedBits = IntTy->getBitWidth();
+            auto ShiftedBits = ShiftAmount->getZExtValue();
+            double MaskedError =
+                static_cast<double>(ShiftAmount->getZExtValue()) /
+                IntTy->getBitWidth();
+
+            return {
+                FullPropagation - MaskedError, 
+                MaskedError, 
+                FullPropagation - MaskedError
+            };
+            break;
+        }
+            
+        
         case Instruction::Mul:
-            errs() << "you are in mul\n";
             break;
 
         case Instruction::LShr:
-            errs() << "INSIDE LSHL\n";
-            for (const Value *Op : Inst->operands()){
-                Op->print(llvm::errs());
-            }
             break;
 
         case Instruction::Trunc:
-            errs() << "you are in trunc\n";
             break;
         
         case Instruction::And:
-            errs() << "you are in and\n";
             break;
         
         case Instruction::Or:
-            errs() << "you are in or\n";
             break;
         
         case Instruction::Xor:
-            errs() << "you are in xor\n";
             break;
 
         case Instruction::ICmp:
-            errs() << "you are in icmp\n";
             break;  
         
         case Instruction::FCmp:
-            errs() << "you are in fcmp\n";
             break;  
 
+        case Instruction::SExt:
+            break;
+
         default:
-            return {1, 0, 1};
+            // errs() << Inst->getName() << "\n";
+            break;
     }
-    errs() << "returned this here\n";
-    return {1, 0, 1};
+    
+    return {FullPropagation, NoMasking, FullPropagation - NoMasking};
+}
+
+void AddToChain(const Instruction* Inst, PropagationMetaData MetaData){
+    // Continue a chain only when this instruction directly consumes the
+    // chain's last instruction. Otherwise, it starts a new chain.
+    for (IndividualChains &Chain : AllChains) {
+        if (Chain.empty())
+            continue;
+
+        auto Last = Chain.end();
+        --Last;
+        const Instruction *Previous = Last->first;
+
+        bool UsesPrevious = false;
+        for (const Use &Operand : Inst->operands()) {
+            if (Operand.get() == Previous) {
+                UsesPrevious = true;
+                break;
+            }
+        }
+
+        if (!UsesPrevious)
+            continue;
+
+        MetaData.CummulativePropagation =
+            Last->second.CummulativePropagation * MetaData.ErrorPropagation;
+        MetaData.CummulativeCycles =
+            Last->second.CummulativeCycles + MetaData.NumberOfCycles;
+        Chain[Inst] = MetaData;
+        return;
+    }
+
+    // No existing chain ends at a value used by Inst, so start one here.
+    MetaData.CummulativePropagation = MetaData.ErrorPropagation;
+    MetaData.CummulativeCycles = MetaData.NumberOfCycles;
+    AllChains.emplace_back();
+    AllChains.back()[Inst] = MetaData;
 }
