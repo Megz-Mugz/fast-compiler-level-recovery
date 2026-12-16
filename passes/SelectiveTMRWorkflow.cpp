@@ -47,19 +47,27 @@ public:
 
 
     // Only annotate meta data for instructions that are copyable
-    errs() << "========= " << F.getName() << " =========" << "\n";
+    // errs() << "========= " << F.getName() << " =========" << "\n";
     FillInstructionMetaData(Copies);
+    // Update the per chain propagation
 
-    // print all chains here, 
+    // Print cumulative propagation for chains with multiple instructions.
     for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
+        // Skip if the chain only has 1 instruction
+        if (AllChains[ChainIndex].size() <= 1) continue;
+
+        // Only show the chain if the last "MetaData.CummulativeErrorPropagation"
+        // is not 1
+        if (AllChains[ChainIndex].back().second.CummulativeErrorPropagation == 1) continue;
+        
         errs() << "Chain " << ChainIndex << ":\n";
 
         for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
-            errs() << "  ";
-            Inst->print(errs());
-            errs() << "\n";
+            errs() << "  " << Inst->getName() << " -> "
+                   << formatv("{0:P2}", MetaData.CummulativeErrorPropagation) << "\n";
         }
     }
+
 
 
     CleanRedundantInstructions(Copies);

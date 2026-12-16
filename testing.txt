@@ -1,442 +1,831 @@
-========= main =========
-Chain 0:
-    %main_original_0 = load double, ptr %a1, align 8, !dbg !126
-Chain 1:
-    %main_original_1 = load double, ptr %b1, align 8, !dbg !127
-Chain 2:
-    %main_original_2 = load double, ptr %c1, align 8, !dbg !128
-Chain 3:
-    %main_original_3 = load double, ptr %d1, align 8, !dbg !129
-Chain 4:
-    %main_arraydecay = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !130
-Chain 5:
-    %main_original_4 = load i32, ptr %i, align 4, !dbg !136
-    %main_cmp = icmp slt i32 %main_original_4, %main_original_5, !dbg !139
-Chain 6:
-    %main_original_5 = load i32, ptr %solutions, align 4, !dbg !138
-Chain 7:
-    %main_original_6 = load i32, ptr %i, align 4, !dbg !141
-    %main_idxprom = sext i32 %main_original_6 to i64, !dbg !142
-    %main_arrayidx = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom, !dbg !142
-    %main_original_7 = load double, ptr %main_arrayidx, align 8, !dbg !142
-Chain 8:
-    %main_original_8 = load i32, ptr %i, align 4, !dbg !144
-    %main_inc = add nsw i32 %main_original_8, 1, !dbg !144
-Chain 9:
-    %main_original_9 = load double, ptr %a2, align 8, !dbg !150
-Chain 10:
-    %main_original_10 = load double, ptr %b2, align 8, !dbg !151
-Chain 11:
-    %main_original_11 = load double, ptr %c2, align 8, !dbg !152
-Chain 12:
-    %main_original_12 = load double, ptr %d2, align 8, !dbg !153
-Chain 13:
-    %main_arraydecay4 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !154
-Chain 14:
-    %main_original_13 = load i32, ptr %i, align 4, !dbg !160
-    %main_cmp7 = icmp slt i32 %main_original_13, %main_original_14, !dbg !163
-Chain 15:
-    %main_original_14 = load i32, ptr %solutions, align 4, !dbg !162
-Chain 16:
-    %main_original_15 = load i32, ptr %i, align 4, !dbg !165
-    %main_idxprom9 = sext i32 %main_original_15 to i64, !dbg !166
-    %main_arrayidx10 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom9, !dbg !166
-    %main_original_16 = load double, ptr %main_arrayidx10, align 8, !dbg !166
-Chain 17:
-    %main_original_17 = load i32, ptr %i, align 4, !dbg !168
-    %main_inc13 = add nsw i32 %main_original_17, 1, !dbg !168
-Chain 18:
-    %main_original_18 = load double, ptr %a3, align 8, !dbg !173
-Chain 19:
-    %main_original_19 = load double, ptr %b3, align 8, !dbg !174
-Chain 20:
-    %main_original_20 = load double, ptr %c3, align 8, !dbg !175
-Chain 21:
-    %main_original_21 = load double, ptr %d3, align 8, !dbg !176
-Chain 22:
-    %main_arraydecay16 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !177
-Chain 23:
-    %main_original_22 = load i32, ptr %i, align 4, !dbg !183
-    %main_cmp19 = icmp slt i32 %main_original_22, %main_original_23, !dbg !186
-Chain 24:
-    %main_original_23 = load i32, ptr %solutions, align 4, !dbg !185
-Chain 25:
-    %main_original_24 = load i32, ptr %i, align 4, !dbg !188
-    %main_idxprom21 = sext i32 %main_original_24 to i64, !dbg !189
-    %main_arrayidx22 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom21, !dbg !189
-    %main_original_25 = load double, ptr %main_arrayidx22, align 8, !dbg !189
-Chain 26:
-    %main_original_26 = load i32, ptr %i, align 4, !dbg !191
-    %main_inc25 = add nsw i32 %main_original_26, 1, !dbg !191
-Chain 27:
-    %main_original_27 = load double, ptr %a4, align 8, !dbg !196
-Chain 28:
-    %main_original_28 = load double, ptr %b4, align 8, !dbg !197
-Chain 29:
-    %main_original_29 = load double, ptr %c4, align 8, !dbg !198
-Chain 30:
-    %main_original_30 = load double, ptr %d4, align 8, !dbg !199
-Chain 31:
-    %main_arraydecay28 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !200
-Chain 32:
-    %main_original_31 = load i32, ptr %i, align 4, !dbg !206
-    %main_cmp31 = icmp slt i32 %main_original_31, %main_original_32, !dbg !209
-Chain 33:
-    %main_original_32 = load i32, ptr %solutions, align 4, !dbg !208
-Chain 34:
-    %main_original_33 = load i32, ptr %i, align 4, !dbg !211
-    %main_idxprom33 = sext i32 %main_original_33 to i64, !dbg !212
-    %main_arrayidx34 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom33, !dbg !212
-    %main_original_34 = load double, ptr %main_arrayidx34, align 8, !dbg !212
-Chain 35:
-    %main_original_35 = load i32, ptr %i, align 4, !dbg !214
-    %main_inc37 = add nsw i32 %main_original_35, 1, !dbg !214
-Chain 36:
-    %main_original_36 = load double, ptr %a1, align 8, !dbg !222
-    %main_cmp41 = fcmp olt double %main_original_36, 1.000000e+01, !dbg !224
-Chain 37:
-    %main_original_37 = load double, ptr %b1, align 8, !dbg !230
-    %main_cmp44 = fcmp ogt double %main_original_37, 0.000000e+00, !dbg !232
-Chain 38:
-    %main_original_38 = load double, ptr %c1, align 8, !dbg !238
-    %main_cmp47 = fcmp olt double %main_original_38, 1.500000e+01, !dbg !240
-Chain 39:
-    %main_original_39 = load double, ptr %d1, align 8, !dbg !246
-    %main_cmp50 = fcmp ogt double %main_original_39, -1.100000e+01, !dbg !248
-Chain 40:
-    %main_original_40 = load double, ptr %a1, align 8, !dbg !250
-Chain 41:
-    %main_original_41 = load double, ptr %b1, align 8, !dbg !252
-Chain 42:
-    %main_original_42 = load double, ptr %c1, align 8, !dbg !253
-Chain 43:
-    %main_original_43 = load double, ptr %d1, align 8, !dbg !254
-Chain 44:
-    %main_arraydecay52 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 0, !dbg !255
-Chain 45:
-    %main_original_44 = load i32, ptr %i, align 4, !dbg !261
-    %main_cmp55 = icmp slt i32 %main_original_44, %main_original_45, !dbg !264
-Chain 46:
-    %main_original_45 = load i32, ptr %solutions, align 4, !dbg !263
-Chain 47:
-    %main_original_46 = load i32, ptr %i, align 4, !dbg !266
-    %main_idxprom57 = sext i32 %main_original_46 to i64, !dbg !267
-    %main_arrayidx58 = getelementptr inbounds [3 x double], ptr %x, i64 0, i64 %main_idxprom57, !dbg !267
-    %main_original_47 = load double, ptr %main_arrayidx58, align 8, !dbg !267
-Chain 48:
-    %main_original_48 = load i32, ptr %i, align 4, !dbg !269
-    %main_inc61 = add nsw i32 %main_original_48, 1, !dbg !269
-Chain 49:
-    %main_original_49 = load double, ptr %d1, align 8, !dbg !275
-    %main_dec = fadd double %main_original_49, -1.000000e+00, !dbg !275
-Chain 50:
-    %main_original_50 = load double, ptr %c1, align 8, !dbg !280
-    %main_add = fadd double %main_original_50, 5.000000e-01, !dbg !280
-Chain 51:
-    %main_original_51 = load double, ptr %b1, align 8, !dbg !285
-    %main_dec69 = fadd double %main_original_51, -1.000000e+00, !dbg !285
-Chain 52:
-    %main_original_52 = load double, ptr %a1, align 8, !dbg !290
-    %main_inc72 = fadd double %main_original_52, 1.000000e+00, !dbg !290
-Chain 53:
-    %main_original_53 = load i32, ptr %i, align 4, !dbg !298
-    %main_cmp76 = icmp slt i32 %main_original_53, 1001, !dbg !300
-Chain 54:
-    %main_original_54 = load i32, ptr %i, align 4, !dbg !302
-    %main_conv = sext i32 %main_original_54 to i64, !dbg !302
-Chain 55:
-    %main_original_55 = load i32, ptr %i, align 4, !dbg !305
-Chain 56:
-    %main_sqrt = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0, !dbg !306
-    %main_original_56 = load i32, ptr %main_sqrt, align 4, !dbg !306
-Chain 57:
-    %main_original_57 = load i32, ptr %i, align 4, !dbg !309
-    %main_inc80 = add nsw i32 %main_original_57, 1, !dbg !309
 Chain 58:
-    %main_original_58 = load i64, ptr %l, align 8, !dbg !313
-Chain 59:
-    %main_original_59 = load i64, ptr %l, align 8, !dbg !315
-Chain 60:
-    %main_sqrt82 = getelementptr inbounds nuw %struct.int_sqrt, ptr %q, i32 0, i32 0, !dbg !316
-    %main_original_60 = load i32, ptr %main_sqrt82, align 4, !dbg !316
-Chain 61:
-    %main_original_61 = load double, ptr %X, align 8, !dbg !322
-    %main_cmp86 = fcmp ole double %main_original_61, 3.600000e+02, !dbg !324
-Chain 62:
-    %main_original_62 = load double, ptr %X, align 8, !dbg !326
+  _ZN6DomainC2Eiiiiiiiii_mul -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_mul2 -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_original_0 -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_original_2 -> 96.88%
+  _ZN6DomainC2Eiiiiiiiii_original_3 -> 96.88%
 Chain 63:
-    %main_original_63 = load double, ptr %X, align 8, !dbg !327
-    %main_mul90 = fmul double %main_original_63, %main_mul, !dbg !327
-    %main_div = fdiv double %main_mul90, 1.800000e+02, !dbg !327
-Chain 64:
-    %main_mul = fmul double 4.000000e+00, %call89, !dbg !327
-Chain 65:
-    %main_original_64 = load double, ptr %X, align 8, !dbg !329
-    %main_add93 = fadd double %main_original_64, 1.000000e+00, !dbg !329
-Chain 66:
-    %main_original_65 = load double, ptr %X, align 8, !dbg !337
-    %main_cmp100 = fcmp ole double %main_original_65, %main_original_66, !dbg !341
-Chain 67:
-    %main_mul98 = fmul double 4.000000e+00, %call97, !dbg !339
-    %main_original_66 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %main_mul98, double 0x3EB0C6F7A0B5ED8D), !dbg !340
-Chain 68:
-    %main_original_67 = load double, ptr %X, align 8, !dbg !343
-Chain 69:
-    %main_original_68 = load double, ptr %X, align 8, !dbg !344
-    %main_mul103 = fmul double %main_original_68, 1.800000e+02, !dbg !344
-    %main_div106 = fdiv double %main_mul103, %main_mul105, !dbg !344
-Chain 70:
-    %main_mul105 = fmul double 4.000000e+00, %call104, !dbg !344
-Chain 71:
-    %main_mul110 = fmul double 4.000000e+00, %call109, !dbg !346
-    %main_div111 = fdiv double %main_mul110, 1.800000e+02, !dbg !347
-    %main_add112 = fadd double %main_original_69, %main_div111, !dbg !348
-Chain 72:
-    %main_original_69 = load double, ptr %X, align 8, !dbg !348
-========= SolveCubic =========
+  _ZN6DomainC2Eiiiiiiiii_wide.trip.count -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_n.vec -> 45.31%
+  _ZN6DomainC2Eiiiiiiiii_original_28 -> 45.31%
+Chain 73:
+  _ZN6DomainC2Eiiiiiiiii_xtraiter -> 1.56%
+  _ZN6DomainC2Eiiiiiiiii_lcmp.mod.not -> 1.56%
+Chain 82:
+  _ZN6DomainC2Eiiiiiiiii_n.vec484 -> 45.31%
+  _ZN6DomainC2Eiiiiiiiii_original_34 -> 45.31%
+Chain 104:
+  _ZN6DomainC2Eiiiiiiiii_wide.trip.count410 -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_n.vec501 -> 45.31%
+  _ZN6DomainC2Eiiiiiiiii_original_88 -> 45.31%
+Chain 111:
+  _ZN6DomainC2Eiiiiiiiii_xtraiter525 -> 1.56%
+  _ZN6DomainC2Eiiiiiiiii_lcmp.mod526.not -> 1.56%
+Chain 124:
+  _ZN6DomainC2Eiiiiiiiii_n.vec518 -> 45.31%
+  _ZN6DomainC2Eiiiiiiiii_original_106 -> 45.31%
+Chain 130:
+  _ZN6DomainC2Eiiiiiiiii_xtraiter527 -> 1.56%
+  _ZN6DomainC2Eiiiiiiiii_lcmp.mod528.not -> 1.56%
+Chain 144:
+  _ZN6DomainC2Eiiiiiiiii_original_110 -> 100.00%
+  _ZN6DomainC2Eiiiiiiiii_original_111 -> 95.31%
+Chain 157:
+  _ZN6DomainC2Eiiiiiiiii_sext.i -> 50.00%
+  _ZN6DomainC2Eiiiiiiiii_original_115 -> 25.00%
 Chain 0:
-    %SolveCubic_original_0 = load double, ptr %b.addr, align 8, !dbg !86
-    %SolveCubic_div = fdiv double %SolveCubic_original_0, %SolveCubic_original_1, !dbg !88
-    %SolveCubic_conv = fpext double %SolveCubic_div to x86_fp80, !dbg !86
+  _ZN6Domain22AllocateElemPersistentEi_m_nodelist -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_1 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i -> 96.88%
 Chain 1:
-    %SolveCubic_original_1 = load double, ptr %a.addr, align 8, !dbg !87
-Chain 2:
-    %SolveCubic_original_2 = load double, ptr %c.addr, align 8, !dbg !91
-    %SolveCubic_div1 = fdiv double %SolveCubic_original_2, %SolveCubic_original_3, !dbg !93
-    %SolveCubic_conv2 = fpext double %SolveCubic_div1 to x86_fp80, !dbg !91
-Chain 3:
-    %SolveCubic_original_3 = load double, ptr %a.addr, align 8, !dbg !92
-Chain 4:
-    %SolveCubic_original_4 = load double, ptr %d.addr, align 8, !dbg !96
-    %SolveCubic_div3 = fdiv double %SolveCubic_original_4, %SolveCubic_original_5, !dbg !98
-    %SolveCubic_conv4 = fpext double %SolveCubic_div3 to x86_fp80, !dbg !96
+  _ZN6Domain22AllocateElemPersistentEi_mul -> 90.62%
+  _ZN6Domain22AllocateElemPersistentEi_conv -> 90.62%
+  _ZN6Domain22AllocateElemPersistentEi_sub.i -> 90.62%
 Chain 5:
-    %SolveCubic_original_5 = load double, ptr %a.addr, align 8, !dbg !97
-Chain 6:
-    %SolveCubic_original_6 = load x86_fp80, ptr %a1, align 16, !dbg !101
-    %SolveCubic_original_9 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_original_6, x86_fp80 %SolveCubic_original_7, x86_fp80 %SolveCubic_neg), !dbg !105
-    %SolveCubic_div6 = fdiv x86_fp80 %SolveCubic_original_9, 0xK40029000000000000000, !dbg !106
-Chain 7:
-    %SolveCubic_original_7 = load x86_fp80, ptr %a1, align 16, !dbg !102
-Chain 8:
-    %SolveCubic_original_8 = load x86_fp80, ptr %a2, align 16, !dbg !103
-    %SolveCubic_mul5 = fmul x86_fp80 0xK4000C000000000000000, %SolveCubic_original_8, !dbg !104
-    %SolveCubic_neg = fneg x86_fp80 %SolveCubic_mul5, !dbg !105
-Chain 9:
-    %SolveCubic_original_10 = load x86_fp80, ptr %a1, align 16, !dbg !109
-    %SolveCubic_mul = fmul x86_fp80 0xK40008000000000000000, %SolveCubic_original_10, !dbg !110
-    %SolveCubic_mul7 = fmul x86_fp80 %SolveCubic_mul, %SolveCubic_original_11, !dbg !112
-    %SolveCubic_original_15 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_mul7, x86_fp80 %SolveCubic_original_12, x86_fp80 %SolveCubic_neg11), !dbg !118
-    %SolveCubic_original_17 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 0xK4003D800000000000000, x86_fp80 %SolveCubic_original_16, x86_fp80 %SolveCubic_original_15), !dbg !120
-    %SolveCubic_div13 = fdiv x86_fp80 %SolveCubic_original_17, 0xK4004D800000000000000, !dbg !121
+  _ZN6Domain22AllocateElemPersistentEi_m_lxim -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_3 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i44 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i45 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i46 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i47 -> 96.88%
 Chain 10:
-    %SolveCubic_original_11 = load x86_fp80, ptr %a1, align 16, !dbg !111
-Chain 11:
-    %SolveCubic_original_12 = load x86_fp80, ptr %a1, align 16, !dbg !113
-Chain 12:
-    %SolveCubic_original_13 = load x86_fp80, ptr %a1, align 16, !dbg !114
-    %SolveCubic_mul9 = fmul x86_fp80 0xK40029000000000000000, %SolveCubic_original_13, !dbg !115
-    %SolveCubic_mul10 = fmul x86_fp80 %SolveCubic_mul9, %SolveCubic_original_14, !dbg !117
-    %SolveCubic_neg11 = fneg x86_fp80 %SolveCubic_mul10, !dbg !118
-Chain 13:
-    %SolveCubic_original_14 = load x86_fp80, ptr %a2, align 16, !dbg !116
-Chain 14:
-    %SolveCubic_original_16 = load x86_fp80, ptr %a3, align 16, !dbg !119
+  _ZN6Domain22AllocateElemPersistentEi_m_lxip -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_5 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i59 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i60 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i61 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i62 -> 96.88%
 Chain 15:
-    %SolveCubic_original_18 = load x86_fp80, ptr %R, align 16, !dbg !124
-    %SolveCubic_original_23 = call x86_fp80 @llvm.fmuladd.f80(x86_fp80 %SolveCubic_original_18, x86_fp80 %SolveCubic_original_19, x86_fp80 %SolveCubic_neg17), !dbg !131
-    %SolveCubic_conv18 = fptrunc x86_fp80 %SolveCubic_original_23 to double, !dbg !124
-Chain 16:
-    %SolveCubic_original_19 = load x86_fp80, ptr %R, align 16, !dbg !125
-Chain 17:
-    %SolveCubic_original_20 = load x86_fp80, ptr %Q, align 16, !dbg !126
-    %SolveCubic_mul15 = fmul x86_fp80 %SolveCubic_original_20, %SolveCubic_original_21, !dbg !128
-    %SolveCubic_mul16 = fmul x86_fp80 %SolveCubic_mul15, %SolveCubic_original_22, !dbg !130
-    %SolveCubic_neg17 = fneg x86_fp80 %SolveCubic_mul16, !dbg !131
-Chain 18:
-    %SolveCubic_original_21 = load x86_fp80, ptr %Q, align 16, !dbg !127
-Chain 19:
-    %SolveCubic_original_22 = load x86_fp80, ptr %Q, align 16, !dbg !129
+  _ZN6Domain22AllocateElemPersistentEi_m_letam -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_7 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i74 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i75 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i76 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i77 -> 96.88%
 Chain 20:
-    %SolveCubic_original_24 = load double, ptr %R2_Q3, align 8, !dbg !134
-    %SolveCubic_cmp = fcmp ole double %SolveCubic_original_24, 0.000000e+00, !dbg !136
-Chain 21:
-    %SolveCubic_original_25 = load ptr, ptr %solutions.addr, align 8, !dbg !137
-Chain 22:
-    %SolveCubic_original_26 = load x86_fp80, ptr %R, align 16, !dbg !140
-    %SolveCubic_div24 = fdiv x86_fp80 %SolveCubic_original_26, %SolveCubic_conv23, !dbg !147
-    %SolveCubic_conv25 = fptrunc x86_fp80 %SolveCubic_div24 to double, !dbg !140
-Chain 23:
-    %SolveCubic_original_27 = load x86_fp80, ptr %Q, align 16, !dbg !141
-    %SolveCubic_mul20 = fmul x86_fp80 %SolveCubic_original_27, %SolveCubic_original_28, !dbg !143
-    %SolveCubic_mul21 = fmul x86_fp80 %SolveCubic_mul20, %SolveCubic_original_29, !dbg !145
-    %SolveCubic_conv22 = fptrunc x86_fp80 %SolveCubic_mul21 to double, !dbg !141
-Chain 24:
-    %SolveCubic_original_28 = load x86_fp80, ptr %Q, align 16, !dbg !142
+  _ZN6Domain22AllocateElemPersistentEi_m_letap -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_9 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i89 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i90 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i91 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i92 -> 96.88%
 Chain 25:
-    %SolveCubic_original_29 = load x86_fp80, ptr %Q, align 16, !dbg !144
-Chain 26:
-    %SolveCubic_conv23 = fpext double %call to x86_fp80, !dbg !146
-Chain 27:
-    %SolveCubic_original_30 = load x86_fp80, ptr %Q, align 16, !dbg !150
-    %SolveCubic_conv27 = fptrunc x86_fp80 %SolveCubic_original_30 to double, !dbg !150
-Chain 28:
-    %SolveCubic_mul29 = fmul double -2.000000e+00, %call28, !dbg !152
-    %SolveCubic_mul32 = fmul double %SolveCubic_mul29, %call31, !dbg !156
-    %SolveCubic_conv33 = fpext double %SolveCubic_mul32 to x86_fp80, !dbg !157
-    %SolveCubic_sub = fsub x86_fp80 %SolveCubic_conv33, %SolveCubic_div34, !dbg !160
-    %SolveCubic_conv35 = fptrunc x86_fp80 %SolveCubic_sub to double, !dbg !157
-Chain 29:
-    %SolveCubic_original_31 = load double, ptr %theta, align 8, !dbg !153
-    %SolveCubic_div30 = fdiv double %SolveCubic_original_31, 3.000000e+00, !dbg !154
+  _ZN6Domain22AllocateElemPersistentEi_m_lzetam -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_11 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i104 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i105 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i106 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i107 -> 96.88%
 Chain 30:
-    %SolveCubic_original_32 = load x86_fp80, ptr %a1, align 16, !dbg !158
-    %SolveCubic_div34 = fdiv x86_fp80 %SolveCubic_original_32, 0xK4000C000000000000000, !dbg !159
-Chain 31:
-    %SolveCubic_original_33 = load ptr, ptr %x.addr, align 8, !dbg !161
-    %SolveCubic_arrayidx = getelementptr inbounds double, ptr %SolveCubic_original_33, i64 0, !dbg !161
-Chain 32:
-    %SolveCubic_original_34 = load x86_fp80, ptr %Q, align 16, !dbg !163
-    %SolveCubic_conv36 = fptrunc x86_fp80 %SolveCubic_original_34 to double, !dbg !163
-Chain 33:
-    %SolveCubic_mul38 = fmul double -2.000000e+00, %call37, !dbg !165
-    %SolveCubic_mul44 = fmul double %SolveCubic_mul38, %call43, !dbg !171
-    %SolveCubic_conv45 = fpext double %SolveCubic_mul44 to x86_fp80, !dbg !172
-    %SolveCubic_sub47 = fsub x86_fp80 %SolveCubic_conv45, %SolveCubic_div46, !dbg !175
-    %SolveCubic_conv48 = fptrunc x86_fp80 %SolveCubic_sub47 to double, !dbg !172
-Chain 34:
-    %SolveCubic_original_35 = load double, ptr %theta, align 8, !dbg !166
-    %SolveCubic_original_36 = call double @llvm.fmuladd.f64(double 2.000000e+00, double %SolveCubic_mul40, double %SolveCubic_original_35), !dbg !168
-    %SolveCubic_div42 = fdiv double %SolveCubic_original_36, 3.000000e+00, !dbg !169
+  _ZN6Domain22AllocateElemPersistentEi_m_lzetap -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_13 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i119 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i120 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i121 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i122 -> 96.88%
 Chain 35:
-    %SolveCubic_mul40 = fmul double 4.000000e+00, %call39, !dbg !167
-Chain 36:
-    %SolveCubic_original_37 = load x86_fp80, ptr %a1, align 16, !dbg !173
-    %SolveCubic_div46 = fdiv x86_fp80 %SolveCubic_original_37, 0xK4000C000000000000000, !dbg !174
-Chain 37:
-    %SolveCubic_original_38 = load ptr, ptr %x.addr, align 8, !dbg !176
-    %SolveCubic_arrayidx49 = getelementptr inbounds double, ptr %SolveCubic_original_38, i64 1, !dbg !176
-Chain 38:
-    %SolveCubic_original_39 = load x86_fp80, ptr %Q, align 16, !dbg !178
-    %SolveCubic_conv50 = fptrunc x86_fp80 %SolveCubic_original_39 to double, !dbg !178
-Chain 39:
-    %SolveCubic_mul52 = fmul double -2.000000e+00, %call51, !dbg !180
-    %SolveCubic_mul58 = fmul double %SolveCubic_mul52, %call57, !dbg !186
-    %SolveCubic_conv59 = fpext double %SolveCubic_mul58 to x86_fp80, !dbg !187
-    %SolveCubic_sub61 = fsub x86_fp80 %SolveCubic_conv59, %SolveCubic_div60, !dbg !190
-    %SolveCubic_conv62 = fptrunc x86_fp80 %SolveCubic_sub61 to double, !dbg !187
+  _ZN6Domain22AllocateElemPersistentEi_m_elemBC -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_15 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i134 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i135 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i136 -> 96.88%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i137 -> 96.88%
 Chain 40:
-    %SolveCubic_original_40 = load double, ptr %theta, align 8, !dbg !181
-    %SolveCubic_original_41 = call double @llvm.fmuladd.f64(double 4.000000e+00, double %SolveCubic_mul54, double %SolveCubic_original_40), !dbg !183
-    %SolveCubic_div56 = fdiv double %SolveCubic_original_41, 3.000000e+00, !dbg !184
-Chain 41:
-    %SolveCubic_mul54 = fmul double 4.000000e+00, %call53, !dbg !182
-Chain 42:
-    %SolveCubic_original_42 = load x86_fp80, ptr %a1, align 16, !dbg !188
-    %SolveCubic_div60 = fdiv x86_fp80 %SolveCubic_original_42, 0xK4000C000000000000000, !dbg !189
-Chain 43:
-    %SolveCubic_original_43 = load ptr, ptr %x.addr, align 8, !dbg !191
-    %SolveCubic_arrayidx63 = getelementptr inbounds double, ptr %SolveCubic_original_43, i64 2, !dbg !191
-Chain 44:
-    %SolveCubic_original_44 = load ptr, ptr %solutions.addr, align 8, !dbg !194
+  _ZN6Domain22AllocateElemPersistentEi_m_e -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_17 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i149 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i150 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i151 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i152 -> 95.31%
 Chain 45:
-    %SolveCubic_original_45 = load double, ptr %R2_Q3, align 8, !dbg !197
-Chain 46:
-    %SolveCubic_original_46 = load x86_fp80, ptr %R, align 16, !dbg !199
-    %SolveCubic_conv65 = fptrunc x86_fp80 %SolveCubic_original_46 to double, !dbg !199
-    %SolveCubic_original_47 = call double @llvm.fabs.f64(double %SolveCubic_conv65), !dbg !200
-    %SolveCubic_add = fadd double %call64, %SolveCubic_original_47, !dbg !201
-Chain 47:
-    %SolveCubic_original_48 = load ptr, ptr %x.addr, align 8, !dbg !203
-    %SolveCubic_arrayidx67 = getelementptr inbounds double, ptr %SolveCubic_original_48, i64 0, !dbg !203
-Chain 48:
-    %SolveCubic_original_49 = load x86_fp80, ptr %Q, align 16, !dbg !205
-    %SolveCubic_div70 = fdiv x86_fp80 %SolveCubic_original_49, %SolveCubic_conv69, !dbg !207
-    %SolveCubic_add73 = fadd x86_fp80 %SolveCubic_conv72, %SolveCubic_div70, !dbg !209
-    %SolveCubic_conv74 = fptrunc x86_fp80 %SolveCubic_add73 to double, !dbg !209
-Chain 49:
-    %SolveCubic_original_50 = load ptr, ptr %x.addr, align 8, !dbg !206
-    %SolveCubic_arrayidx68 = getelementptr inbounds double, ptr %SolveCubic_original_50, i64 0, !dbg !206
-    %SolveCubic_original_51 = load double, ptr %SolveCubic_arrayidx68, align 8, !dbg !206
-    %SolveCubic_conv69 = fpext double %SolveCubic_original_51 to x86_fp80, !dbg !206
+  _ZN6Domain22AllocateElemPersistentEi_m_p -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_19 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i163 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i164 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i165 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i166 -> 95.31%
 Chain 50:
-    %SolveCubic_original_52 = load ptr, ptr %x.addr, align 8, !dbg !208
-    %SolveCubic_arrayidx71 = getelementptr inbounds double, ptr %SolveCubic_original_52, i64 0, !dbg !208
-    %SolveCubic_original_53 = load double, ptr %SolveCubic_arrayidx71, align 8, !dbg !209
-    %SolveCubic_conv72 = fpext double %SolveCubic_original_53 to x86_fp80, !dbg !209
-Chain 51:
-    %SolveCubic_original_54 = load x86_fp80, ptr %R, align 16, !dbg !210
-    %SolveCubic_cmp75 = fcmp olt x86_fp80 %SolveCubic_original_54, 0xK00000000000000000000, !dbg !211
-    %SolveCubic_original_55 = zext i1 %SolveCubic_cmp75 to i64, !dbg !212
-Chain 52:
-    %SolveCubic_cond = select i1 %SolveCubic_cmp75, i32 1, i32 -1, !dbg !212
-    %SolveCubic_conv77 = sitofp i32 %SolveCubic_cond to double, !dbg !212
-    %SolveCubic_mul79 = fmul double %SolveCubic_original_57, %SolveCubic_conv77, !dbg !214
-Chain 53:
-    %SolveCubic_original_56 = load ptr, ptr %x.addr, align 8, !dbg !213
-    %SolveCubic_arrayidx78 = getelementptr inbounds double, ptr %SolveCubic_original_56, i64 0, !dbg !213
-    %SolveCubic_original_57 = load double, ptr %SolveCubic_arrayidx78, align 8, !dbg !214
-Chain 54:
-    %SolveCubic_original_58 = load x86_fp80, ptr %a1, align 16, !dbg !215
-    %SolveCubic_div80 = fdiv x86_fp80 %SolveCubic_original_58, 0xK4000C000000000000000, !dbg !216
-    %SolveCubic_sub83 = fsub x86_fp80 %SolveCubic_conv82, %SolveCubic_div80, !dbg !218
-    %SolveCubic_conv84 = fptrunc x86_fp80 %SolveCubic_sub83 to double, !dbg !218
+  _ZN6Domain22AllocateElemPersistentEi_m_q -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_21 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i178 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i179 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i180 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i181 -> 95.31%
 Chain 55:
-    %SolveCubic_original_59 = load ptr, ptr %x.addr, align 8, !dbg !217
-    %SolveCubic_arrayidx81 = getelementptr inbounds double, ptr %SolveCubic_original_59, i64 0, !dbg !217
-    %SolveCubic_original_60 = load double, ptr %SolveCubic_arrayidx81, align 8, !dbg !218
-    %SolveCubic_conv82 = fpext double %SolveCubic_original_60 to x86_fp80, !dbg !218
-========= usqrt =========
-Chain 0:
-    %usqrt_original_0 = load i32, ptr %i, align 4, !dbg !91
-    %usqrt_cmp = icmp slt i32 %usqrt_original_0, 32, !dbg !93
+  _ZN6Domain22AllocateElemPersistentEi_m_ql -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_23 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i193 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i194 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i195 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i196 -> 95.31%
+Chain 60:
+  _ZN6Domain22AllocateElemPersistentEi_m_qq -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_25 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i208 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i209 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i210 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i211 -> 95.31%
+Chain 65:
+  _ZN6Domain22AllocateElemPersistentEi_m_v -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_27 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i223 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i224 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i225 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i226 -> 95.31%
+Chain 70:
+  _ZN6Domain22AllocateElemPersistentEi_m_volo -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_29 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i238 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i239 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i240 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i241 -> 95.31%
+Chain 75:
+  _ZN6Domain22AllocateElemPersistentEi_m_delv -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_31 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i253 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i254 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i255 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i256 -> 95.31%
+Chain 80:
+  _ZN6Domain22AllocateElemPersistentEi_m_vdov -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_33 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i268 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i269 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i270 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i271 -> 95.31%
+Chain 85:
+  _ZN6Domain22AllocateElemPersistentEi_m_arealg -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_35 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i283 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i284 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i285 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i286 -> 95.31%
+Chain 90:
+  _ZN6Domain22AllocateElemPersistentEi_m_ss -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_37 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i298 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i299 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i300 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i301 -> 95.31%
+Chain 95:
+  _ZN6Domain22AllocateElemPersistentEi_m_elemMass -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_39 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i313 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i314 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i315 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i316 -> 95.31%
+Chain 100:
+  _ZN6Domain22AllocateElemPersistentEi_m_vnew -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_original_41 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.rhs.cast.i.i328 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.sub.i.i329 -> 100.00%
+  _ZN6Domain22AllocateElemPersistentEi_sub.ptr.div.i.i330 -> 95.31%
+  _ZN6Domain22AllocateElemPersistentEi_cmp.i331 -> 95.31%
 Chain 1:
-    %usqrt_original_1 = load i64, ptr %r, align 8, !dbg !95
-    %usqrt_shl = shl i64 %usqrt_original_1, 2, !dbg !97
-    %usqrt_add = add i64 %usqrt_shl, %usqrt_shr, !dbg !99
-Chain 2:
-    %usqrt_original_2 = load i64, ptr %x.addr, align 8, !dbg !98
-    %usqrt_and = and i64 %usqrt_original_2, 3221225472, !dbg !98
-    %usqrt_shr = lshr i64 %usqrt_and, 30, !dbg !98
-Chain 3:
-    %usqrt_original_3 = load i64, ptr %x.addr, align 8, !dbg !101
-    %usqrt_shl1 = shl i64 %usqrt_original_3, 2, !dbg !101
-Chain 4:
-    %usqrt_original_4 = load i64, ptr %a, align 8, !dbg !102
-    %usqrt_shl2 = shl i64 %usqrt_original_4, 1, !dbg !102
+  _ZN6Domain22AllocateNodePersistentEi__M_finish.i.i -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_0 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.lhs.cast.i.i -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_sub.i -> 95.31%
 Chain 5:
-    %usqrt_original_5 = load i64, ptr %a, align 8, !dbg !103
-    %usqrt_shl3 = shl i64 %usqrt_original_5, 1, !dbg !104
-    %usqrt_add4 = add i64 %usqrt_shl3, 1, !dbg !105
-Chain 6:
-    %usqrt_original_6 = load i64, ptr %r, align 8, !dbg !107
-    %usqrt_cmp5 = icmp uge i64 %usqrt_original_6, %usqrt_original_7, !dbg !110
-Chain 7:
-    %usqrt_original_7 = load i64, ptr %e, align 8, !dbg !109
-Chain 8:
-    %usqrt_original_8 = load i64, ptr %e, align 8, !dbg !111
-    %usqrt_sub = sub i64 %usqrt_original_9, %usqrt_original_8, !dbg !113
-Chain 9:
-    %usqrt_original_9 = load i64, ptr %r, align 8, !dbg !113
+  _ZN6Domain22AllocateNodePersistentEi_m_y -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_3 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i28 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i29 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i30 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i31 -> 95.31%
 Chain 10:
-    %usqrt_original_10 = load i64, ptr %a, align 8, !dbg !114
-    %usqrt_inc = add i64 %usqrt_original_10, 1, !dbg !114
+  _ZN6Domain22AllocateNodePersistentEi_m_z -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_5 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i43 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i44 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i45 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i46 -> 95.31%
+Chain 15:
+  _ZN6Domain22AllocateNodePersistentEi_m_xd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_7 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i58 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i59 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i60 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i61 -> 95.31%
+Chain 20:
+  _ZN6Domain22AllocateNodePersistentEi_m_yd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_9 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i73 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i74 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i75 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i76 -> 95.31%
+Chain 25:
+  _ZN6Domain22AllocateNodePersistentEi_m_zd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_11 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i88 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i89 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i90 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i91 -> 95.31%
+Chain 30:
+  _ZN6Domain22AllocateNodePersistentEi_m_xdd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_13 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i103 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i104 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i105 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i106 -> 95.31%
+Chain 35:
+  _ZN6Domain22AllocateNodePersistentEi_m_ydd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_15 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i118 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i119 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i120 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i121 -> 95.31%
+Chain 40:
+  _ZN6Domain22AllocateNodePersistentEi_m_zdd -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_17 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i133 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i134 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i135 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i136 -> 95.31%
+Chain 45:
+  _ZN6Domain22AllocateNodePersistentEi_m_fx -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_19 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i148 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i149 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i150 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i151 -> 95.31%
+Chain 50:
+  _ZN6Domain22AllocateNodePersistentEi_m_fy -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_21 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i163 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i164 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i165 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i166 -> 95.31%
+Chain 55:
+  _ZN6Domain22AllocateNodePersistentEi_m_fz -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_23 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i178 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i179 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i180 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i181 -> 95.31%
+Chain 60:
+  _ZN6Domain22AllocateNodePersistentEi_m_nodalMass -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_original_25 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.rhs.cast.i.i193 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.sub.i.i194 -> 100.00%
+  _ZN6Domain22AllocateNodePersistentEi_sub.ptr.div.i.i195 -> 95.31%
+  _ZN6Domain22AllocateNodePersistentEi_cmp.i196 -> 95.31%
+Chain 0:
+  _ZN6Domain16SetupCommBuffersEi_m_sizeX.i -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_0 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_3 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_add -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_mul -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_narrow -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_4 -> 87.50%
+Chain 4:
+  _ZN6Domain16SetupCommBuffersEi_original_5 -> 87.50%
+  _ZN6Domain16SetupCommBuffersEi_and25 -> 87.50%
+Chain 14:
+  _ZN6Domain16SetupCommBuffersEi_m_symmX -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_9 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.rhs.cast.i.i -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.sub.i.i -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.div.i.i -> 96.88%
+  _ZN6Domain16SetupCommBuffersEi_cmp.i -> 96.88%
+Chain 20:
+  _ZN6Domain16SetupCommBuffersEi_m_symmY -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_11 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.rhs.cast.i.i78 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.sub.i.i79 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.div.i.i80 -> 96.88%
+  _ZN6Domain16SetupCommBuffersEi_cmp.i81 -> 96.88%
+Chain 26:
+  _ZN6Domain16SetupCommBuffersEi_m_symmZ -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_original_14 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.rhs.cast.i.i93 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.sub.i.i94 -> 100.00%
+  _ZN6Domain16SetupCommBuffersEi_sub.ptr.div.i.i95 -> 96.88%
+  _ZN6Domain16SetupCommBuffersEi_cmp.i96 -> 96.88%
+Chain 7:
+  _ZN6Domain9BuildMeshEiii_original_4 -> 100.00%
+  _ZN6Domain9BuildMeshEiii_n.vec -> 46.88%
+  _ZN6Domain9BuildMeshEiii_original_5 -> 23.44%
+Chain 9:
+  _ZN6Domain9BuildMeshEiii_.cast -> 50.00%
+  _ZN6Domain9BuildMeshEiii_original_6 -> 50.00%
+Chain 18:
+  _ZN6Domain9BuildMeshEiii_sext -> 50.00%
+  _ZN6Domain9BuildMeshEiii_original_16 -> 25.00%
+  _ZN6Domain9BuildMeshEiii_original_17 -> 25.00%
+Chain 23:
+  _ZN6Domain9BuildMeshEiii_original_22 -> 100.00%
+  _ZN6Domain9BuildMeshEiii_xtraiter -> 3.12%
+  _ZN6Domain9BuildMeshEiii_lcmp.mod.not -> 3.12%
+Chain 44:
+  _ZN6Domain9BuildMeshEiii_sext212 -> 50.00%
+  _ZN6Domain9BuildMeshEiii_original_25 -> 25.00%
+Chain 1:
+  _ZN6Domain21CreateRegionIndexSetsEii_original_0 -> 100.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_2 -> 96.88%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_3 -> 96.88%
+Chain 16:
+  _ZN6Domain21CreateRegionIndexSetsEii_indvars.iv.next -> 100.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_11 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_conv.i -> 50.00%
+Chain 24:
+  _ZN6Domain21CreateRegionIndexSetsEii_original_16 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_rem35 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_regionNum.0234 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_cmp38235 -> 50.00%
+Chain 29:
+  _ZN6Domain21CreateRegionIndexSetsEii_original_19 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_rem51 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_regionNum.0 -> 50.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_cmp38 -> 50.00%
+Chain 62:
+  _ZN6Domain21CreateRegionIndexSetsEii_arrayidx.i218 -> 100.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_40 -> 100.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_41 -> 100.00%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_43 -> 96.88%
+  _ZN6Domain21CreateRegionIndexSetsEii_original_44 -> 96.88%
+Chain 3:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_3 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_original_4 -> 50.00%
 Chain 11:
-    %usqrt_original_11 = load i32, ptr %i, align 4, !dbg !117
-    %usqrt_inc6 = add nsw i32 %usqrt_original_11, 1, !dbg !117
-Chain 12:
-    %usqrt_original_12 = load ptr, ptr %q.addr, align 8, !dbg !122
-========= rad2deg =========
-Chain 0:
-    %rad2deg_original_0 = load double, ptr %rad.addr, align 8, !dbg !70
-    %rad2deg_mul = fmul double 1.800000e+02, %rad2deg_original_0, !dbg !71
-    %rad2deg_div = fdiv double %rad2deg_mul, %rad2deg_mul1, !dbg !73
+  _ZN6Domain26SetupElementConnectivitiesEi_wide.trip.count -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_xtraiter -> 1.56%
+  _ZN6Domain26SetupElementConnectivitiesEi_lcmp.mod.not -> 1.56%
+Chain 13:
+  _ZN6Domain26SetupElementConnectivitiesEi_unroll_iter -> 46.88%
+  _ZN6Domain26SetupElementConnectivitiesEi_niter.ncmp.1 -> 46.88%
+Chain 14:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_11 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.epil -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i123.epil -> 50.00%
+Chain 19:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_16 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_original_24 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_original_25 -> 50.00%
+Chain 21:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_17 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i123 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i124 -> 50.00%
+Chain 23:
+  _ZN6Domain26SetupElementConnectivitiesEi_indvars.iv.next160 -> 98.44%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i120.1 -> 98.44%
+Chain 24:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_19 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.1 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i123.1 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i124.1 -> 50.00%
+Chain 28:
+  _ZN6Domain26SetupElementConnectivitiesEi_mul -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_umax -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_wide.trip.count169 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_xtraiter183 -> 1.56%
+  _ZN6Domain26SetupElementConnectivitiesEi_lcmp.mod184.not -> 1.56%
+Chain 33:
+  _ZN6Domain26SetupElementConnectivitiesEi_unroll_iter185 -> 46.88%
+  _ZN6Domain26SetupElementConnectivitiesEi_niter186.ncmp.1 -> 46.88%
+Chain 37:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_29 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add45.epil -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i136.epil -> 50.00%
+Chain 43:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_33 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_original_38 -> 100.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_original_39 -> 50.00%
+Chain 45:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_34 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add45 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i136 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i137 -> 50.00%
+Chain 47:
+  _ZN6Domain26SetupElementConnectivitiesEi_indvars.iv.next167 -> 98.44%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i133.1 -> 98.44%
+Chain 48:
+  _ZN6Domain26SetupElementConnectivitiesEi_original_36 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add45.1 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_conv.i136.1 -> 50.00%
+  _ZN6Domain26SetupElementConnectivitiesEi_add.ptr.i.i137.1 -> 50.00%
+Chain 15:
+  _ZN6Domain23SetupBoundaryConditionsEi_factor.op.mul365 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add87 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_sub89 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_conv.i315 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i316 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_39 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or91 -> 96.88%
+Chain 17:
+  _ZN6Domain23SetupBoundaryConditionsEi_m_elemBC.i304 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_16 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_invariant.gep -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_gep -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_27 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or -> 96.88%
+Chain 23:
+  _ZN6Domain23SetupBoundaryConditionsEi_edgeElems369 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_mul56372 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add131.reass.reass -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_sub125 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_conv.i329 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i330 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_50 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or127 -> 96.88%
+Chain 28:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_13 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_14 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_15 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_invariant.gep398 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_gep399 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_43 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or106 -> 96.88%
+Chain 30:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_17 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_mul56289 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add168292 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add169 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_59 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_60 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i346 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_61 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or172 -> 48.44%
+Chain 31:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_20 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_21 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add77 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add79 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_sub81 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_conv.i311 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i312 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_35 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or83 -> 48.44%
+Chain 32:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_28 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i306 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_29 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or67 -> 96.88%
+Chain 37:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_36 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_38 -> 50.00%
+Chain 41:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_44 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i325 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_45 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or110 -> 96.88%
+Chain 47:
+  _ZN6Domain23SetupBoundaryConditionsEi_original_52 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_53 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add147 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_conv.i337 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i338 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_54 -> 50.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or149 -> 48.44%
+Chain 53:
+  _ZN6Domain23SetupBoundaryConditionsEi_sub177 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_conv.i348 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_add.ptr.i.i349 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_original_62 -> 100.00%
+  _ZN6Domain23SetupBoundaryConditionsEi_or179 -> 96.88%
 Chain 1:
-    %rad2deg_mul1 = fmul double 4.000000e+00, %call, !dbg !72
-========= deg2rad =========
-Chain 0:
-    %deg2rad_mul = fmul double 4.000000e+00, %call, !dbg !70
-    %deg2rad_mul1 = fmul double %deg2rad_mul, %deg2rad_original_0, !dbg !72
-    %deg2rad_div = fdiv double %deg2rad_mul1, 1.800000e+02, !dbg !73
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm__M_finish.i -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_original_0 -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.lhs.cast.i -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.sub.i -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.div.i -> 96.88%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_cmp4 -> 96.88%
+Chain 3:
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm__M_end_of_storage -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_original_2 -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.lhs.cast -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.sub -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_sub.ptr.div -> 96.88%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_cmp6 -> 96.88%
+Chain 6:
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_original_3 -> 96.88%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_scevgep.i.i.i -> 96.88%
+Chain 7:
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_.sroa.speculated.i -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_add.i -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_original_4 -> 100.00%
+  _ZNSt6vectorIiSaIiEE17_M_default_appendEm_mul.i.i.i -> 96.88%
 Chain 1:
-    %deg2rad_original_0 = load double, ptr %deg.addr, align 8, !dbg !71
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm__M_finish.i -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_original_0 -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.lhs.cast.i -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.sub.i -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.div.i -> 95.31%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_cmp4 -> 95.31%
+Chain 3:
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm__M_end_of_storage -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_original_2 -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.lhs.cast -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.sub -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_sub.ptr.div -> 95.31%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_cmp6 -> 95.31%
+Chain 6:
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_original_3 -> 95.31%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_scevgep.i.i.i -> 95.31%
+Chain 7:
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_.sroa.speculated.i -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_add.i -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_original_4 -> 100.00%
+  _ZNSt6vectorIdSaIdEE17_M_default_appendEm_mul.i.i.i -> 95.31%
+Chain 8:
+  _ZN6Domain19SetupSymmetryPlanesEi_sext -> 50.00%
+  _ZN6Domain19SetupSymmetryPlanesEi_original_3 -> 25.00%
+Chain 2:
+  _Z14InitMeshDecompiiPiS_S_S__myRank.lobit -> 3.12%
+  _Z14InitMeshDecompiiPiS_S_S__myDom.0 -> 3.12%
+  _Z14InitMeshDecompiiPiS_S_S__rem29 -> 3.12%
+Chain 16:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_9 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond363 -> 87.50%
+Chain 24:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_17 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i248 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i249 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond365 -> 87.50%
+Chain 32:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_25 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i269 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i270 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond367 -> 87.50%
+Chain 40:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_33 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i290 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i291 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond369 -> 87.50%
+Chain 54:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_51 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i311 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i312 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond371 -> 87.50%
+Chain 62:
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_original_59 -> 100.00%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.and.i332 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_switch.selectcmp.i333 -> 87.50%
+  _Z23ParseCommandLineOptionsiPPciP11cmdLineOpts_or.cond373 -> 87.50%
+Chain 1:
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_vtable.i -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_vbase.offset.ptr.i -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_vbase.offset.i -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_add.ptr.i -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii__M_flags.i.i -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_original_1 -> 100.00%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_and.i.i.i.i -> 93.75%
+  _Z25VerifyAndWriteFinalOutputdR6Domainii_or.i.i.i.i -> 90.82%
+Chain 36:
+  main_vtable.i -> 100.00%
+  main_vbase.offset.ptr.i -> 100.00%
+  main_vbase.offset.i -> 100.00%
+  main_add.ptr.i -> 100.00%
+  main__M_flags.i.i -> 100.00%
+  main_original_24 -> 100.00%
+  main_and.i.i.i.i -> 93.75%
+  main_or.i.i.i.i -> 90.82%
+Chain 39:
+  main_vtable -> 100.00%
+  main_vbase.offset.ptr -> 100.00%
+  main_vbase.offset -> 100.00%
+  main_add.ptr -> 100.00%
+  main__M_flags.i -> 100.00%
+  main_original_27 -> 100.00%
+  main_and.i.i.i -> 93.75%
+Chain 6:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_n.vec -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_18 -> 45.31%
+Chain 13:
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod.not -> 1.56%
+Chain 28:
+  _ZL16LagrangeLeapFrogR6Domain_conv.i16.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i.i.i -> 95.31%
+Chain 32:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_n.vec105 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_35 -> 45.31%
+Chain 151:
+  _ZL16LagrangeLeapFrogR6Domain_mul.i42.i.i.i -> 90.62%
+  _ZL16LagrangeLeapFrogR6Domain_conv.i.i.i.i -> 90.62%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i.i.i.i -> 86.38%
+Chain 160:
+  _ZL16LagrangeLeapFrogR6Domain_original_147 -> 90.62%
+  _ZL16LagrangeLeapFrogR6Domain_scevgep182.i.i.i.i -> 90.62%
+  _ZL16LagrangeLeapFrogR6Domain_z1.sroa.2.0.scevgep182.sroa_idx.i.i.i.i -> 90.62%
+Chain 269:
+  _ZL16LagrangeLeapFrogR6Domain_original_191 -> 95.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_193 -> 90.84%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx388.i.i.i.i.i -> 90.84%
+  _ZL16LagrangeLeapFrogR6Domain_original_194 -> 90.84%
+Chain 273:
+  _ZL16LagrangeLeapFrogR6Domain_original_197 -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx368.i.i.i.i.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_198 -> 96.88%
+Chain 276:
+  _ZL16LagrangeLeapFrogR6Domain_original_201 -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx348.i.i.i.i.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_202 -> 96.88%
+Chain 279:
+  _ZL16LagrangeLeapFrogR6Domain_original_205 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx328.i.i.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_206 -> 98.44%
+Chain 282:
+  _ZL16LagrangeLeapFrogR6Domain_original_209 -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx308.i.i.i.i.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_210 -> 96.88%
+Chain 285:
+  _ZL16LagrangeLeapFrogR6Domain_original_213 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx288.i.i.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_214 -> 98.44%
+Chain 288:
+  _ZL16LagrangeLeapFrogR6Domain_original_217 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx268.i.i.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_218 -> 98.44%
+Chain 425:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i20.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_544 -> 95.31%
+Chain 430:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec284 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_554 -> 46.88%
+Chain 450:
+  _ZL16LagrangeLeapFrogR6Domain_m_sizeX.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_561 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_add.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_umax.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i30.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter674 -> 3.12%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod675.not -> 3.12%
+Chain 456:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter.ncmp.3 -> 46.88%
+Chain 469:
+  _ZL16LagrangeLeapFrogR6Domain_umax83.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count84.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter676 -> 3.12%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod678.not -> 3.12%
+Chain 471:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter679 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter680.ncmp.3 -> 46.88%
+Chain 484:
+  _ZL16LagrangeLeapFrogR6Domain_umax89.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count90.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter681 -> 3.12%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod683.not -> 3.12%
+Chain 486:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter684 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter685.ncmp.3 -> 46.88%
+Chain 502:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i42.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_604 -> 95.31%
+Chain 508:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec355 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_613 -> 46.88%
+Chain 528:
+  _ZL16LagrangeLeapFrogR6Domain_original_629 -> 95.31%
+  _ZL16LagrangeLeapFrogR6Domain_scevgep376 -> 95.31%
+  _ZL16LagrangeLeapFrogR6Domain_bound0414 -> 95.31%
+Chain 535:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec430 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_638 -> 46.88%
+Chain 553:
+  _ZL16LagrangeLeapFrogR6Domain_conv.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i.i.i46 -> 95.31%
+Chain 567:
+  _ZL16LagrangeLeapFrogR6Domain_original_663 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul3.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_reass.add.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_reass.mul.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_add13.i.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_conv6.i.i.i -> 96.88%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i20.i.i.i -> 92.33%
+Chain 570:
+  _ZL16LagrangeLeapFrogR6Domain_conv.i.i7.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i.i8.i -> 95.31%
+Chain 664:
+  _ZL16LagrangeLeapFrogR6Domain_m_regElemlist.i.i.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_768 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx.i318.i.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_769 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx3.i.i.i.i.i36 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_770 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_conv.i.i.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_add.ptr.i.i.i.i.i.i37 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_772 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_and.i.i.i.i -> 9.38%
+Chain 680:
+  _ZL16LagrangeLeapFrogR6Domain_and14.i.i.i.i -> 90.62%
+  _ZL16LagrangeLeapFrogR6Domain_original_779 -> 8.50%
+Chain 685:
+  _ZL16LagrangeLeapFrogR6Domain_and42.i.i.i.i -> 81.25%
+  _ZL16LagrangeLeapFrogR6Domain_original_789 -> 7.62%
+Chain 687:
+  _ZL16LagrangeLeapFrogR6Domain_and52.i.i.i.i -> 71.88%
+  _ZL16LagrangeLeapFrogR6Domain_original_794 -> 6.74%
+Chain 693:
+  _ZL16LagrangeLeapFrogR6Domain_and83.i.i.i.i -> 62.50%
+  _ZL16LagrangeLeapFrogR6Domain_original_804 -> 5.86%
+Chain 695:
+  _ZL16LagrangeLeapFrogR6Domain_and93.i.i.i.i -> 53.12%
+  _ZL16LagrangeLeapFrogR6Domain_original_809 -> 4.98%
+Chain 719:
+  _ZL16LagrangeLeapFrogR6Domain_conv.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i19.i -> 95.31%
+Chain 722:
+  _ZL16LagrangeLeapFrogR6Domain_original_853 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_854 -> 95.31%
+Chain 724:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec449 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_864 -> 45.31%
+Chain 735:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec470 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_875 -> 45.31%
+Chain 748:
+  _ZL16LagrangeLeapFrogR6Domain_m_regElemSize.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_879 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx.i.i20.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_886 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_conv.i143.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_mul.i.i.i25.i -> 95.31%
+Chain 775:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i.i.i.i10 -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_original_906 -> 95.31%
+Chain 778:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec569 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n575 -> 46.88%
+Chain 779:
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter686 -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod688.not -> 1.56%
+Chain 780:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter689 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter690.ncmp.1 -> 46.88%
+Chain 781:
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter691 -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod693.not -> 1.56%
+Chain 783:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter694 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter695.ncmp.1 -> 46.88%
+Chain 785:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec551 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n563 -> 46.88%
+Chain 787:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec538 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n545 -> 45.31%
+Chain 789:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec519 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n532 -> 45.31%
+Chain 791:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec506 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n513 -> 45.31%
+Chain 793:
+  _ZL16LagrangeLeapFrogR6Domain_n.vec493 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_cmp.n500 -> 45.31%
+Chain 795:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count432.i.i.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter696 -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod698.not -> 1.56%
+Chain 797:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter699 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter700.ncmp.1 -> 46.88%
+Chain 819:
+  _ZL16LagrangeLeapFrogR6Domain_indvars.iv.next416.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx86.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_940 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_idxprom87.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx88.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_941 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_cmp89.i.i.i.1 -> 98.44%
+Chain 831:
+  _ZL16LagrangeLeapFrogR6Domain_indvars.iv.next421.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx107.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_948 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_idxprom108.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx109.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_949 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_cmp110.i.i.i.1 -> 98.44%
+Chain 954:
+  _ZL16LagrangeLeapFrogR6Domain_indvars.iv.next430.i.i.i -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_arrayidx141.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_original_1069 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_conv.i284.i.i.i.1 -> 98.44%
+  _ZL16LagrangeLeapFrogR6Domain_add.ptr.i.i285.i.i.i.1 -> 98.44%
+Chain 994:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i58.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_n.vec583 -> 45.31%
+  _ZL16LagrangeLeapFrogR6Domain_original_1096 -> 45.31%
+Chain 1000:
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter701 -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod702.not -> 1.56%
+Chain 1025:
+  _ZL16LagrangeLeapFrogR6Domain_wide.trip.count.i41.i -> 100.00%
+  _ZL16LagrangeLeapFrogR6Domain_xtraiter703 -> 1.56%
+  _ZL16LagrangeLeapFrogR6Domain_lcmp.mod705.not -> 1.56%
+Chain 1027:
+  _ZL16LagrangeLeapFrogR6Domain_unroll_iter708 -> 46.88%
+  _ZL16LagrangeLeapFrogR6Domain_niter709.ncmp.1 -> 46.88%

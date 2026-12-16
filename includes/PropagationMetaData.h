@@ -23,6 +23,13 @@ constexpr MaskedErrorPercentage NoMasking = 0;
 constexpr size_t OperandToShift = 0;
 constexpr size_t ShiftByOperand = 1;
 
+constexpr size_t OriginalBits = 0;
+constexpr size_t TruncateToOperand = 1;
+
+constexpr size_t BottomNumber = 1;
+
+inline constexpr double NOTSET = -1;
+
 struct PropagationMetaData {
     // Error Propagation 
     double ErrorPropagation = 0.0;
@@ -33,12 +40,13 @@ struct PropagationMetaData {
     double NumberOfCycles = 0.0;
 
     // Cummulative Propagation
-    double CummulativePropagation = 0.0;
-    double CummulativeCycles = 0.0;
+    double CummulativeErrorPropagation = NOTSET;
+    double CummulativeCycles = NOTSET;
 };
 
 // Maps all Instructions within a chain (in order) 
 // to their annotated propagation meta data.
+// Think of this as an ordered map
 using IndividualChains =
     MapVector<const Instruction *, PropagationMetaData>;
 
@@ -51,3 +59,5 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
 ErrorPropagationData FillErrorPropagationData(const Instruction* Inst);
 
 void AddToChain(const Instruction* Inst, PropagationMetaData MetaData);
+
+void UpdateCummulativePropagation();

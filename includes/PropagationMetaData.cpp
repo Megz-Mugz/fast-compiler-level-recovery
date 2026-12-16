@@ -4,6 +4,8 @@
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/Support/Format.h"
+
 #include <tuple>
 using namespace llvm;
 
@@ -28,25 +30,23 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         // 3. Get each instruction's latency 
         // auto NumberOfCycles = CalculateInstructionLatency(Inst);
 
-        // errs() << Inst->getName() << " " << Inst->getOpcodeName() << " " << MetaData.ErrorPropagation << "\n";
-        // Inst->print(errs());
-        // errs() << "\n\n";
-
-        // 4. Put the instruction into the proper chain & update MetaData's CummulativePropagation & 
-        // CummulativeCycles fields
+        // 4. Put the instruction into the proper chain 
         AddToChain(Inst, MetaData);
 
         // errs() << *Inst << "\n";
     }
+
+    // 5. For every chain that's propagation is not set, update it's CummulativeErrorPropagation and CummulativeCycles
+    UpdateCummulativePropagation();
 
 }
 
 /*
     only pay special attention if the instructoin is teh following:
 
-    lshr, shl, truc, and, or, icmp, xor, mul
+    lshr, shl, truc, and, or, icmp, mul
 
-    add more rules later
+    add more rules later, especially for floating point IR
 
 */
 ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
@@ -56,101 +56,218 @@ ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
         
         case Instruction::Shl: 
         {
-            Value *ShiftedValue = Inst->getOperand(OperandToShift);
-
-            auto *IntTy = dyn_cast<IntegerType>(ShiftedValue->getType());
+            // Get the data type of the value we will apply a shift to
+            auto *IntTy =
+                dyn_cast<IntegerType>(Inst->getOperand(OperandToShift)->getType());
             
+            // Get the number of bits we are shifting by
             auto *ShiftAmount =
                 dyn_cast<ConstantInt>(Inst->getOperand(ShiftByOperand));
-
-            // if (IntTy && ShiftAmount) {
-            //     errs() << "Shifting an i" << IntTy->getBitWidth()
-            //         << " value by " << ShiftAmount->getZExtValue()
-            //         << " bits\n";
-            // }
-            auto UnshiftedBits = IntTy->getBitWidth();
-            auto ShiftedBits = ShiftAmount->getZExtValue();
+            
+            // Guard rail for runtime casts
+            if (!IntTy || !ShiftAmount) break;
+            
+            // Calculate masked error using numbers above
             double MaskedError =
                 static_cast<double>(ShiftAmount->getZExtValue()) /
                 IntTy->getBitWidth();
 
             return {
-                FullPropagation - MaskedError, 
-                MaskedError, 
-                FullPropagation - MaskedError
+                .ErrorPropagation = FullPropagation - MaskedError,
+                .MaskedError = MaskedError,
+                .NonBenignError = FullPropagation - MaskedError
+            };
+            break;
+        }
+
+        case Instruction::LShr:
+        case Instruction::AShr:
+        {
+            // Get the data type of the value we will apply a shift to
+            auto *IntTy =
+                dyn_cast<IntegerType>(Inst->getOperand(OperandToShift)->getType());
+            
+            // Get the number of bits we are shifting by
+            auto *ShiftAmount =
+                dyn_cast<ConstantInt>(Inst->getOperand(ShiftByOperand));
+            
+            // Guard rail for runtime casts
+            if (!IntTy || !ShiftAmount) break;
+            
+            // errs() << "Now dividing " << static_cast<double>(ShiftAmount->getZExtValue()) << " by " << IntTy->getBitWidth() << "\n";
+            
+            double MaskedError =
+                static_cast<double>(ShiftAmount->getZExtValue()) /
+                IntTy->getBitWidth();
+
+            return {
+                .ErrorPropagation = FullPropagation - MaskedError,
+                .MaskedError = MaskedError,
+                .NonBenignError = FullPropagation - MaskedError
+            };
+            
+            break;
+        }
+
+        case Instruction::Trunc:
+        case Instruction::FPTrunc:
+        {
+            // errs() << "Trunc!" << "\n";
+
+            auto OriginalNumBits = Inst->getOperand(OriginalBits)->getType()->getScalarSizeInBits();
+            auto TruncToBits = Inst->getType()->getScalarSizeInBits();
+
+            if (!OriginalNumBits || !TruncToBits) break;
+
+            auto NegligibleBits = static_cast<double>(OriginalNumBits) - TruncToBits;
+
+            return {
+                .ErrorPropagation = (FullPropagation - (NegligibleBits / OriginalNumBits)) , 
+                .MaskedError = NegligibleBits / OriginalNumBits, 
+                .NonBenignError = (FullPropagation - (NegligibleBits / OriginalNumBits))
+            };
+            
+            break;
+        }
+        
+        case Instruction::And:
+        {
+            // errs() << *Inst << "\n";
+
+            // cacluate how many 0s are in the bottom number, these represent negligible bits
+            auto BottomNumberValue = dyn_cast<ConstantInt>(Inst->getOperand(BottomNumber));
+
+            if (!BottomNumberValue) break;
+
+            auto TotalBits = BottomNumberValue->getBitWidth();
+            auto TotalOnes = BottomNumberValue->getValue().popcount();
+            auto TotalZeros = BottomNumberValue->getBitWidth() - TotalOnes;
+
+            // errs() << "--------\n";
+            // errs() << "Total Bits: " << TotalBits << "\n";
+            // errs() << "Ones: " << TotalOnes << "\n";
+            // errs() << "Zeros: " << TotalZeros << "\n";
+            // errs() << "--------\n";
+
+            auto MaskedError = static_cast<double>(TotalZeros) / TotalBits;
+
+            return {
+                .ErrorPropagation = FullPropagation - MaskedError, 
+                .MaskedError = MaskedError, 
+                .NonBenignError = FullPropagation - MaskedError
             };
             break;
         }
             
         
-        case Instruction::Mul:
-            break;
-
-        case Instruction::LShr:
-            break;
-
-        case Instruction::Trunc:
-            break;
-        
-        case Instruction::And:
-            break;
-        
         case Instruction::Or:
-            break;
-        
-        case Instruction::Xor:
-            break;
+        {
+            // errs() << "Or Inst: " <<  *Inst << "\n";
 
+            // cacluate how many 0s are in the bottom number, these represent negligible bits
+            auto BottomNumberValue = dyn_cast<ConstantInt>(Inst->getOperand(BottomNumber));
+
+            if (!BottomNumberValue) break;
+            
+
+            auto TotalBits = BottomNumberValue->getBitWidth();
+            auto TotalOnes = BottomNumberValue->getValue().popcount();
+            auto TotalZeros = BottomNumberValue->getBitWidth() - TotalOnes;
+
+            auto MaskedError = static_cast<double>(TotalOnes) / TotalBits;
+
+            return {
+                .ErrorPropagation = FullPropagation - MaskedError, 
+                .MaskedError = MaskedError, 
+                .NonBenignError = FullPropagation - MaskedError
+            };
+            break;
+        }
+
+        // TODO think more about this
         case Instruction::ICmp:
-            break;  
-        
-        case Instruction::FCmp:
-            break;  
+        {
+            // errs() << "Icmp inst: " << *Inst << "\n";
 
-        case Instruction::SExt:
-            break;
+            // in order to continue beyond this point, you must
+            // know the value of the second operand at compile time (must be a constant)
+
+            // question we are asking, given how many flipped bits would mess up the end 
+            // result given the signedness of the cmp
+
+            // if it's "eq" then all i32/64 bits are vulnerable
+
+            // for anything else, 
+
+            break;  
+        }
+        
 
         default:
             // errs() << Inst->getName() << "\n";
             break;
     }
     
-    return {FullPropagation, NoMasking, FullPropagation - NoMasking};
+    return 
+    {
+        .ErrorPropagation = FullPropagation,
+        .MaskedError = NoMasking,
+        .NonBenignError = FullPropagation - NoMasking
+    };
 }
 
-void AddToChain(const Instruction* Inst, PropagationMetaData MetaData){
+void AddToChain(const Instruction* CurrentInstruction, PropagationMetaData MetaData){
     // Continue a chain only when this instruction directly consumes the
     // chain's last instruction. Otherwise, it starts a new chain.
-    for (IndividualChains &Chain : AllChains) {
-        if (Chain.empty())
-            continue;
+    for (IndividualChains &CurrentChain : AllChains) {
+        if (CurrentChain.empty()) continue;
 
-        auto Last = Chain.end();
-        --Last;
-        const Instruction *Previous = Last->first;
+        auto LastInstruction = CurrentChain.end();
+        --LastInstruction; // Point to last entry
+
+        const Instruction *PreviousInstruction = LastInstruction->first;
 
         bool UsesPrevious = false;
-        for (const Use &Operand : Inst->operands()) {
-            if (Operand.get() == Previous) {
+        for (const Use &CurrentInstOperand : CurrentInstruction->operands()) {
+            // True indicates current instruction is a consumer of a previous instruction
+            // Therefore, still part of same chain. 
+            if (CurrentInstOperand.get() == PreviousInstruction) {
                 UsesPrevious = true;
                 break;
             }
         }
 
-        if (!UsesPrevious)
-            continue;
+        if (!UsesPrevious) continue;
 
-        MetaData.CummulativePropagation =
-            Last->second.CummulativePropagation * MetaData.ErrorPropagation;
-        MetaData.CummulativeCycles =
-            Last->second.CummulativeCycles + MetaData.NumberOfCycles;
-        Chain[Inst] = MetaData;
+        // Add current instruction and meta data to current chain. 
+        CurrentChain[CurrentInstruction] = MetaData;
         return;
     }
 
     // No existing chain ends at a value used by Inst, so start one here.
-    MetaData.CummulativePropagation = MetaData.ErrorPropagation;
-    MetaData.CummulativeCycles = MetaData.NumberOfCycles;
-    AllChains.emplace_back();
-    AllChains.back()[Inst] = MetaData;
+    AllChains.emplace_back(); // Create an empty new chain
+    AllChains.back()[CurrentInstruction] = MetaData;
+}
+
+void UpdateCummulativePropagation(){
+    size_t ic{};
+    for (auto& IndividualChain : AllChains){
+        // Only show chains w/ multiple instructions
+        if (IndividualChain.size() <= 1) continue;
+
+        // errs() << "Chain: " << ic << "\n";
+
+        double RunningErrorPropagation{1};
+        // double RunningClockCycles{};
+        
+        for (auto& [Inst, MetaData] : IndividualChain){
+            // Keep track of the error propgation
+            RunningErrorPropagation *= MetaData.ErrorPropagation;
+            
+            // Update the error propagation per each instruciton using 
+            // the running err. propagation
+            MetaData.CummulativeErrorPropagation = RunningErrorPropagation;
+        }
+        ic++;
+    }
 }
