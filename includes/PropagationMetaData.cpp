@@ -13,7 +13,6 @@ using namespace llvm;
 SmallVector<IndividualChains> AllChains;
 
 void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies) {
-
     for (const auto& [Inst,  _] : Copies){
         
         // 1. As every instruction comes in, make an entry for the "InstructionPropagationMetaData" struct
@@ -29,6 +28,8 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         
         // 3. Get each instruction's latency (Focus on this later)
         // auto NumberOfCycles = CalculateInstructionLatency(Inst);
+
+        // llvm-mca
 
         // 4. Put the instruction into the proper chain 
         AddToChain(Inst, MetaData);
@@ -56,10 +57,11 @@ ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
         case Instruction::Shl: 
         {
             // Get the data type of the value we will apply a shift to
+            // Maybe i64 or i32 
             auto *IntTy =
                 dyn_cast<IntegerType>(Inst->getOperand(OperandToShift)->getType());
             
-            // Get the number of bits we are shifting by
+            // Get the number of bits we are shifting by (i.e whole integer number)
             auto *ShiftAmount =
                 dyn_cast<ConstantInt>(Inst->getOperand(ShiftByOperand));
             
@@ -117,6 +119,8 @@ ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
             auto TruncToBits = Inst->getType()->getScalarSizeInBits();
 
             if (!OriginalNumBits || !TruncToBits) break;
+            
+            // Truncating from 64 bits to 32 bits means the 32 signigicant bits are negligible
 
             auto NegligibleBits = static_cast<double>(OriginalNumBits) - TruncToBits;
 
@@ -221,10 +225,7 @@ void AddToChain(const Instruction* CurrentInstruction, PropagationMetaData MetaD
     for (IndividualChains &CurrentChain : AllChains) {
         if (CurrentChain.empty()) continue;
 
-        auto LastInstruction = CurrentChain.end();
-        --LastInstruction; // Point to last entry
-
-        const Instruction *PreviousInstruction = LastInstruction->first;
+        const Instruction *PreviousInstruction = CurrentChain.back().first;
 
         bool UsesPrevious = false;
         for (const Use &CurrentInstOperand : CurrentInstruction->operands()) {

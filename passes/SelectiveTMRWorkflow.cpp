@@ -46,10 +46,7 @@ public:
     TrackInstructionRedundancy(OriginalInstructions, F.getName());
 
 
-    // Only annotate meta data for instructions that are copyable
-    // errs() << "========= " << F.getName() << " =========" << "\n";
     FillInstructionMetaData(Copies);
-    // Update the per chain propagation
 
     // Print cumulative propagation for chains with multiple instructions.
     for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
@@ -63,16 +60,18 @@ public:
         // is not 100% err. prop & the value was set
         if (LastInstructionProp == 1 || LastInstructionProp == NOTSET) continue;
 
-        errs() << "Chain " << ChainIndex << ":\n";
+        errs() << formatv("\n  {0,-60} {1,12} {2,12}\n",
+                    formatv("Chain {0}:", ChainIndex).str(),
+                    "Individual", "Cumulative");
 
         for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
             
-            errs() << "  " << Inst->getName() << " -> "
-                   << formatv("{0:P2}", MetaData.CummulativeErrorPropagation) << "\n";
+            errs() << formatv("  {0,-60} {1,12:P2} {2,12:P2}\n",
+                  Inst->getName(),
+                  MetaData.ErrorPropagation,
+                  MetaData.CummulativeErrorPropagation);
         }
-    }
-
-
+      }
 
     CleanRedundantInstructions(Copies);
 
