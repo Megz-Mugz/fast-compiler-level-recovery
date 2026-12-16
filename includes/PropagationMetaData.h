@@ -30,6 +30,9 @@ constexpr size_t BottomNumber = 1;
 
 inline constexpr double NOTSET = -1;
 
+/*
+    Error Propagation & cycles for each instruction
+*/
 struct PropagationMetaData {
     // Error Propagation 
     double ErrorPropagation = 0.0;

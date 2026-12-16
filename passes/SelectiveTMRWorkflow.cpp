@@ -54,15 +54,19 @@ public:
     // Print cumulative propagation for chains with multiple instructions.
     for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
         // Skip if the chain only has 1 instruction
-        if (AllChains[ChainIndex].size() <= 1) continue;
+        // if (AllChains[ChainIndex].size() <= 1) continue;
 
-        // Only show the chain if the last "MetaData.CummulativeErrorPropagation"
-        // is not 1
-        if (AllChains[ChainIndex].back().second.CummulativeErrorPropagation == 1) continue;
-        
+        auto LastInstructionProp = AllChains[ChainIndex].back().second.CummulativeErrorPropagation;
+
+
+        // Only show the chain if the last instruction
+        // is not 100% err. prop & the value was set
+        if (LastInstructionProp == 1 || LastInstructionProp == NOTSET) continue;
+
         errs() << "Chain " << ChainIndex << ":\n";
 
         for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
+            
             errs() << "  " << Inst->getName() << " -> "
                    << formatv("{0:P2}", MetaData.CummulativeErrorPropagation) << "\n";
         }

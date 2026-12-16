@@ -27,7 +27,7 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         MetaData.MaskedError = MaskedError;
         MetaData.NonBenignError = NonBenignError;
         
-        // 3. Get each instruction's latency 
+        // 3. Get each instruction's latency (Focus on this later)
         // auto NumberOfCycles = CalculateInstructionLatency(Inst);
 
         // 4. Put the instruction into the proper chain 
@@ -38,7 +38,6 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
 
     // 5. For every chain that's propagation is not set, update it's CummulativeErrorPropagation and CummulativeCycles
     UpdateCummulativePropagation();
-
 }
 
 /*
@@ -46,7 +45,7 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
 
     lshr, shl, truc, and, or, icmp, mul
 
-    add more rules later, especially for floating point IR
+    TODO add more rules later, especially for floating point IR
 
 */
 ErrorPropagationData FillErrorPropagationData(const Instruction* Inst){
@@ -250,12 +249,10 @@ void AddToChain(const Instruction* CurrentInstruction, PropagationMetaData MetaD
 }
 
 void UpdateCummulativePropagation(){
-    size_t ic{};
     for (auto& IndividualChain : AllChains){
+        
         // Only show chains w/ multiple instructions
         if (IndividualChain.size() <= 1) continue;
-
-        // errs() << "Chain: " << ic << "\n";
 
         double RunningErrorPropagation{1};
         // double RunningClockCycles{};
@@ -268,6 +265,5 @@ void UpdateCummulativePropagation(){
             // the running err. propagation
             MetaData.CummulativeErrorPropagation = RunningErrorPropagation;
         }
-        ic++;
     }
 }
