@@ -42,6 +42,14 @@ add_llvm_pass_plugin(SelectiveTMRWorkflow
     includes/PropagationMetaData.cpp
 )
 
+add_llvm_pass_plugin(AssemblyMapping
+    passes/AssemblyMapping.cpp
+)
+
+add_llvm_pass_plugin(MCATiming
+    passes/MCATiming.cpp
+)
+
 target_compile_features(SelectiveTMR PRIVATE cxx_std_17)
 target_compile_features(DualModularRedundancy PRIVATE cxx_std_17)
 target_compile_features(TripleModularRedundancy PRIVATE cxx_std_17)
@@ -49,4 +57,9 @@ target_compile_features(TMRForceCrash PRIVATE cxx_std_17)
 target_include_directories(SelectiveTMR PRIVATE includes)
 
 target_compile_features(SelectiveTMRWorkflow PRIVATE cxx_std_17)
+target_compile_features(AssemblyMapping PRIVATE cxx_std_17)
+target_compile_features(MCATiming PRIVATE cxx_std_17)
+
 target_include_directories(SelectiveTMRWorkflow PRIVATE includes)
+target_include_directories(AssemblyMapping PRIVATE includes)
+target_include_directories(MCATiming PRIVATE includes)

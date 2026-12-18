@@ -1,0 +1,9 @@
+1. llc -O2     -mtriple=x86_64-unknown-linux-gnu     -mcpu=skylake     -basic-block-sections=all     build/basicmath_small_selective_tmr_workflow_pass.ll     -o basicmath_rohan_test.s
+
+use the above .s file to create .loc mapping
+
+2. grep -E '^[[:space:]]+[a-zA-Z][a-zA-Z0-9]*[[:space:]]' basicmath_rohan_test.s | llvm-mca     -mtriple=x86_64     -mcpu=skylake     -iterations=1     -timeline     -timeline-max-cycles=0 > test.txt
+
+
+take .s file and run it through llvm-mca, in the new .txt file, get rid of everything except "timeline view"
+

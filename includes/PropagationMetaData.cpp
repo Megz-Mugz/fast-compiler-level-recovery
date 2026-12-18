@@ -29,6 +29,18 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         // 3. Get each instruction's latency (Focus on this later)
         // auto NumberOfCycles = CalculateInstructionLatency(Inst);
 
+        // print the Inst dbg
+        errs() << "=================\n";
+        if (DebugLoc DL = Inst->getDebugLoc()) {
+            errs() << "Instruction: " << *Inst << "\n";
+            errs() << "Line: " << DL.getLine() << "\n";
+            errs() << "Column: " << DL.getCol() << "\n";
+            // errs() << "File: " << DL->getFilename() << "\n";
+        } else {
+            errs() << "No debug location\n";
+        }
+        errs() << "=================\n";
+
         // llvm-mca
 
         // 4. Put the instruction into the proper chain 

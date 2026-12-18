@@ -43,10 +43,15 @@ public:
       }
     }
 
+    // This function trac
     TrackInstructionRedundancy(OriginalInstructions, F.getName());
 
-
+    // While filling instruciton meta data, we also store every chain.
+    // In "AllChains"
     FillInstructionMetaData(Copies);
+
+    // Create chains.json file
+
 
     // Print cumulative propagation for chains with multiple instructions.
     for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {

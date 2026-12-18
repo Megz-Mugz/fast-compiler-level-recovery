@@ -16,8 +16,24 @@ PASS_PLUGINS = {
     "tmr": ("TripleModularRedundancy", "triple-modular-redundancy"),
     "tmr_with_crash": ("TMRForceCrash", "tmr-force-crash"),
     "selective_tmr": ("SelectiveTMR", "selective-tmr"),
-    "selective_tmr_workflow": ("SelectiveTMRWorkflow", "selective-tmr-workflow"),
+    "selective_tmr_workflow": ("SelectiveTMRWorkflow", "selective-tmr-workflow"), 
+    "assembly_mapping" : ("AssemblyMapping", "assembly-mapping"),
+    "mca_timing" : ("MCATiming", "mca-timing")
 }
+
+
+def pass_pipeline(mode):
+    """Return plugin targets and the corresponding opt pipeline."""
+    plugin, name = PASS_PLUGINS[mode]
+    if mode == "selective_tmr_workflow":
+        assembly_plugin, assembly_pass = PASS_PLUGINS["assembly_mapping"]
+        mca_plugin, mca_pass = PASS_PLUGINS["mca_timing"]
+        return [assembly_plugin, mca_plugin, plugin], (
+            f"{assembly_pass},{mca_pass},function({name})"
+        )
+    if mode in ("assembly_mapping", "mca_timing"):
+        return [plugin], name
+    return [plugin], f"function({name})"
 
 
 def run(command, **kwargs):
@@ -70,8 +86,8 @@ def build_pass(repo_root, mode):
     build = build_directory(repo_root)
     run(["cmake", "-S", str(repo_root), "-B", str(build),
          "-DLLVM_DIR={}".format(llvm_directory("--cmakedir"))])
-    target, _ = PASS_PLUGINS[mode]
-    run(["cmake", "--build", str(build), "--target", target])
+    targets, _ = pass_pipeline(mode)
+    run(["cmake", "--build", str(build), "--target", *targets])
 
 
 def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order):
@@ -88,6 +104,7 @@ def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order
         # affect program behavior, so omit them from optimized pre-pass IR.
         compile_flags += ["-Xclang", "-disable-lifetime-markers"]
 
+    # for LULESH & heffte
     if benchmark in ("lulesh", "heffte"):
         original_ir = build / (benchmark + ".ll")
         cxx = bindir / "clang++"
@@ -118,6 +135,7 @@ def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order
         source = None
         source_args = None
     
+    # for basicmath
     elif benchmark == "basicmath":
         source = "\n".join(
             '#include "{}"'.format(source_dir / name)
@@ -126,6 +144,7 @@ def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order
         stem = "basicmath_small"
         source_args = ["-include", "stdio.h", "-x", "c", "-"]
     
+    # for stringsearch & qsort-large
     else:
         stem, filename = {
             "stringsearch": ("stringsearch_small", "pbmsrch_small.c"),
@@ -150,15 +169,20 @@ def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order
 
     transformed_ir = original_ir
     if mode != "baseline":
-        plugin_name, pass_name = PASS_PLUGINS[mode]
+        plugins, pipeline = pass_pipeline(mode)
         transformed_ir = build / "{}_{}_pass.ll".format(
             stem if source_args is not None else benchmark, mode
         )
+        print(f"Running pass pipeline: {pipeline}", flush=True)
         run([
-            bindir / "opt", "-load-pass-plugin={}".format(build / (plugin_name + ".so")),
-            "-passes=function({})".format(pass_name), "-S", str(original_ir),
+            bindir / "opt",
+            *[f"-load-pass-plugin={build / (plugin + '.so')}"
+              for plugin in plugins],
+            f"-passes={pipeline}",
+            "-S", str(original_ir),
             "-o", str(transformed_ir),
         ], env=env)
+        print(f"Finished generating {transformed_ir}")
 
     if opt_order == "after" and opt_level != "O0":
         run([
@@ -191,7 +215,11 @@ def build_executable(repo_root, bindir, ir, benchmark):
     run([driver, "-O0", ir, *link_flags, "-lm", "-o", executable], env=env)
     with listing.open("w") as stream:
         run(["objdump", "-S", executable], stdout=stream)
-    print(f"Executable: {executable}\nDisassembly: {listing}")
+    print("\n========== Generated Files ==========")
+    print(f"Executable:  {executable}")
+    print(f"Disassembly: {listing}")
+    print(f"LLVM IR:     {ir}")
+    print("=====================================\n", flush=True)
 
 
 def run_lltfi(repo_root, bindir, lltfi, ir, runs, benchmark):
