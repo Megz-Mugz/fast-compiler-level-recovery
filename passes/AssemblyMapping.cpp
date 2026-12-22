@@ -186,8 +186,8 @@ private:
                     MachineInstructionCount++;
 
                     // Remove any comments on the machine code line
-                    auto CleanedInstructionLine = InstructionLine.take_until([](char C) { return C == '#'; });
-
+                    auto CleanedInstructionLine = InstructionLine.take_until([](char C) { return C == '#'; }).trim();
+            
                     LocationToMachineInstructions[Key].push_back(CleanedInstructionLine.str());
                     // errs() << "Found: " << InstructionLine << "\n";
                 }
