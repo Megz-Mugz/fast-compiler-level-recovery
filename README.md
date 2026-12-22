@@ -72,6 +72,12 @@ python3 run_command.py --selective-tmr --basicmath
 python3 run_command.py --selective-tmr-workflow --basicmath
 ```
 
+The selective TMR workflow passes `--opt-level` (default `O0`) to `llc`
+before MCA timing and selective TMR. With `--lulesh --opt-level O2`, the
+mapping input and assembly are `build/lulesh_mapping_O2_before.ll` and
+`build/lulesh_mapping_O2_before.s`. With `--opt-order after`, the suffix
+changes to `_after` and IR optimization still happens after mapping.
+
 Each build links the final LLVM IR into a native executable and runs `objdump -S`
 on it. The resulting `.s` listing shows instruction addresses, machine-code
 bytes, and disassembly interleaved with source lines where available. Both

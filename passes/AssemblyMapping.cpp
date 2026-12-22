@@ -12,6 +12,7 @@
 #include "llvm/ADT/StringRef.h"
 #include "llvm/Support/FormatVariadic.h"
 
+#include <cstdlib>
 #include <string>
 
 using namespace llvm;
@@ -24,12 +25,17 @@ class AssemblyMapping : public PassInfoMixin<AssemblyMapping> {
 public:
     PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
 
-        if (GenerateMachineCodeFile(M) != 0)
+        const char *Base = std::getenv("FCLR_MAPPING_BASE");
+        const char *Level = std::getenv("FCLR_MAPPING_OPT_LEVEL");
+        const std::string Prefix = Base ? Base : "build/assembly_mapping";
+        const std::string Assembly = Prefix + ".s";
+        const std::string OptFlag = std::string("-") + (Level ? Level : "O2");
+        if (GenerateMachineCodeFile(M, Prefix + ".ll", Assembly, OptFlag) != 0)
             return PreservedAnalyses::all();
 
         
         LocationToMachineInstructions.clear();
-        CreateMapping();
+        CreateMapping(Assembly);
 
         for (const auto &Entry : LocationToMachineInstructions) {
             // Get the line, column, and is_stmt out of key
@@ -51,7 +57,8 @@ public:
     }
 
 private:
-    int GenerateMachineCodeFile(Module &M) {
+    int GenerateMachineCodeFile(Module &M, StringRef InputFilename,
+                                StringRef Assembly, StringRef OptFlag) {
         ErrorOr<std::string> LlcPath = sys::findProgramByName("llc");
         if (!LlcPath) {
             errs() << "Error: Could not find 'llc' in PATH.\n";
@@ -60,7 +67,6 @@ private:
 
         // opt has not written its output IR yet. Serialize the module currently
         // being processed so llc sees the same IR as this pass.
-        const char *InputFilename = "build/assembly_mapping_input.ll";
         {
             std::error_code EC;
             raw_fd_ostream OS(InputFilename, EC);
@@ -75,13 +81,13 @@ private:
         // Construct the argument list (Args[0] must be the program name).
         SmallVector<StringRef, 10> Args = {
             "llc",
-            "-O2",
+            OptFlag,
             "-mtriple=x86_64-unknown-linux-gnu",
             "-mcpu=skylake",
             "-basic-block-sections=all",
             InputFilename,
             "-o",
-            "basicmath_rohan_test.s"
+            Assembly
         };
 
         std::string ErrMsg;
@@ -107,8 +113,7 @@ private:
         return Result;
     }
 
-    void CreateMapping(){
-        const char *Filename = "basicmath_rohan_test.s";
+    void CreateMapping(StringRef Filename) {
 
         auto FileOrErr = MemoryBuffer::getFile(Filename);
         if (!FileOrErr) {

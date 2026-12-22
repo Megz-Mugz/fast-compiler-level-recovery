@@ -170,6 +170,12 @@ def transform_benchmark(repo_root, bindir, mode, benchmark, opt_level, opt_order
     transformed_ir = original_ir
     if mode != "baseline":
         plugins, pipeline = pass_pipeline(mode)
+        if "AssemblyMapping" in plugins:
+            mapping = build / f"{original_ir.stem}_mapping_{opt_level}_{opt_order}"
+            env["FCLR_MAPPING_BASE"] = str(mapping)
+            env["FCLR_MAPPING_OPT_LEVEL"] = opt_level
+            env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
+            print(f"Mapping assembly: {mapping}.s", flush=True)
         transformed_ir = build / "{}_{}_pass.ll".format(
             stem if source_args is not None else benchmark, mode
         )
