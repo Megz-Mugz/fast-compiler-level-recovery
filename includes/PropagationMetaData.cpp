@@ -30,16 +30,16 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         // auto NumberOfCycles = CalculateInstructionLatency(Inst);
 
         // print the Inst dbg
-        errs() << "=================\n";
-        if (DebugLoc DL = Inst->getDebugLoc()) {
-            errs() << "Instruction: " << *Inst << "\n";
-            errs() << "Line: " << DL.getLine() << "\n";
-            errs() << "Column: " << DL.getCol() << "\n";
-            // errs() << "File: " << DL->getFilename() << "\n";
-        } else {
-            errs() << "No debug location\n";
-        }
-        errs() << "=================\n";
+        // errs() << "=================\n";
+        // if (DebugLoc DL = Inst->getDebugLoc()) {
+        //     errs() << "Instruction: " << *Inst << "\n";
+        //     errs() << "Line: " << DL.getLine() << "\n";
+        //     errs() << "Column: " << DL.getCol() << "\n";
+        //     // errs() << "File: " << DL->getFilename() << "\n";
+        // } else {
+        //     errs() << "No debug location\n";
+        // }
+        // errs() << "=================\n";
 
         // llvm-mca
 

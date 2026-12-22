@@ -37,17 +37,18 @@ add_llvm_pass_plugin(SelectiveTMR
     includes/PropagationMetaData.cpp
 )
 
-add_llvm_pass_plugin(SelectiveTMRWorkflow
-    passes/SelectiveTMRWorkflow.cpp
-    includes/PropagationMetaData.cpp
-)
-
 add_llvm_pass_plugin(AssemblyMapping
     passes/AssemblyMapping.cpp
+    includes/Mapping.cpp
 )
 
 add_llvm_pass_plugin(MCATiming
     passes/MCATiming.cpp
+)
+
+add_llvm_pass_plugin(SelectiveTMRWorkflow
+    passes/SelectiveTMRWorkflow.cpp
+    includes/PropagationMetaData.cpp
 )
 
 target_compile_features(SelectiveTMR PRIVATE cxx_std_17)

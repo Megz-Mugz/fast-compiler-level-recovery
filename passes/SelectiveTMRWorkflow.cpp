@@ -50,33 +50,31 @@ public:
     // In "AllChains"
     FillInstructionMetaData(Copies);
 
-    // Create chains.json file
-
 
     // Print cumulative propagation for chains with multiple instructions.
-    for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
-        // Skip if the chain only has 1 instruction
-        // if (AllChains[ChainIndex].size() <= 1) continue;
+    // for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
+    //     // Skip if the chain only has 1 instruction
+    //     // if (AllChains[ChainIndex].size() <= 1) continue;
 
-        auto LastInstructionProp = AllChains[ChainIndex].back().second.CummulativeErrorPropagation;
+    //     auto LastInstructionProp = AllChains[ChainIndex].back().second.CummulativeErrorPropagation;
 
 
-        // Only show the chain if the last instruction
-        // is not 100% err. prop & the value was set
-        if (LastInstructionProp == 1 || LastInstructionProp == NOTSET) continue;
+    //     // Only show the chain if the last instruction
+    //     // is not 100% err. prop & the value was set
+    //     if (LastInstructionProp == 1 || LastInstructionProp == NOTSET) continue;
 
-        errs() << formatv("\n  {0,-60} {1,12} {2,12}\n",
-                    formatv("Chain {0}:", ChainIndex).str(),
-                    "Individual", "Cumulative");
+    //     errs() << formatv("\n  {0,-60} {1,12} {2,12}\n",
+    //                 formatv("Chain {0}:", ChainIndex).str(),
+    //                 "Individual", "Cumulative");
 
-        for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
+    //     for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
             
-            errs() << formatv("  {0,-60} {1,12:P2} {2,12:P2}\n",
-                  Inst->getName(),
-                  MetaData.ErrorPropagation,
-                  MetaData.CummulativeErrorPropagation);
-        }
-      }
+    //         errs() << formatv("  {0,-60} {1,12:P2} {2,12:P2}\n",
+    //               Inst->getName(),
+    //               MetaData.ErrorPropagation,
+    //               MetaData.CummulativeErrorPropagation);
+    //     }
+    //   }
 
     CleanRedundantInstructions(Copies);
 
