@@ -28,7 +28,7 @@ using namespace llvm;
 
 // Declare LocationToMachineInstructions in this file, initialized in .cpp file
 
-// Line:Col --> [instruction1, instruction2, instruction3]
+// Function:Line:Col --> [instruction1, instruction2, instruction3]
 using MachineCodeMapping = StringMap<SmallVector<StringRef>>;
 
 using DispatchCycle = size_t;
@@ -42,7 +42,10 @@ using InstructionLatency =
 extern MachineCodeMapping LocationToMachineInstructions;
 extern InstructionLatency InstructionToLatency;
 
+std::string AssemblyLocationKey(StringRef Function, unsigned Line, unsigned Column);
+
 void PrintLocationToMachineInstructions();
 
 // Valid until the next assembly-mapping run. Empty if the location is absent.
-ArrayRef<StringRef> GetAssemblyInstructions(unsigned Line, unsigned Column);
+ArrayRef<StringRef> GetAssemblyInstructions(StringRef Function, unsigned Line,
+                                            unsigned Column);

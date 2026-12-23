@@ -124,73 +124,48 @@ private:
         static std::unique_ptr<MemoryBuffer> AssemblyBuffer;
         AssemblyBuffer = std::move(*FileOrErr);
 
-        // Iterate through each line in the .s file
-        line_iterator LI(*AssemblyBuffer, /*SkipBlanks=*/false);
-        int LineCount = 0;
-
-        while (!LI.is_at_end()) {
-            StringRef Line = *LI;
-            StringRef Trimmed = Line.trim();
-
-            // Only work with potential IR mapping lines
-            if (!Trimmed.starts_with(".loc")) {
-                ++LI;
-                ++LineCount;
+        // llc emits ELF function boundaries for our x86_64 Linux target.
+        // Basic-block sections have their own labels and .size directives.
+        StringRef Function;
+        std::string Key;
+        for (line_iterator LI(*AssemblyBuffer); !LI.is_at_end(); ++LI) {
+            StringRef Line = (*LI).split('#').first.trim();
+            if (Line.empty())
                 continue;
-            }
 
-            SmallVector<StringRef, 8> Tokens;
-            SplitString(Trimmed, Tokens);
-            
-            // Guard rail for next few lines
-            if (Tokens.size() < 4 || Tokens[0] != ".loc") {
-                ++LI;
-                ++LineCount;
-                continue;
-            }
-
-            StringRef LineNum = Tokens[2];
-            StringRef ColNum = Tokens[3];
-            std::string Key = (LineNum + ":" + ColNum).str();
-
-            // Move to the lines following this .loc directive.
-            ++LI;
-            ++LineCount;
-
-            size_t MachineInstructionCount{0};
-            while (!LI.is_at_end()) {
-                
-                // Reference to the line
-                StringRef InstructionLine = (*LI).trim();
-
-                // Stop when the next source location begins.
-                if (InstructionLine.starts_with(".loc"))
-                    break;
-
-                // Ignore directives, comments, and labels.
-                if (!InstructionLine.empty() &&
-                    !InstructionLine.split('#').first.rtrim().ends_with(":") &&
-                    !InstructionLine.starts_with("#") &&
-                    !InstructionLine.starts_with(".") &&
-                    !InstructionLine.starts_with("L")) {
-                    
-                    MachineInstructionCount++;
-
-                    // Remove any comments on the machine code line
-                    auto CleanedInstructionLine = InstructionLine.take_until([](char C) { return C == '#'; }).trim();
-            
-                    LocationToMachineInstructions[Key].push_back(CleanedInstructionLine);
-                    // errs() << "Found: " << InstructionLine << "\n";
+            StringRef Args = Line;
+            StringRef Directive = Args.take_until([](char C) { return C == ' ' || C == '\t'; });
+            Args = Args.drop_front(Directive.size()).ltrim();
+            if (Directive == ".type") {
+                auto [Name, Type] = Args.rsplit(',');
+                if (Type.trim() == "@function") {
+                    Function = Name.trim().trim('"');
+                    Key.clear();
                 }
-
-                ++LI;
-                ++LineCount;
+                continue;
             }
-
-            // errs() << "Location " << LineNum << ":" << ColNum
-            //     << " has " << MachineInstructionCount
-            //     << " machine instructions\n";
-
+            if (Function.empty())
+                continue;
+            if (Directive == ".size") {
+                if (Args.split(',').first.trim().trim('"') == Function) {
+                    Function = {};
+                    Key.clear();
+                }
+                continue;
+            }
+            if (Directive == ".loc") {
+                Key.clear();
+                SmallVector<StringRef, 8> Tokens;
+                SplitString(Args, Tokens);
+                unsigned LineNum, Column;
+                if (Tokens.size() >= 3 && !Tokens[1].getAsInteger(10, LineNum) &&
+                    !Tokens[2].getAsInteger(10, Column))
+                    Key = AssemblyLocationKey(Function, LineNum, Column);
+                continue;
+            }
+            if (!Key.empty() && !Line.ends_with(":") && !Line.starts_with(".") &&
+                !Line.starts_with("L"))
+                LocationToMachineInstructions[Key].push_back(Line);
         }
     }
 };

@@ -34,7 +34,8 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
         // print the Inst dbg
         // errs() << "=================\n";
         if (DebugLoc DL = Inst->getDebugLoc()) {
-            auto AssemblyInstructions = GetAssemblyInstructions(DL.getLine(), DL.getCol());
+            auto AssemblyInstructions = GetAssemblyInstructions(
+                Inst->getFunction()->getName(), DL.getLine(), DL.getCol());
             if (!AssemblyInstructions.empty()){
                 errs() << "Instruction: " << *Inst << "\n";
                 for (StringRef Assembly : AssemblyInstructions){
