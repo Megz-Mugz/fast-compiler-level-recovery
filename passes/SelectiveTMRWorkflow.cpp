@@ -1,3 +1,4 @@
+#include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/StringRef.h"
@@ -30,77 +31,74 @@ public:
       return false;
 
     Copies.clear();
-    // Chains are printed per function below, so discard the previous
-    // function's entries before collecting this function's metadata.
     AllChains.clear();
     SmallVector<Instruction *, 128> OriginalInstructions;
-
+    SmallVector<Instruction *, 128> Candidates;
+    
     for (BasicBlock &BB : F) {
-      // errs() << "\n\n------ Now processing: " << BB.getName() << " ------\n";
       for (Instruction &Inst : BB) {
         OriginalInstructions.push_back(&Inst);
-
+        if (CanReplicate(Inst))
+          Candidates.push_back(&Inst);
       }
     }
 
-    // This function trac
-    TrackInstructionRedundancy(OriginalInstructions, F.getName());
+    // Analyze the untouched IR before choosing which instructions to protect.
+    FillInstructionMetaData(Candidates);
+    PrintChains();
+    auto Selected = SelectInstructions(AllChains);
+    if (Selected.empty())
+      return false;
 
-    // While filling instruciton meta data, we also store every chain.
-    // In "AllChains"
-    FillInstructionMetaData(Copies);
-
-
-    // Print cumulative propagation for chains with multiple instructions.
-    for (size_t ChainIndex = 0; ChainIndex < AllChains.size(); ++ChainIndex) {
-        // Skip if the chain only has 1 instruction
-        // if (AllChains[ChainIndex].size() <= 1) continue;
-
-        auto LastInstructionProp = AllChains[ChainIndex].back().second.CummulativeErrorPropagation;
-
-
-        // Only show the chain if the last instruction
-        // is not 100% err. prop & the value was set
-        // if (LastInstructionProp == 1 || LastInstructionProp == NOTSET) continue;
-
-        errs() << formatv("\n  {0,-60} {1,12} {2,12}\n",
-                    formatv("Chain {0}:", ChainIndex).str(),
-                    "Individual", "Cumulative");
-
-        for (const auto &[Inst, MetaData] : AllChains[ChainIndex]) {
-            
-            errs() << formatv("  {0,-60} {1,12:P2} {2,12:P2}\n",
-                  Inst->getName(),
-                  MetaData.ErrorPropagation,
-                  MetaData.CummulativeErrorPropagation);
-        }
-      }
-
+    TrackInstructionRedundancy(Candidates, Selected, F.getName());
     CleanRedundantInstructions(Copies);
-
+    // Include unselected eligible users when voting at protection boundaries.
     MajorityVote(OriginalInstructions);
-
     return !Copies.empty();
   }
 
 private:
   MapVector<Instruction *, std::array<Instruction *, 2>> Copies;
+  using Selection = DenseSet<const Instruction *>;
 
-  /*
-    Determines which instructions to make copies for and makes triplicates them. 
-  */
-  void TrackInstructionRedundancy(ArrayRef<Instruction *> OriginalInstructions,
-                                  StringRef FunctionName) {
+  static Selection SelectInstructions(ArrayRef<IndividualChains> Chains) {
+    Selection Selected;
+    for (const auto &Chain : Chains) {
+      for (const auto &[Inst, MetaData] : Chain) {
+        // Default policy: protect every candidate. Filter here using MetaData.
+        Selected.insert(Inst);
+      }
+    }
+    return Selected;
+  }
+
+  static void PrintChains() {
+    for (size_t Index = 0; Index < AllChains.size(); ++Index) {
+      errs() << formatv("\n  {0,-60} {1,12} {2,12}\n",
+                        formatv("Chain {0}:", Index).str(),
+                        "Individual", "Cumulative");
+      for (const auto &[Inst, MetaData] : AllChains[Index]) {
+        std::string Name;
+        raw_string_ostream OS(Name);
+        Inst->printAsOperand(OS, false);
+        errs() << formatv("  {0,-60} {1,12:P2} {2,12:P2}\n",
+                          Name, MetaData.ErrorPropagation,
+                          MetaData.CummulativeErrorPropagation);
+      }
+    }
+  }
+
+  void TrackInstructionRedundancy(ArrayRef<Instruction *> Candidates,
+                                  const Selection &Selected, StringRef FunctionName) {
     unsigned NextCopyID = 0;
-    for (Instruction *Original : OriginalInstructions) {
-      if (!CanReplicate(*Original))
+    for (Instruction *Original : Candidates) {
+      if (!Selected.count(Original))
         continue;
 
       if (!Original->hasName())
         Original->setName("original_" + std::to_string(NextCopyID++));
 
-      // LLVM only requires SSA names to be unique within a function. Prefix
-      // them with the function name so chain dumps are unambiguous module-wide.
+      // Preserve the existing naming convention for protected instructions.
       Original->setName(FunctionName.str() + "_" + Original->getName().str());
 
       Instruction *Copy1 = Original->clone();

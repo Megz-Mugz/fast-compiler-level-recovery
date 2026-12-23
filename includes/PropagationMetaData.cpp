@@ -14,8 +14,8 @@ using namespace llvm;
 
 SmallVector<IndividualChains> AllChains;
 
-void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies) {
-    for (const auto& [Inst,  _] : Copies){
+void FillInstructionMetaData(ArrayRef<Instruction *> Candidates) {
+    for (Instruction *Inst : Candidates) {
         
         // 1. As every instruction comes in, make an entry for the "InstructionPropagationMetaData" struct
         PropagationMetaData MetaData;
@@ -33,25 +33,32 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
 
         // print the Inst dbg
         // errs() << "=================\n";
+        // TODO here, you want to check if the IR instruction funcName, line no, 
+        // and col name have alr been checked. this will establish proper mappings
         if (DebugLoc DL = Inst->getDebugLoc()) {
             auto AssemblyInstructions = GetAssemblyInstructions(
                 Inst->getFunction()->getName(), DL.getLine(), DL.getCol());
+            errs() << "Instruction: " << *Inst << "\n";
+            
             if (!AssemblyInstructions.empty()){
-                errs() << "Instruction: " << *Inst << "\n";
                 for (StringRef Assembly : AssemblyInstructions){
-                    errs() << "Assembly: " << Assembly << "\n";
+                    bool isDuplicate = true;
                     for (auto& [Dispatch, Retire, InFlight, Visited] : InstructionToLatency[Assembly]){
                         if (Visited) continue;
+                        isDuplicate = false;
+                        errs() << "Assembly: " << Assembly << "\n";
                         errs() << "Has a total latency of: " << InFlight << "\n";
                         Visited = true;
                         break; // Only check the first occurrence
+                        errs() << "\n";
                     }
-                    errs() << "\n";
+
+                    errs() << (isDuplicate ? "is a duplicate" : "") << "\n";
                 }
+            } else {
+                errs() << "No corresponding assembly instructions\n";
+
             }
-
-            
-
             // errs() << "File: " << DL->getFilename() << "\n";
         } else {
             errs() << "No debug location\n";

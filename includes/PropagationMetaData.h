@@ -1,5 +1,6 @@
 #pragma once
 
+#include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/IR/Instruction.h"
@@ -56,8 +57,8 @@ using IndividualChains =
 // Storage of all chains in order they appear. 
 extern SmallVector<IndividualChains> AllChains;
 
-// Log when the current instruction uses the immediately preceding instruction.
-void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instruction *, 2>> &Copies);
+// Build metadata and chains before creating replicas.
+void FillInstructionMetaData(ArrayRef<Instruction *> Candidates);
 
 ErrorPropagationData FillErrorPropagationData(const Instruction* Inst);
 
