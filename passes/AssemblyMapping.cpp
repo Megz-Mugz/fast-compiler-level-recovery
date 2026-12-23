@@ -1,3 +1,4 @@
+#include "Mapping.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -7,50 +8,46 @@
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Support/Program.h"
 #include "llvm/ADT/SmallVector.h"
-#include "llvm/ADT/StringMap.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/ADT/StringRef.h"
 #include "llvm/Support/FormatVariadic.h"
 
 #include <cstdlib>
+#include <memory>
+#include <utility>
 #include <string>
+#include <iostream>
 
 using namespace llvm;
 
 namespace {
 
 class AssemblyMapping : public PassInfoMixin<AssemblyMapping> {
-    StringMap<SmallVector<std::string>> LocationToMachineInstructions;
 
 public:
     PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
 
+        LocationToMachineInstructions.clear();
+        // ENV variables set in run_command.py file
         const char *Base = std::getenv("FCLR_MAPPING_BASE");
         const char *Level = std::getenv("FCLR_MAPPING_OPT_LEVEL");
-        const std::string Prefix = Base ? Base : "build/assembly_mapping";
-        const std::string Assembly = Prefix + ".s";
+
+        // errs() << Base << "\n";
+        // errs() << Level << "\n";
+
+        // std::cin.get();
+
+        const std::string IRFileName = (Base ? Base : "build/assembly_mapping");
+        const std::string AssemblyFile = IRFileName + ".s";
+
         const std::string OptFlag = std::string("-") + (Level ? Level : "O2");
-        if (GenerateMachineCodeFile(M, Prefix + ".ll", Assembly, OptFlag) != 0)
+        
+        if (GenerateMachineCodeFile(M, IRFileName + ".ll", AssemblyFile, OptFlag) != 0)
             return PreservedAnalyses::all();
 
+        CreateMapping(AssemblyFile);
+
         
-        LocationToMachineInstructions.clear();
-        CreateMapping(Assembly);
-
-        for (const auto &Entry : LocationToMachineInstructions) {
-            // Get the line, column, and is_stmt out of key
-            auto [Line, RestOfLine] = Entry.getKey().split(':');
-            auto [Column, IsStmt] = RestOfLine.split(':');
-
-
-            errs() << "At line " << Line << ", column " << Column;
-            if (!IsStmt.empty())
-                errs() << ", is_stmt " << IsStmt;
-            errs() << '\n';
-            for (const auto &Instruction : Entry.getValue())
-                errs() << '\t' << Instruction << '\n';
-            errs() << '\n';
-        }
 
 
         return PreservedAnalyses::all();
@@ -65,8 +62,8 @@ private:
             return 1;
         } 
 
-        // opt has not written its output IR yet. Serialize the module currently
-        // being processed so llc sees the same IR as this pass.
+        // Write to the InputFilename (.ll file)
+        // Later used by sys::ExecuteAndWait in step 3. 
         {
             std::error_code EC;
             raw_fd_ostream OS(InputFilename, EC);
@@ -75,6 +72,7 @@ private:
                        << EC.message() << "\n";
                 return 1;
             }
+            // TODO potentially remove
             M.print(OS, nullptr);
         }
 
@@ -122,10 +120,12 @@ private:
             return;
         }
 
-        MemoryBuffer &Buffer = **FileOrErr;
+        // Keep the text backing the shared StringRefs alive for downstream passes.
+        static std::unique_ptr<MemoryBuffer> AssemblyBuffer;
+        AssemblyBuffer = std::move(*FileOrErr);
 
         // Iterate through each line in the .s file
-        line_iterator LI(Buffer, /*SkipBlanks=*/false);
+        line_iterator LI(*AssemblyBuffer, /*SkipBlanks=*/false);
         int LineCount = 0;
 
         while (!LI.is_at_end()) {
@@ -151,16 +151,7 @@ private:
 
             StringRef LineNum = Tokens[2];
             StringRef ColNum = Tokens[3];
-            StringRef IsStmt = "";
-
-            for (size_t I = 4; I + 1 < Tokens.size() && Tokens[I] != "#"; ++I) {
-                if (Tokens[I] == "is_stmt") {
-                    IsStmt = Tokens[I + 1];
-                    break;
-                }
-            }
-            std::string Key = (LineNum + ":" + ColNum + ":" + IsStmt).str();
-
+            std::string Key = (LineNum + ":" + ColNum).str();
 
             // Move to the lines following this .loc directive.
             ++LI;
@@ -188,7 +179,7 @@ private:
                     // Remove any comments on the machine code line
                     auto CleanedInstructionLine = InstructionLine.take_until([](char C) { return C == '#'; }).trim();
             
-                    LocationToMachineInstructions[Key].push_back(CleanedInstructionLine.str());
+                    LocationToMachineInstructions[Key].push_back(CleanedInstructionLine);
                     // errs() << "Found: " << InstructionLine << "\n";
                 }
 

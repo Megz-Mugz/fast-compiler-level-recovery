@@ -1,20 +1,28 @@
-#pragma once
-
-#include "llvm/IR/Module.h"
-#include "llvm/IR/PassManager.h"
-#include "llvm/Passes/PassBuilder.h"
-#include "llvm/Passes/PassPlugin.h"
-#include "llvm/Support/LineIterator.h"
-#include "llvm/Support/MemoryBuffer.h"
-#include "llvm/Support/raw_ostream.h"
-#include "llvm/Support/Program.h"
-#include "llvm/ADT/SmallVector.h"
-#include "llvm/ADT/StringMap.h"
-#include "llvm/ADT/StringExtras.h"
+#include "Mapping.h"
 #include "llvm/ADT/StringRef.h"
-#include "llvm/Support/FormatVariadic.h"
-#include <string>
 
-using namespace llvm;
+MachineCodeMapping LocationToMachineInstructions;
+InstructionLatency InstructionToLatency;
 
-StringMap<SmallVector<StringRef>> LocationToMachineInstructions;
+void PrintLocationToMachineInstructions()
+{
+    for (const auto &Entry : LocationToMachineInstructions) {
+        auto [Line, Column] = Entry.getKey().split(':');
+        errs() << "At line " << Line << ", column " << Column << '\n';
+
+        for (const auto &Instruction : Entry.getValue())
+            errs() << '\t' << Instruction << '\n';
+
+        errs() << '\n';
+    }
+
+}
+
+ArrayRef<StringRef> GetAssemblyInstructions(unsigned Line, unsigned Column)
+{
+    const std::string Key = std::to_string(Line) + ":" + std::to_string(Column);
+    auto It = LocationToMachineInstructions.find(Key);
+    if (It == LocationToMachineInstructions.end())
+        return {};
+    return It->getValue();
+}

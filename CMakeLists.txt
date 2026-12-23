@@ -37,9 +37,13 @@ add_llvm_pass_plugin(SelectiveTMR
     includes/PropagationMetaData.cpp
 )
 
+# All passes using the map must link the same shared instance.
+add_library(FCLRMapping SHARED includes/Mapping.cpp)
+target_compile_features(FCLRMapping PUBLIC cxx_std_17)
+target_include_directories(FCLRMapping PUBLIC includes)
+
 add_llvm_pass_plugin(AssemblyMapping
     passes/AssemblyMapping.cpp
-    includes/Mapping.cpp
 )
 
 add_llvm_pass_plugin(MCATiming
@@ -62,5 +66,8 @@ target_compile_features(AssemblyMapping PRIVATE cxx_std_17)
 target_compile_features(MCATiming PRIVATE cxx_std_17)
 
 target_include_directories(SelectiveTMRWorkflow PRIVATE includes)
-target_include_directories(AssemblyMapping PRIVATE includes)
+target_link_libraries(AssemblyMapping PRIVATE FCLRMapping)
+target_link_libraries(MCATiming PRIVATE FCLRMapping)
+target_link_libraries(SelectiveTMR PRIVATE FCLRMapping)
+target_link_libraries(SelectiveTMRWorkflow PRIVATE FCLRMapping)
 target_include_directories(MCATiming PRIVATE includes)

@@ -1,10 +1,12 @@
 #include "PropagationMetaData.h"
+#include "Mapping.h"
 
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/Support/Format.h"
+#include "llvm/ADT/StringRef.h"
 
 #include <tuple>
 using namespace llvm;
@@ -31,15 +33,29 @@ void FillInstructionMetaData(const MapVector<Instruction *, std::array<Instructi
 
         // print the Inst dbg
         // errs() << "=================\n";
-        // if (DebugLoc DL = Inst->getDebugLoc()) {
-        //     errs() << "Instruction: " << *Inst << "\n";
-        //     errs() << "Line: " << DL.getLine() << "\n";
-        //     errs() << "Column: " << DL.getCol() << "\n";
-        //     // errs() << "File: " << DL->getFilename() << "\n";
-        // } else {
-        //     errs() << "No debug location\n";
-        // }
-        // errs() << "=================\n";
+        if (DebugLoc DL = Inst->getDebugLoc()) {
+            auto AssemblyInstructions = GetAssemblyInstructions(DL.getLine(), DL.getCol());
+            if (!AssemblyInstructions.empty()){
+                errs() << "Instruction: " << *Inst << "\n";
+                for (StringRef Assembly : AssemblyInstructions){
+                    errs() << "Assembly: " << Assembly << "\n";
+                    for (auto& [Dispatch, Retire, InFlight, Visited] : InstructionToLatency[Assembly]){
+                        if (Visited) continue;
+                        errs() << "Has a total latency of: " << InFlight << "\n";
+                        Visited = true;
+                        break; // Only check the first occurrence
+                    }
+                    errs() << "\n";
+                }
+            }
+
+            
+
+            // errs() << "File: " << DL->getFilename() << "\n";
+        } else {
+            errs() << "No debug location\n";
+        }
+        errs() << "\n\n\n";
 
         // llvm-mca
 
